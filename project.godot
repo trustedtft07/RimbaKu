@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="RimbaKu"
+config/description="Visual Novel Interaktif: Belajar dan Menjaga Hutan Indonesia"
+run/main_scene="res://scenes/main/SplashScreen.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://assets/visual/ui/app_icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+
+GameState="*res://scripts/autoload/GameState.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
+SceneRouter="*res://scripts/autoload/SceneRouter.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[gui]
+
+theme/custom="res://assets/themes/rimbaku_theme.tres"
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://data/": "orange",
+"res://scenes/": "yellow",
+"res://scripts/": "green"
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
