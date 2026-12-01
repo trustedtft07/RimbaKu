@@ -1,0 +1,319 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/KuisRimba.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_happy.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_neutral.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/app_icon.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_clock.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_arrow_right.svg" id="8"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_amber.tres" id="9"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_success.tres" id="10"]
+
+[node name="KuisRimba" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="QuestionTimer" type="Timer" parent="."]
+wait_time = 1.0
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TopHud" parent="Layout" instance=ExtResource("2")]
+layout_mode = 2
+screen_title = "Kuis Rimba"
+
+[node name="Body" type="CenterContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IntroCard" type="PanelContainer" parent="Layout/Body"]
+custom_minimum_size = Vector2(680, 380)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Body/IntroCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RaniIntro" type="TextureRect" parent="Layout/Body/IntroCard/VBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IntroTitle" type="Label" parent="Layout/Body/IntroCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Tantangan Kuis Rimba!"
+horizontal_alignment = 1
+
+[node name="IntroDesc" type="Label" parent="Layout/Body/IntroCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
+theme_override_font_sizes/font_size = 16
+text = "Uji sejauh mana kamu mengenal fungsi hutan dan satwa langka Indonesia bersama Rani.
+- Terdiri dari 8 soal pilihan ganda seru
+- Waktu menjawab 15 detik di setiap soal
+- Jawab benar minimal 7 soal untuk meraih Lencana Penjaga Hutan!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartQuizBtn" type="Button" parent="Layout/Body/IntroCard/VBox"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Mulai Kuis Sekarang!"
+
+[node name="QuizBox" type="VBoxContainer" parent="Layout/Body"]
+visible = false
+custom_minimum_size = Vector2(920, 520)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StatusHeader" type="HBoxContainer" parent="Layout/Body/QuizBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressDots" type="HBoxContainer" parent="Layout/Body/QuizBox/StatusHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Dot1" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot2" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot3" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot4" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot5" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot6" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot7" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="Dot8" type="Panel" parent="Layout/Body/QuizBox/StatusHeader/ProgressDots"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="TimerPill" type="PanelContainer" parent="Layout/Body/QuizBox/StatusHeader"]
+custom_minimum_size = Vector2(92, 44)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("9")
+
+[node name="TimerRow" type="HBoxContainer" parent="Layout/Body/QuizBox/StatusHeader/TimerPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="ClockIcon" type="TextureRect" parent="Layout/Body/QuizBox/StatusHeader/TimerPill/TimerRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="Layout/Body/QuizBox/StatusHeader/TimerPill/TimerRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestionCard" type="PanelContainer" parent="Layout/Body/QuizBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Body/QuizBox/QuestionCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopMeta" type="HBoxContainer" parent="Layout/Body/QuizBox/QuestionCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CounterLabel" type="Label" parent="Layout/Body/QuizBox/QuestionCard/VBox/TopMeta"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.176471, 0.415686, 0.309804, 1)
+theme_override_font_sizes/font_size = 15
+text = "Soal 1 dari 8"
+
+[node name="RaniMini" type="TextureRect" parent="Layout/Body/QuizBox/QuestionCard/VBox/TopMeta"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReactionLabel" type="Label" parent="Layout/Body/QuizBox/QuestionCard/VBox/TopMeta"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.176471, 0.415686, 0.309804, 1)
+theme_override_font_sizes/font_size = 14
+text = "Bersiap..."
+
+[node name="QuestionLabel" type="Label" parent="Layout/Body/QuizBox/QuestionCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
+theme_override_font_sizes/font_size = 22
+text = "Gas berbahaya apa yang diserap oleh daun pohon untuk membantu mengurangi pemanasan global?"
+autowrap_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="Layout/Body/QuizBox/QuestionCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="OptA" type="Button" parent="Layout/Body/QuizBox/QuestionCard/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "A. Karbon Dioksida (CO2)"
+autowrap_mode = 2
+
+[node name="OptB" type="Button" parent="Layout/Body/QuizBox/QuestionCard/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "B. Gas Helium"
+autowrap_mode = 2
+
+[node name="OptC" type="Button" parent="Layout/Body/QuizBox/QuestionCard/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "C. Uap Air Murni"
+autowrap_mode = 2
+
+[node name="OptD" type="Button" parent="Layout/Body/QuizBox/QuestionCard/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "D. Gas Neon"
+autowrap_mode = 2
+
+[node name="FeedbackBox" type="PanelContainer" parent="Layout/Body/QuizBox/QuestionCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = ExtResource("10")
+
+[node name="Row" type="HBoxContainer" parent="Layout/Body/QuizBox/QuestionCard/VBox/FeedbackBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ExplanationLabel" type="Label" parent="Layout/Body/QuizBox/QuestionCard/VBox/FeedbackBox/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Penjelasan jawaban"
+autowrap_mode = 2
+
+[node name="NextQuestionBtn" type="Button" parent="Layout/Body/QuizBox/QuestionCard/VBox/FeedbackBox/Row"]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_type_variation = &"ForestButton"
+text = "Soal Berikutnya"
+
+[node name="ResultCard" type="PanelContainer" parent="Layout/Body"]
+visible = false
+custom_minimum_size = Vector2(680, 380)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Body/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BadgeIcon" type="TextureRect" parent="Layout/Body/ResultCard/VBox"]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BadgeTitle" type="Label" parent="Layout/Body/ResultCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Lencana Penjaga Hutan"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Layout/Body/ResultCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Skor Akhir: 0 / 8"
+horizontal_alignment = 1
+
+[node name="ResultDesc" type="Label" parent="Layout/Body/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
+theme_override_font_sizes/font_size = 15
+text = "Keterangan hasil"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Layout/Body/ResultCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RetryBtn" type="Button" parent="Layout/Body/ResultCard/VBox/Actions"]
+custom_minimum_size = Vector2(160, 46)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Main Lagi"
+
+[node name="ToActionBtn" type="Button" parent="Layout/Body/ResultCard/VBox/Actions"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+text = "Lanjut ke Aksi Kita"
+icon = ExtResource("8")

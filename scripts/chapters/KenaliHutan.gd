@@ -1,0 +1,126 @@
+extends Control
+
+@onready var tab_functions_btn: Button = $Layout/TabBar/TabFunctionsBtn
+@onready var tab_layers_btn: Button = $Layout/TabBar/TabLayersBtn
+@onready var functions_view: HBoxContainer = $Layout/ContentMargin/FunctionsView
+@onready var layers_view: HBoxContainer = $Layout/ContentMargin/LayersView
+
+@onready var diagram_bg: TextureRect = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/DiagramBg
+@onready var highlight_band: ColorRect = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/HighlightBand
+@onready var layer_hotspots: VBoxContainer = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots
+@onready var layer_buttons_grid: GridContainer = $Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid
+
+@onready var height_badge: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/HeightBadge
+@onready var layer_title: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/LayerTitle
+@onready var layer_desc: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/LayerDesc
+@onready var animal_icon: TextureRect = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalIcon
+@onready var animal_name: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalName
+@onready var animal_desc: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalDesc
+@onready var animal_vo_btn: Button = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalVoBtn
+@onready var to_collection_btn: Button = $Layout/ContentMargin/LayersView/InfoCol/ToCollectionBtn
+
+@onready var fact_modal: ColorRect = $FactModal
+@onready var modal_title: Label = $FactModal/Center/ModalCard/VBox/ModalTitle
+@onready var modal_body: Label = $FactModal/Center/ModalCard/VBox/ModalBody
+@onready var quote_label: Label = $FactModal/Center/ModalCard/VBox/RaniQuoteBox/RaniRow/QuoteLabel
+@onready var close_modal_btn: Button = $FactModal/Center/ModalCard/VBox/CloseModalBtn
+
+var _functions_by_id: Dictionary = {}
+var _layers: Array = []
+var _active_vo: String = ""
+
+
+func _ready() -> void:
+	tab_functions_btn.pressed.connect(func() -> void: _switch_tab(true))
+	tab_layers_btn.pressed.connect(func() -> void: _switch_tab(false))
+	animal_vo_btn.pressed.connect(func() -> void: AudioManager.play_vo(_active_vo))
+	close_modal_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		fact_modal.visible = false
+	)
+	to_collection_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		SceneRouter.go_to("res://scenes/chapters/KoleksiRimba.tscn")
+	)
+
+	for card in functions_view.get_children():
+		if card.has_signal("fact_requested"):
+			card.fact_requested.connect(_open_fact_by_id)
+
+	var hotspots := layer_hotspots.get_children()
+	for i in range(hotspots.size()):
+		var idx := i
+		(hotspots[i] as Button).pressed.connect(func() -> void: _select_layer(idx))
+
+	var layer_btns := layer_buttons_grid.get_children()
+	for i in range(layer_btns.size()):
+		var idx := i
+		(layer_btns[i] as Button).pressed.connect(func() -> void: _select_layer(idx))
+
+	AudioManager.play_bgm("bgm_kenali_calm")
+
+	var loaded: Variant = GameState.load_json("res://data/forest_data.json")
+	if loaded is Dictionary:
+		for f_item in loaded.get("functions", []):
+			if f_item is Dictionary:
+				_functions_by_id[str(f_item.get("id", ""))] = f_item
+		_layers = loaded.get("layers", [])
+
+	_switch_tab(true)
+
+
+func _switch_tab(show_functions: bool) -> void:
+	AudioManager.play_sfx("sfx_tab_switch")
+	functions_view.visible = show_functions
+	layers_view.visible = not show_functions
+
+	tab_functions_btn.theme_type_variation = &"ForestButton" if show_functions else &"SecondaryButton"
+	tab_layers_btn.theme_type_variation = &"SecondaryButton" if show_functions else &"ForestButton"
+
+	if show_functions:
+		AudioManager.play_ambience("")
+	elif not _layers.is_empty():
+		_select_layer(0)
+
+
+func _open_fact_by_id(func_id: String) -> void:
+	if not _functions_by_id.has(func_id):
+		return
+	var item: Dictionary = _functions_by_id[func_id]
+	GameState.mark_function_discovered(func_id)
+	AudioManager.play_sfx(str(item.get("sfx", "sfx_btn_click")))
+	modal_title.text = str(item.get("modal_title", ""))
+	modal_body.text = str(item.get("modal_body", ""))
+	quote_label.text = "Rani: \"%s\"" % str(item.get("rani_quote", ""))
+	fact_modal.visible = true
+
+
+func _select_layer(index: int) -> void:
+	if index < 0 or index >= _layers.size():
+		return
+	var layer: Dictionary = _layers[index]
+	GameState.mark_layer_discovered(str(layer.get("id", "")))
+	AudioManager.play_sfx("sfx_layer_zoom")
+	AudioManager.play_ambience(str(layer.get("ambience", "")))
+
+	height_badge.text = str(layer.get("height", ""))
+	height_badge.add_theme_color_override("font_color", Color(str(layer.get("badge_color", "#2D6A4F"))))
+	layer_title.text = str(layer.get("name", ""))
+	layer_desc.text = str(layer.get("desc", ""))
+
+	animal_name.text = "%s (%s)" % [str(layer.get("animal_name", "")), str(layer.get("scientific", ""))]
+	animal_desc.text = str(layer.get("animal_desc", ""))
+	animal_icon.texture = ThemeHelper.load_visual(str(layer.get("image", "")))
+	_active_vo = str(layer.get("vo", ""))
+	animal_vo_btn.text = str(layer.get("button_label", "Dengar Suara"))
+
+	var layer_btns := layer_buttons_grid.get_children()
+	for i in range(layer_btns.size()):
+		(layer_btns[i] as Button).theme_type_variation = &"" if i == index else &"SecondaryButton"
+
+	var total_h := maxf(diagram_bg.size.y, 460.0)
+	var band_h := total_h / 4.0
+	var target_y := band_h * float(index)
+	var tween := create_tween().set_parallel(true).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(highlight_band, "position:y", target_y, 0.25)
+	tween.tween_property(highlight_band, "size:y", band_h, 0.25)
