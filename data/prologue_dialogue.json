@@ -1,0 +1,92 @@
+{
+  "start_node": "intro_1",
+  "nodes": {
+    "intro_1": {
+      "bg": "bg_forest_day",
+      "speaker": "Rani",
+      "character": "rani",
+      "expression": "happy",
+      "sfx": "sfx_comic_page_turn",
+      "text": "Aku Rani. Akhir pekan favoritku? Healing ke alam, menikmati udara segar, dan jauh dari bisingnya kota.",
+      "next": "intro_2"
+    },
+    "intro_2": {
+      "bg": "bg_room",
+      "speaker": "Rani",
+      "character": "rani",
+      "expression": "confused",
+      "sfx": "sfx_comic_page_turn",
+      "text": "Tapi sejujurnya... aku belum tahu banyak soal hutan. Selama ini kupikir hutan ya cuma kumpulan pohon saja.",
+      "next": "intro_3"
+    },
+    "intro_3": {
+      "bg": "bg_room",
+      "speaker": "Notifikasi HP",
+      "character": "rani",
+      "expression": "shocked",
+      "overlay": "news_fire",
+      "sfx": "sfx_phone_notif",
+      "text": "BERITA TERKINI: Kebakaran hutan kembali meluas di musim kemarau, mengancam habitat satwa langka dan cadangan air.",
+      "next": "intro_3b"
+    },
+    "intro_3b": {
+      "bg": "bg_room",
+      "speaker": "Rani",
+      "character": "rani",
+      "expression": "shocked",
+      "overlay": "news_fire",
+      "sfx": "sfx_comic_shock",
+      "text": "Kebakaran hutan lagi? Kalau hutan terus rusak, apa dampaknya ke kita yang tinggal di kota?",
+      "choices": [
+        {
+          "label": "Pasti bikin udara makin panas dan banjir!",
+          "next": "branch_aware"
+        },
+        {
+          "label": "Aku masih bingung, memang sepenting itu?",
+          "next": "branch_curious"
+        }
+      ]
+    },
+    "branch_aware": {
+      "bg": "bg_room",
+      "speaker": "Sari",
+      "character": "sari",
+      "expression": "happy",
+      "overlay": "",
+      "sfx": "sfx_btn_click",
+      "text": "Betul, Ran! Bukan cuma itu, banyak satwa endemik Indonesia juga kehilangan rumah. Coba kamu buka aplikasi edukasi RimbaKu deh.",
+      "next": "intro_4"
+    },
+    "branch_curious": {
+      "bg": "bg_room",
+      "speaker": "Sari",
+      "character": "sari",
+      "expression": "happy",
+      "overlay": "",
+      "sfx": "sfx_btn_click",
+      "text": "Penting banget, Ran! Hutan itu penopang kehidupan kita. Biar nggak bosan baca teks panjang, coba cek aplikasi RimbaKu ini.",
+      "next": "intro_4"
+    },
+    "intro_4": {
+      "bg": "bg_room",
+      "speaker": "Rani",
+      "character": "rani",
+      "expression": "happy",
+      "overlay": "app_card",
+      "sfx": "sfx_app_open_sparkle",
+      "text": "Wah, ada aplikasi bernama RimbaKu: Edukasi Hutan Indonesia. Tampilannya seru juga!",
+      "next": "intro_5"
+    },
+    "intro_5": {
+      "bg": "bg_forest_day",
+      "speaker": "Rani",
+      "character": "rani",
+      "expression": "happy",
+      "overlay": "app_card",
+      "sfx": "sfx_zoom_whoosh",
+      "text": "Oke, ayo kenalan lebih dekat dengan hutan tropis Indonesia bersama RimbaKu!",
+      "next": "END"
+    }
+  }
+}

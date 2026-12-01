@@ -1,0 +1,37 @@
+{
+  "commitments": [
+	"Menghemat penggunaan kertas & tisu dalam kegiatan sehari-hari",
+	"Membawa botol minum dan tas belanja guna ulang sendiri",
+	"Ikut menanam serta merawat tanaman di sekitar rumah atau sekolah",
+	"Tidak membeli atau memelihara satwa liar yang dilindungi",
+    "Mengajak teman dan keluarga peduli menjaga kelestarian hutan"
+  ],
+  "growth_stages": [
+	"Biji Pohon Tertanam",
+	"Kecambah Mulai Muncul",
+	"Tunas Hijau Tumbuh",
+	"Bibit Pohon Muda",
+	"Pohon Rimba Kuat",
+    "Pohon Rindang Berbunga!"
+  ],
+  "ending_scenes": [
+	{
+	  "speaker": "Narator",
+	  "text": "Babak 1: Rani, Dimas, Sari, dan Bagas menanam bibit pohon bersama di lahan terbuka...",
+	  "sfx": "sfx_shovel_dig",
+	  "stage": "planting"
+	},
+	{
+	  "speaker": "Narator",
+	  "text": "Babak 2: Waktu berlalu... bibit kecil yang dirawat bersama tumbuh menjadi hutan hijau yang lestari!",
+	  "sfx": "sfx_tree_grow_magic",
+	  "stage": "grown"
+	},
+	{
+	  "speaker": "Rani",
+	  "text": "Mulai dari langkah kecil kita hari ini, hutan Indonesia bisa terus terjaga untuk masa depan bumi!",
+	  "sfx": "sfx_ending_message",
+	  "stage": "celebrate"
+	}
+  ]
+}

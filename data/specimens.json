@@ -1,0 +1,72 @@
+[
+  {
+    "id": "harimau",
+    "name": "Harimau Sumatra",
+    "scientific": "Panthera tigris sumatrae",
+    "region": "Pulau Sumatra",
+    "habitat": "Hutan Pegunungan Bukit Barisan, Sumatra",
+    "status": "Kritis (CR)",
+    "status_color": "#B91C1C",
+    "fact": "Satu-satunya subspesies harimau Indonesia yang masih bertahan. Corak lorengnya paling rapat dan ukuran tubuhnya paling kompak.",
+    "threat": "Penyempitan dataran rendah dan perburuan liar.",
+    "audio_label": "Suara Auman",
+    "vo": "vo_harimau_sumatra",
+    "image": "res://assets/visual/flora_fauna/harimau_sumatra.svg"
+  },
+  {
+    "id": "orangutan",
+    "name": "Orangutan Kalimantan",
+    "scientific": "Pongo pygmaeus",
+    "region": "Pulau Kalimantan",
+    "habitat": "Kanopi Hutan Tropis Taman Nasional Tanjung Puting",
+    "status": "Kritis (CR)",
+    "status_color": "#B91C1C",
+    "fact": "Berbagi sekitar 97% kemiripan DNA dengan manusia dan membangun sarang baru di atas pohon setiap malam.",
+    "threat": "Pembukaan lahan perkebunan dan kebakaran hutan gambut.",
+    "audio_label": "Long Call",
+    "vo": "vo_orangutan_longcall",
+    "image": "res://assets/visual/flora_fauna/orangutan.svg"
+  },
+  {
+    "id": "cenderawasih",
+    "name": "Cenderawasih",
+    "scientific": "Paradisaea apoda",
+    "region": "Tanah Papua",
+    "habitat": "Hutan Hujan Dataran Rendah Papua",
+    "status": "Dilindungi",
+    "status_color": "#B45309",
+    "fact": "Dijuluki 'Burung Surga' karena bulu ekor pejantannya yang indah dan tarian unik saat memikat pasangan.",
+    "threat": "Perdagangan bulu eksotis dan kerusakan hutan dataran rendah.",
+    "audio_label": "Kicau Merdu",
+    "vo": "vo_cenderawasih",
+    "image": "res://assets/visual/flora_fauna/cenderawasih.svg"
+  },
+  {
+    "id": "badak",
+    "name": "Badak Jawa",
+    "scientific": "Rhinoceros sondaicus",
+    "region": "Ujung Kulon, Jawa",
+    "habitat": "Taman Nasional Ujung Kulon, Banten",
+    "status": "Kritis (CR)",
+    "status_color": "#B91C1C",
+    "fact": "Salah satu mamalia paling langka di dunia dengan jumlah di bawah 100 ekor, bercula satu dengan lipatan kulit menyerupai baju zirah.",
+    "threat": "Populasi terbatas di satu lokasi, invasi palem langkap, dan bencana alam.",
+    "audio_label": "Lenguhan Badak",
+    "vo": "vo_badak_jawa",
+    "image": "res://assets/visual/flora_fauna/badak_jawa.svg"
+  },
+  {
+    "id": "rafflesia",
+    "name": "Rafflesia Arnoldii",
+    "scientific": "Rafflesia arnoldii",
+    "region": "Bengkulu, Sumatra",
+    "habitat": "Hutan Hujan Tropis Bengkulu, Sumatra",
+    "status": "Langka",
+    "status_color": "#047857",
+    "fact": "Bunga tunggal terbesar di dunia tanpa akar maupun daun sendiri. Mengeluarkan aroma khas untuk memikat lalat sebagai penyerbuk alaminya.",
+    "threat": "Penebangan hutan primer tempat inang liana tumbuh serta pemetikan liar.",
+    "audio_label": "Dengung Penyerbuk",
+    "vo": "sfx_rafflesia_flies",
+    "image": "res://assets/visual/flora_fauna/rafflesia.svg"
+  }
+]

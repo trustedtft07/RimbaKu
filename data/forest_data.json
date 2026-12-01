@@ -1,0 +1,96 @@
+{
+  "functions": [
+    {
+      "id": "karbon",
+      "title": "Penyerap Karbon (CO2)",
+      "short_desc": "Menyerap gas polusi karbon dioksida dan melepaskan oksigen bersih bagi makhluk hidup.",
+      "modal_title": "Paru-Paru Dunia: Penyerap Karbon (CO2)",
+      "modal_body": "Satu pohon dewasa mampu menyerap hingga 22 kg karbon dioksida (CO2) setiap tahun dan menghasilkan oksigen segar untuk bernapas. Hutan hujan tropis Indonesia adalah salah satu penyerap karbon terbesar di bumi.",
+      "rani_quote": "Jadi setiap pohon yang kita jaga ikut menahan laju pemanasan global!",
+      "sfx": "sfx_karbon_suck",
+      "color": "#2D6A4F"
+    },
+    {
+      "id": "air",
+      "title": "Penyimpan Cadangan Air",
+      "short_desc": "Menyerap air hujan ke dalam tanah melalui akar dan menjaga mata air tetap mengalir.",
+      "modal_title": "Spons Raksasa: Penyimpan Cadangan Air",
+      "modal_body": "Akar pepohonan dan serasah daun di lantai hutan menyerap air hujan ke dalam tanah seperti spons raksasa, menjaga mata air dan sungai tetap mengalir jernih bahkan saat musim kemarau panjang.",
+      "rani_quote": "Pantas saja kalau hutan gundul, sumur dan sungai jadi cepat kering saat kemarau.",
+      "sfx": "sfx_water_fill",
+      "color": "#1D6FA5"
+    },
+    {
+      "id": "longsor",
+      "title": "Pencegah Banjir & Longsor",
+      "short_desc": "Akar pohon mengikat tanah di lereng perbukitan agar tidak mudah terkikis atau longsor.",
+      "modal_title": "Pelindung Alami: Pencegah Banjir & Longsor",
+      "modal_body": "Jaringan akar pohon mengikat butiran tanah di lereng perbukitan dengan sangat kuat, sementara tajuk daun memecah derasnya air hujan sehingga mencegah banjir bandang dan tanah longsor.",
+      "rani_quote": "Akar pohon bekerja seperti jaring pengaman alami di lereng bukit!",
+      "sfx": "sfx_landslide",
+      "color": "#8D5524"
+    }
+  ],
+  "layers": [
+    {
+      "id": "emergent",
+      "order": 1,
+      "name": "1. Lapisan Emergent (Pucuk Hutan)",
+      "height": "> 40 Meter",
+      "desc": "Lapisan paling atas berupa pohon-pohon raksasa yang menjulang menembus kanopi, menerima sinar matahari penuh dan terpaan angin kencang.",
+      "animal_name": "Elang Jawa",
+      "scientific": "Nisaetus bartelsi",
+      "animal_desc": "Pemangsa puncak berjambul khas yang bersarang di puncak pohon tertinggi.",
+      "image": "res://assets/visual/flora_fauna/elang_jawa.svg",
+      "ambience": "amb_layer1_wind",
+      "vo": "vo_elang_jawa",
+      "button_label": "Dengar Suara Elang",
+      "badge_color": "#D97706"
+    },
+    {
+      "id": "kanopi",
+      "order": 2,
+      "name": "2. Lapisan Kanopi (Atap Hutan)",
+      "height": "20-40 Meter",
+      "desc": "Atap hijau lebat tempat ranting dan dedaunan bertautan. Sekitar 70-80% satwa hutan tropis hidup, mencari buah, dan berpindah di lapisan ini.",
+      "animal_name": "Orangutan",
+      "scientific": "Pongo pygmaeus",
+      "animal_desc": "Kera besar berlengan panjang yang berayun dari dahan ke dahan dan membuat sarang di kanopi.",
+      "image": "res://assets/visual/flora_fauna/orangutan.svg",
+      "ambience": "amb_layer2_birds",
+      "vo": "vo_orangutan_call",
+      "button_label": "Dengar Panggilan Orangutan",
+      "badge_color": "#15803D"
+    },
+    {
+      "id": "understory",
+      "order": 3,
+      "name": "3. Lapisan Understory (Tengah Hutan)",
+      "height": "5-20 Meter",
+      "desc": "Area teduh dan lembap di bawah kanopi yang hanya mendapat sedikit sinar matahari. Diikuti tumbuhan berdaun lebar, semak tinggi, dan pemanjat lincah.",
+      "animal_name": "Macan Dahan",
+      "scientific": "Neofelis diardi",
+      "animal_desc": "Kucing liar berbulu awan dengan ekor panjang untuk menjaga keseimbangan saat memanjat dahan.",
+      "image": "res://assets/visual/flora_fauna/macan_dahan.svg",
+      "ambience": "amb_layer3_insects",
+      "vo": "vo_macan_dahan_growl",
+      "button_label": "Dengar Geraman Macan Dahan",
+      "badge_color": "#0F766E"
+    },
+    {
+      "id": "floor",
+      "order": 4,
+      "name": "4. Lantai Hutan (Forest Floor)",
+      "height": "0-5 Meter",
+      "desc": "Dasar hutan yang paling teduh, gelap, basah, dan kaya serasah daun gugur serta jamur pengurai yang menyuburkan tanah kembali.",
+      "animal_name": "Tapir Asia",
+      "scientific": "Tapirus indicus",
+      "animal_desc": "Mamalia berbelalai pendek berwarna hitam-putih yang memakan tunas muda di lantai hutan.",
+      "image": "res://assets/visual/flora_fauna/tapir_asia.svg",
+      "ambience": "amb_layer4_dripping",
+      "vo": "vo_tapir_call",
+      "button_label": "Dengar Siulan Tapir",
+      "badge_color": "#7C2D12"
+    }
+  ]
+}
