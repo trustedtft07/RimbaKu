@@ -1,0 +1,99 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SpecimenCard.gd" id="1"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_white.svg" id="4"]
+
+[node name="SpecimenCard" type="PanelContainer"]
+custom_minimum_size = Vector2(224, 415)
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("2")
+script = ExtResource("1")
+specimen_texture = ExtResource("3")
+
+[node name="RootBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FrontBox" type="VBoxContainer" parent="RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="RootBox/FrontBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72549, 0.109804, 0.109804, 1)
+theme_override_font_sizes/font_size = 13
+text = "Kritis (CR)"
+horizontal_alignment = 1
+
+[node name="SpecimenPic" type="TextureRect" parent="RootBox/FrontBox"]
+custom_minimum_size = Vector2(138, 138)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="RootBox/FrontBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Harimau Sumatra"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SciLabel" type="Label" parent="RootBox/FrontBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
+theme_override_font_sizes/font_size = 12
+text = "Panthera tigris sumatrae"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RegionLabel" type="Label" parent="RootBox/FrontBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.176471, 0.415686, 0.309804, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pulau Sumatra"
+horizontal_alignment = 1
+
+[node name="FlipOpenBtn" type="Button" parent="RootBox/FrontBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_type_variation = &"SoftButton"
+text = "Ketuk Kartu"
+
+[node name="BackBox" type="VBoxContainer" parent="RootBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BackTitle" type="Label" parent="RootBox/BackBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Harimau Sumatra"
+autowrap_mode = 2
+
+[node name="DetailLabel" type="RichTextLabel" parent="RootBox/BackBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[b]Habitat:[/b]
+Bukit Barisan"
+
+[node name="VoBtn" type="Button" parent="RootBox/BackBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_type_variation = &"ForestButton"
+text = "Suara Auman"
+icon = ExtResource("4")
+
+[node name="FlipCloseBtn" type="Button" parent="RootBox/BackBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Balik"
