@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+
+  <defs>
+    <linearGradient id="layerSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8F3DC"/>
+      <stop offset="50%" stop-color="#B7E4C7"/>
+      <stop offset="100%" stop-color="#74C69D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#layerSky)"/>
+  <rect y="585" width="1280" height="135" fill="#7F4F24"/>
+  <rect y="570" width="1280" height="22" fill="#588157"/>
+  <rect x="330" y="135" width="60" height="445" fill="#6F4E37"/>
+  <path d="M350 570 L290 590 M370 570 L435 590" stroke="#6F4E37" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="360" cy="135" rx="145" ry="62" fill="#40916C" opacity="0.88"/>
+  <ellipse cx="360" cy="260" rx="220" ry="75" fill="#2D6A4F" opacity="0.85"/>
+  <ellipse cx="360" cy="400" rx="175" ry="60" fill="#52B788" opacity="0.85"/>
+  <ellipse cx="360" cy="515" rx="135" ry="45" fill="#74C69D" opacity="0.82"/>
+
+</svg>
