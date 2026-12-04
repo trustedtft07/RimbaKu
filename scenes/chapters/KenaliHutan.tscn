@@ -1,17 +1,19 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/KenaliHutan.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/FunctionCard.tscn" id="3"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.svg" id="4"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_layers.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_layers.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_4.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_5.svg" id="7"]
-[ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/elang_jawa.svg" id="8"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_happy.svg" id="9"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_pale.tres" id="10"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_white.svg" id="11"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_arrow_right.svg" id="12"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_elang_jawa_sheet.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_sheet.png" id="15"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="16"]
 
 [node name="KenaliHutan" type="Control"]
 layout_mode = 3
@@ -33,51 +35,79 @@ texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+mouse_filter = 2
 
 [node name="TopHud" parent="Layout" instance=ExtResource("2")]
-layout_mode = 2
+layout_mode = 1
 screen_title = "Kenali Hutan"
 
-[node name="TabBar" type="HBoxContainer" parent="Layout"]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+[node name="TabBar" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 74.0
+offset_bottom = 118.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="TabFunctionsBtn" type="Button" parent="Layout/TabBar"]
-custom_minimum_size = Vector2(220, 42)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -248.0
+offset_right = -28.0
+offset_bottom = 42.0
+grow_horizontal = 2
 theme_type_variation = &"ForestButton"
 text = "1. Fungsi Hutan"
 
 [node name="TabLayersBtn" type="Button" parent="Layout/TabBar"]
-custom_minimum_size = Vector2(260, 42)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_right = 248.0
+offset_bottom = 42.0
+grow_horizontal = 2
 theme_type_variation = &"SecondaryButton"
 text = "2. 4 Lapisan Hutan Tropis"
 
-[node name="ContentMargin" type="MarginContainer" parent="Layout"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 36
-theme_override_constants/margin_bottom = 24
+[node name="ContentMargin" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="FunctionsView" type="HBoxContainer" parent="Layout/ContentMargin"]
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
+[node name="FunctionsView" type="Control" parent="Layout/ContentMargin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 8.0
+offset_right = -36.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="CardKarbon" parent="Layout/ContentMargin/FunctionsView" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_right = 389.0
+offset_bottom = 556.0
 func_id = "karbon"
 title = "Penyerap Karbon (CO2)"
 short_desc = "Menyerap gas polusi karbon dioksida dan melepaskan oksigen bersih bagi makhluk hidup."
@@ -85,7 +115,10 @@ icon_texture = ExtResource("6")
 accent_color = Color(0.176471, 0.415686, 0.309804, 1)
 
 [node name="CardAir" parent="Layout/ContentMargin/FunctionsView" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 409.0
+offset_right = 798.0
+offset_bottom = 556.0
 func_id = "air"
 title = "Penyimpan Cadangan Air"
 short_desc = "Menyerap air hujan ke dalam tanah melalui akar dan menjaga mata air tetap mengalir."
@@ -93,25 +126,47 @@ icon_texture = ExtResource("4")
 accent_color = Color(0.113725, 0.435294, 0.647059, 1)
 
 [node name="CardLongsor" parent="Layout/ContentMargin/FunctionsView" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 818.0
+offset_right = 1208.0
+offset_bottom = 556.0
 func_id = "longsor"
 title = "Pencegah Banjir & Longsor"
 short_desc = "Akar pohon mengikat tanah di lereng perbukitan agar tidak mudah terkikis atau longsor."
 icon_texture = ExtResource("7")
 accent_color = Color(0.552941, 0.333333, 0.141176, 1)
 
-[node name="LayersView" type="HBoxContainer" parent="Layout/ContentMargin"]
+[node name="LayersView" type="Control" parent="Layout/ContentMargin"]
 visible = false
-layout_mode = 2
-theme_override_constants/separation = 24
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 8.0
+offset_right = -36.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="DiagramPanel" type="PanelContainer" parent="Layout/ContentMargin/LayersView"]
-custom_minimum_size = Vector2(540, 0)
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="DiagramPanel" type="Panel" parent="Layout/ContentMargin/LayersView"]
+layout_mode = 0
+offset_right = 592.0
+offset_bottom = 560.0
+theme_override_styles/panel = ExtResource("16")
 
 [node name="DiagramClip" type="Control" parent="Layout/ContentMargin/LayersView/DiagramPanel"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="DiagramBg" type="TextureRect" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip"]
 layout_mode = 1
@@ -134,153 +189,206 @@ grow_horizontal = 2
 mouse_filter = 2
 color = Color(0.91, 0.77, 0.42, 0.34)
 
-[node name="LayerHotspots" type="VBoxContainer" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip"]
+[node name="LayerHotspots" type="Control" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 4
 
 [node name="Hotspot1" type="Button" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots"]
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 0
+offset_right = 552.0
+offset_bottom = 129.0
 text = "Emergent (> 40 Meter)"
 flat = true
 alignment = 0
 
 [node name="Hotspot2" type="Button" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots"]
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 0
+offset_top = 133.0
+offset_right = 552.0
+offset_bottom = 262.0
 text = "Kanopi (20-40 Meter)"
 flat = true
 alignment = 0
 
 [node name="Hotspot3" type="Button" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots"]
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 0
+offset_top = 266.0
+offset_right = 552.0
+offset_bottom = 395.0
 text = "Understory (5-20 Meter)"
 flat = true
 alignment = 0
 
 [node name="Hotspot4" type="Button" parent="Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots"]
-layout_mode = 2
-size_flags_vertical = 3
+layout_mode = 0
+offset_top = 399.0
+offset_right = 552.0
+offset_bottom = 528.0
 theme_override_colors/font_color = Color(1, 0.992157, 0.968627, 1)
 text = "Lantai Hutan (0-5 Meter)"
 flat = true
 alignment = 0
 
-[node name="InfoCol" type="VBoxContainer" parent="Layout/ContentMargin/LayersView"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 12
+[node name="InfoCol" type="Control" parent="Layout/ContentMargin/LayersView"]
+layout_mode = 0
+offset_left = 616.0
+offset_right = 1208.0
+offset_bottom = 560.0
+mouse_filter = 2
 
-[node name="LayerCard" type="PanelContainer" parent="Layout/ContentMargin/LayersView/InfoCol"]
-layout_mode = 2
-size_flags_vertical = 3
+[node name="LayerCard" type="Panel" parent="Layout/ContentMargin/LayersView/InfoCol"]
+layout_mode = 0
+offset_right = 592.0
+offset_bottom = 394.0
+theme_override_styles/panel = ExtResource("16")
 
-[node name="VBox" type="VBoxContainer" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard"]
-layout_mode = 2
-theme_override_constants/separation = 10
+[node name="VBox" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HeightBadge" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox"]
-layout_mode = 2
+layout_mode = 0
+offset_right = 552.0
+offset_bottom = 22.0
 theme_override_colors/font_color = Color(0.85098, 0.466667, 0.0235294, 1)
 theme_override_font_sizes/font_size = 14
 text = "> 40 Meter"
 
 [node name="LayerTitle" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox"]
-layout_mode = 2
+layout_mode = 0
+offset_top = 28.0
+offset_right = 552.0
+offset_bottom = 60.0
 theme_override_font_sizes/font_size = 24
 text = "1. Lapisan Emergent (Pucuk Hutan)"
 autowrap_mode = 2
 
 [node name="LayerDesc" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox"]
-layout_mode = 2
+layout_mode = 0
+offset_top = 68.0
+offset_right = 552.0
+offset_bottom = 138.0
 theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
 theme_override_font_sizes/font_size = 15
 text = "Lapisan paling atas berupa pohon-pohon raksasa yang menjulang menembus kanopi, menerima sinar matahari penuh dan terpaan angin kencang."
 autowrap_mode = 2
 
-[node name="AnimalBox" type="PanelContainer" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox"]
-layout_mode = 2
+[node name="AnimalBox" type="Panel" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox"]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 552.0
+offset_bottom = 296.0
 theme_override_styles/panel = ExtResource("10")
 
-[node name="Row" type="HBoxContainer" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="Row" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="AnimalIcon" type="TextureRect" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row"]
-custom_minimum_size = Vector2(76, 76)
-layout_mode = 2
-texture = ExtResource("8")
+layout_mode = 0
+offset_top = 10.0
+offset_right = 88.0
+offset_bottom = 98.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("14")
 
-[node name="AnimalText" type="VBoxContainer" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 4
+[node name="AnimalText" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row"]
+layout_mode = 0
+offset_left = 104.0
+offset_right = 516.0
+offset_bottom = 116.0
 
 [node name="AnimalName" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
-layout_mode = 2
+layout_mode = 0
+offset_right = 412.0
+offset_bottom = 24.0
 theme_override_font_sizes/font_size = 17
 text = "Elang Jawa (Nisaetus bartelsi)"
 
 [node name="AnimalDesc" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
-layout_mode = 2
+layout_mode = 0
+offset_top = 26.0
+offset_right = 412.0
+offset_bottom = 66.0
 theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
 theme_override_font_sizes/font_size = 13
 text = "Pemangsa puncak berjambul khas yang bersarang di puncak pohon tertinggi."
 autowrap_mode = 2
 
 [node name="AnimalVoBtn" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
-custom_minimum_size = Vector2(220, 38)
-layout_mode = 2
-size_flags_horizontal = 0
+layout_mode = 0
+offset_top = 72.0
+offset_right = 230.0
+offset_bottom = 112.0
 theme_type_variation = &"ForestButton"
 text = "Dengar Suara Elang"
 icon = ExtResource("11")
 
-[node name="LayerButtonsGrid" type="GridContainer" parent="Layout/ContentMargin/LayersView/InfoCol"]
-layout_mode = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 10
-columns = 2
+[node name="LayerButtonsGrid" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol"]
+layout_mode = 0
+offset_top = 406.0
+offset_right = 592.0
+offset_bottom = 500.0
 
 [node name="LayerBtn1" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid"]
-custom_minimum_size = Vector2(0, 42)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_right = 291.0
+offset_bottom = 42.0
 text = "1. Emergent"
 
 [node name="LayerBtn2" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid"]
-custom_minimum_size = Vector2(0, 42)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 301.0
+offset_right = 592.0
+offset_bottom = 42.0
 theme_type_variation = &"SecondaryButton"
 text = "2. Kanopi"
 
 [node name="LayerBtn3" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid"]
-custom_minimum_size = Vector2(0, 42)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_top = 52.0
+offset_right = 291.0
+offset_bottom = 94.0
 theme_type_variation = &"SecondaryButton"
 text = "3. Understory"
 
 [node name="LayerBtn4" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid"]
-custom_minimum_size = Vector2(0, 42)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 301.0
+offset_top = 52.0
+offset_right = 592.0
+offset_bottom = 94.0
 theme_type_variation = &"SecondaryButton"
 text = "4. Lantai Hutan"
 
 [node name="ToCollectionBtn" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol"]
-custom_minimum_size = Vector2(260, 44)
-layout_mode = 2
-size_flags_horizontal = 8
+layout_mode = 0
+offset_left = 332.0
+offset_top = 512.0
+offset_right = 592.0
+offset_bottom = 556.0
 text = "Lanjut ke Flora & Fauna"
 icon = ExtResource("12")
 
@@ -294,62 +402,121 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.16, 0.12, 0.72)
 
-[node name="Center" type="CenterContainer" parent="FactModal"]
+[node name="Center" type="Control" parent="FactModal"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="ModalCard" type="PanelContainer" parent="FactModal/Center"]
-custom_minimum_size = Vector2(620, 320)
-layout_mode = 2
+[node name="ModalCard" type="Panel" parent="FactModal/Center"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -165.0
+offset_right = 310.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("16")
 
-[node name="VBox" type="VBoxContainer" parent="FactModal/Center/ModalCard"]
-layout_mode = 2
-theme_override_constants/separation = 14
-alignment = 1
+[node name="VBox" type="Control" parent="FactModal/Center/ModalCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ModalTitle" type="Label" parent="FactModal/Center/ModalCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 6.0
+offset_bottom = 38.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 text = "Paru-Paru Dunia: Penyerap Karbon (CO2)"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="ModalBody" type="Label" parent="FactModal/Center/ModalCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 114.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
 theme_override_font_sizes/font_size = 16
 text = "Satu pohon dewasa mampu menyerap hingga 22 kg karbon dioksida (CO2) setiap tahun."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RaniQuoteBox" type="PanelContainer" parent="FactModal/Center/ModalCard/VBox"]
-layout_mode = 2
+[node name="RaniQuoteBox" type="Panel" parent="FactModal/Center/ModalCard/VBox"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 128.0
+offset_bottom = 224.0
+grow_horizontal = 2
 theme_override_styles/panel = ExtResource("10")
 
-[node name="RaniRow" type="HBoxContainer" parent="FactModal/Center/ModalCard/VBox/RaniQuoteBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="RaniRow" type="Control" parent="FactModal/Center/ModalCard/VBox/RaniQuoteBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MiniRani" type="TextureRect" parent="FactModal/Center/ModalCard/VBox/RaniQuoteBox/RaniRow"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("9")
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 68.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("15")
 
 [node name="QuoteLabel" type="Label" parent="FactModal/Center/ModalCard/VBox/RaniQuoteBox/RaniRow"]
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 14
 text = "Rani: Jadi setiap pohon yang kita jaga ikut menahan laju pemanasan global!"
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="CloseModalBtn" type="Button" parent="FactModal/Center/ModalCard/VBox"]
-custom_minimum_size = Vector2(160, 44)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -48.0
+offset_right = 80.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Mengerti!"

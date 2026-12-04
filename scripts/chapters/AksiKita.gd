@@ -1,17 +1,19 @@
 extends Control
 
-@onready var checklist_view: HBoxContainer = $Layout/MainMargin/ChecklistView
-@onready var checklist_container: VBoxContainer = $Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer
+@onready var checklist_view: Control = $Layout/MainMargin/ChecklistView
+@onready var panel_title: Label = $Layout/MainMargin/ChecklistView/LeftPanel/VBox/PanelTitle
+@onready var checklist_container: Control = $Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer
 @onready var stage_label: Label = $Layout/MainMargin/ChecklistView/RightPanel/VBox/StagePill/StageLabel
 @onready var tree_sprite: TextureRect = $Layout/MainMargin/ChecklistView/RightPanel/VBox/TreeSprite
 @onready var complete_btn: Button = $Layout/MainMargin/ChecklistView/RightPanel/VBox/CompleteBtn
 
-@onready var ending_view: VBoxContainer = $Layout/MainMargin/EndingView
-@onready var banner_card: PanelContainer = $Layout/MainMargin/EndingView/BannerCard
+@onready var ending_view: Control = $Layout/MainMargin/EndingView
+@onready var banner_card: Panel = $Layout/MainMargin/EndingView/BannerCard
+@onready var banner_title: Label = $Layout/MainMargin/EndingView/BannerCard/VBox/BannerTitle
 @onready var growing_tree: TextureRect = $Layout/MainMargin/EndingView/StageCharacters/GrowingTree
 @onready var ending_text: Label = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndingText
 @onready var next_beat_btn: Button = $Layout/MainMargin/EndingView/EndingDialogCard/Row/NextBeatBtn
-@onready var end_actions: HBoxContainer = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions
+@onready var end_actions: Control = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions
 @onready var credits_btn: Button = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions/CreditsBtn
 @onready var replay_scene_btn: Button = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions/ReplaySceneBtn
 @onready var home_btn: Button = $Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions/HomeBtn
@@ -23,6 +25,9 @@ var _ending_idx: int = 0
 
 
 func _ready() -> void:
+	ThemeHelper.style_heading(panel_title, 24, ThemeHelper.COL_INK)
+	ThemeHelper.style_heading(banner_title, 24, ThemeHelper.COL_INK)
+
 	complete_btn.pressed.connect(_start_ending_cutscene)
 	next_beat_btn.pressed.connect(_advance_ending)
 	credits_btn.pressed.connect(func() -> void: credits_modal.open_modal())

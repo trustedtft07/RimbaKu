@@ -1,17 +1,19 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/AksiKita.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/CreditsModal.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/CommitmentRow.tscn" id="4"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_planting.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="5"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_amber.tres" id="6"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_0.svg" id="7"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_5.svg" id="8"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/dimas_happy.svg" id="9"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_happy.svg" id="10"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/sari_happy.svg" id="11"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/bagas_happy.svg" id="12"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/dimas_happy_full_sheet.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/sari_happy_full_sheet.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/bagas_happy_full_sheet.png" id="17"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="18"]
 
 [node name="AksiKita" type="Control"]
 layout_mode = 3
@@ -33,227 +35,406 @@ texture = ExtResource("5")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+mouse_filter = 2
 
 [node name="TopHud" parent="Layout" instance=ExtResource("2")]
-layout_mode = 2
+layout_mode = 1
 screen_title = "Aksi Kita"
 
-[node name="MainMargin" type="MarginContainer" parent="Layout"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 24
+[node name="MainMargin" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="ChecklistView" type="HBoxContainer" parent="Layout/MainMargin"]
-layout_mode = 2
-theme_override_constants/separation = 28
+[node name="ChecklistView" type="Control" parent="Layout/MainMargin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = -40.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="LeftPanel" type="PanelContainer" parent="Layout/MainMargin/ChecklistView"]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="LeftPanel" type="Panel" parent="Layout/MainMargin/ChecklistView"]
+layout_mode = 0
+offset_right = 712.0
+offset_bottom = 612.0
+theme_override_styles/panel = ExtResource("18")
 
-[node name="VBox" type="VBoxContainer" parent="Layout/MainMargin/ChecklistView/LeftPanel"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="VBox" type="Control" parent="Layout/MainMargin/ChecklistView/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PanelTitle" type="Label" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox"]
-layout_mode = 2
+layout_mode = 0
+offset_right = 672.0
+offset_bottom = 32.0
 theme_override_font_sizes/font_size = 24
 text = "Janji Penjaga Hutan"
 
 [node name="PanelHint" type="Label" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox"]
-layout_mode = 2
+layout_mode = 0
+offset_top = 40.0
+offset_right = 672.0
+offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
 theme_override_font_sizes/font_size = 14
 text = "Centang kelima aksi nyata berikut untuk menumbuhkan pohon rimbamu:"
 autowrap_mode = 2
 
-[node name="ChecklistContainer" type="VBoxContainer" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 10
+[node name="ChecklistContainer" type="Control" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox"]
+layout_mode = 0
+offset_top = 78.0
+offset_right = 672.0
+offset_bottom = 580.0
 
 [node name="Row1" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_right = 672.0
+offset_bottom = 72.0
 commitment_index = 0
 commitment_text = "Menghemat penggunaan kertas & tisu dalam kegiatan sehari-hari"
 
 [node name="Row2" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_top = 84.0
+offset_right = 672.0
+offset_bottom = 156.0
 commitment_index = 1
 commitment_text = "Membawa botol minum dan tas belanja guna ulang sendiri"
 
 [node name="Row3" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_top = 168.0
+offset_right = 672.0
+offset_bottom = 240.0
 commitment_index = 2
 commitment_text = "Ikut menanam serta merawat tanaman di sekitar rumah atau sekolah"
 
 [node name="Row4" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_top = 252.0
+offset_right = 672.0
+offset_bottom = 324.0
 commitment_index = 3
 commitment_text = "Tidak membeli atau memelihara satwa liar yang dilindungi"
 
 [node name="Row5" parent="Layout/MainMargin/ChecklistView/LeftPanel/VBox/ChecklistContainer" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_top = 336.0
+offset_right = 672.0
+offset_bottom = 408.0
 commitment_index = 4
 commitment_text = "Mengajak teman dan keluarga peduli menjaga kelestarian hutan"
 
-[node name="RightPanel" type="PanelContainer" parent="Layout/MainMargin/ChecklistView"]
-custom_minimum_size = Vector2(460, 0)
-layout_mode = 2
+[node name="RightPanel" type="Panel" parent="Layout/MainMargin/ChecklistView"]
+layout_mode = 0
+offset_left = 740.0
+offset_right = 1200.0
+offset_bottom = 612.0
+theme_override_styles/panel = ExtResource("18")
 
-[node name="VBox" type="VBoxContainer" parent="Layout/MainMargin/ChecklistView/RightPanel"]
-layout_mode = 2
-theme_override_constants/separation = 14
-alignment = 1
+[node name="VBox" type="Control" parent="Layout/MainMargin/ChecklistView/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="StagePill" type="PanelContainer" parent="Layout/MainMargin/ChecklistView/RightPanel/VBox"]
-layout_mode = 2
-size_flags_horizontal = 4
+[node name="StagePill" type="Panel" parent="Layout/MainMargin/ChecklistView/RightPanel/VBox"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 146.0
+grow_horizontal = 2
 theme_override_styles/panel = ExtResource("6")
 
 [node name="StageLabel" type="Label" parent="Layout/MainMargin/ChecklistView/RightPanel/VBox/StagePill"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 16
 text = "Tahap 0 / 5: Biji Pohon Tertanam"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TreeSprite" type="TextureRect" parent="Layout/MainMargin/ChecklistView/RightPanel/VBox"]
-custom_minimum_size = Vector2(240, 240)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -120.0
+offset_right = 120.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("7")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="CompleteBtn" type="Button" parent="Layout/MainMargin/ChecklistView/RightPanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -154.0
+offset_right = 160.0
+offset_bottom = -106.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Centang 5 Komitmen Lagi"
 
-[node name="EndingView" type="VBoxContainer" parent="Layout/MainMargin"]
+[node name="EndingView" type="Control" parent="Layout/MainMargin"]
 visible = false
-layout_mode = 2
-theme_override_constants/separation = 16
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = -40.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="BannerCard" type="PanelContainer" parent="Layout/MainMargin/EndingView"]
+[node name="BannerCard" type="Panel" parent="Layout/MainMargin/EndingView"]
 visible = false
-custom_minimum_size = Vector2(540, 0)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_right = 270.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("18")
 
-[node name="VBox" type="VBoxContainer" parent="Layout/MainMargin/EndingView/BannerCard"]
-layout_mode = 2
-theme_override_constants/separation = 4
+[node name="VBox" type="Control" parent="Layout/MainMargin/EndingView/BannerCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="BannerTitle" type="Label" parent="Layout/MainMargin/EndingView/BannerCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 text = "Terima Kasih, Penjaga Hutan!"
 horizontal_alignment = 1
 
 [node name="BannerSub" type="Label" parent="Layout/MainMargin/EndingView/BannerCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 58.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(0.176471, 0.415686, 0.309804, 1)
 theme_override_font_sizes/font_size = 15
 text = "Langkah kecilmu hari ini menjaga masa depan bumi."
 horizontal_alignment = 1
 
-[node name="StageCharacters" type="HBoxContainer" parent="Layout/MainMargin/EndingView"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 16
-alignment = 1
+[node name="StageCharacters" type="Control" parent="Layout/MainMargin/EndingView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 102.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Dimas" type="TextureRect" parent="Layout/MainMargin/EndingView/StageCharacters"]
-custom_minimum_size = Vector2(160, 210)
-layout_mode = 2
-size_flags_vertical = 8
-texture = ExtResource("9")
+layout_mode = 0
+offset_left = 126.0
+offset_top = 167.0
+offset_right = 296.0
+offset_bottom = 413.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("14")
 
 [node name="Rani" type="TextureRect" parent="Layout/MainMargin/EndingView/StageCharacters"]
-custom_minimum_size = Vector2(180, 230)
-layout_mode = 2
-size_flags_vertical = 8
-texture = ExtResource("10")
+layout_mode = 0
+offset_left = 308.0
+offset_top = 167.0
+offset_right = 478.0
+offset_bottom = 413.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("15")
 
 [node name="GrowingTree" type="TextureRect" parent="Layout/MainMargin/EndingView/StageCharacters"]
-custom_minimum_size = Vector2(210, 220)
-layout_mode = 2
-size_flags_vertical = 8
+layout_mode = 0
+offset_left = 496.0
+offset_top = 183.0
+offset_right = 714.0
+offset_bottom = 413.0
 texture = ExtResource("8")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Sari" type="TextureRect" parent="Layout/MainMargin/EndingView/StageCharacters"]
-custom_minimum_size = Vector2(170, 220)
-layout_mode = 2
-size_flags_vertical = 8
-texture = ExtResource("11")
+layout_mode = 0
+offset_left = 732.0
+offset_top = 167.0
+offset_right = 902.0
+offset_bottom = 413.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("16")
 
 [node name="Bagas" type="TextureRect" parent="Layout/MainMargin/EndingView/StageCharacters"]
-custom_minimum_size = Vector2(160, 210)
-layout_mode = 2
-size_flags_vertical = 8
-texture = ExtResource("12")
+layout_mode = 0
+offset_left = 914.0
+offset_top = 167.0
+offset_right = 1084.0
+offset_bottom = 413.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("17")
 
-[node name="EndingDialogCard" type="PanelContainer" parent="Layout/MainMargin/EndingView"]
-layout_mode = 2
+[node name="EndingDialogCard" type="Panel" parent="Layout/MainMargin/EndingView"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("18")
 
-[node name="Row" type="HBoxContainer" parent="Layout/MainMargin/EndingView/EndingDialogCard"]
-layout_mode = 2
-theme_override_constants/separation = 14
+[node name="Row" type="Control" parent="Layout/MainMargin/EndingView/EndingDialogCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="EndingText" type="Label" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row"]
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -472.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
 theme_override_font_sizes/font_size = 18
 text = "Babak 1: Rani, Dimas, Sari, dan Bagas menanam bibit pohon bersama..."
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="NextBeatBtn" type="Button" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row"]
-custom_minimum_size = Vector2(140, 44)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -22.0
+offset_bottom = 22.0
+grow_horizontal = 0
+grow_vertical = 2
 text = "Lanjut"
 
-[node name="EndActions" type="HBoxContainer" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row"]
+[node name="EndActions" type="Control" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row"]
 visible = false
-layout_mode = 2
-theme_override_constants/separation = 10
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -456.0
+offset_top = -22.0
+offset_bottom = 22.0
+grow_horizontal = 0
+grow_vertical = 2
 
 [node name="CreditsBtn" type="Button" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions"]
-custom_minimum_size = Vector2(110, 44)
-layout_mode = 2
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 44.0
 theme_type_variation = &"SecondaryButton"
 text = "Kredit"
 
 [node name="ReplaySceneBtn" type="Button" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions"]
-custom_minimum_size = Vector2(145, 44)
-layout_mode = 2
+layout_mode = 0
+offset_left = 120.0
+offset_right = 265.0
+offset_bottom = 44.0
 text = "Ulangi Adegan"
 
 [node name="HomeBtn" type="Button" parent="Layout/MainMargin/EndingView/EndingDialogCard/Row/EndActions"]
-custom_minimum_size = Vector2(180, 44)
-layout_mode = 2
+layout_mode = 0
+offset_left = 275.0
+offset_right = 455.0
+offset_bottom = 44.0
 theme_type_variation = &"ForestButton"
 text = "Kembali ke Beranda"
 

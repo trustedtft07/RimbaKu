@@ -1,13 +1,16 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/PrologueVN.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/vn/DialogueBox.tscn" id="2"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_room.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_room.png" id="3"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_pill.tres" id="4"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="5"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_shocked.svg" id="6"]
-[ext_resource type="StyleBox" path="res://assets/themes/panel_danger.tres" id="7"]
-[ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="8"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_shocked_sheet.png" id="7"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_danger.tres" id="8"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/prop_berita.png" id="9"]
+[ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="10"]
+[ext_resource type="FontVariation" path="res://assets/fonts/fredoka_bold.tres" id="11"]
 
 [node name="PrologueVN" type="Control"]
 layout_mode = 3
@@ -29,112 +32,286 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TopBar" type="MarginContainer" parent="."]
+[node name="TopBar" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 68.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 24
+mouse_filter = 2
 
-[node name="Row" type="HBoxContainer" parent="TopBar"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="Row" type="Control" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="TagPill" type="PanelContainer" parent="TopBar/Row"]
-layout_mode = 2
+[node name="TagPill" type="Panel" parent="TopBar/Row"]
+layout_mode = 0
+offset_right = 148.0
+offset_bottom = 44.0
 theme_override_styles/panel = ExtResource("4")
 
 [node name="TagLabel" type="Label" parent="TopBar/Row/TagPill"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 16
 text = "Prolog Cerita"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Spacer" type="Control" parent="TopBar/Row"]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="LogBtn" type="Button" parent="TopBar/Row"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -492.0
+offset_right = -388.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_type_variation = &"SecondaryButton"
+text = "Riwayat"
+
+[node name="AutoBtn" type="Button" parent="TopBar/Row"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -376.0
+offset_right = -290.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_type_variation = &"SecondaryButton"
+text = "Auto"
 
 [node name="SkipBtn" type="Button" parent="TopBar/Row"]
-custom_minimum_size = Vector2(116, 44)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -278.0
+offset_right = -162.0
+offset_bottom = 44.0
+grow_horizontal = 0
 theme_type_variation = &"SecondaryButton"
 text = "Lewati"
 
 [node name="MuteBtn" type="Button" parent="TopBar/Row"]
-custom_minimum_size = Vector2(148, 44)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_bottom = 44.0
+grow_horizontal = 0
 theme_type_variation = &"SecondaryButton"
 text = "Suara: Hidup"
 icon = ExtResource("5")
 
-[node name="StageRow" type="HBoxContainer" parent="."]
+[node name="StageRow" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 80.0
-offset_top = 80.0
+offset_top = 74.0
 offset_right = -80.0
-offset_bottom = -220.0
+offset_bottom = -280.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 40
-alignment = 1
+mouse_filter = 2
 
 [node name="CharacterPortrait" type="TextureRect" parent="StageRow"]
-custom_minimum_size = Vector2(300, 380)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-texture = ExtResource("6")
+custom_minimum_size = Vector2(280, 350)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -350.0
+offset_right = -60.0
+grow_horizontal = 2
+grow_vertical = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6")
+sheet_texture = ExtResource("7")
+randomize_phase = false
 
-[node name="OverlayCard" type="PanelContainer" parent="StageRow"]
+[node name="OverlayCard" type="Panel" parent="StageRow"]
 visible = false
-custom_minimum_size = Vector2(380, 260)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/panel = ExtResource("7")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 340.0
+offset_bottom = 238.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("8")
 
-[node name="VBox" type="VBoxContainer" parent="StageRow/OverlayCard"]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
+[node name="VBox" type="Control" parent="StageRow/OverlayCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="OverlayBadge" type="Label" parent="StageRow/OverlayCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72549, 0.109804, 0.109804, 1)
-theme_override_font_sizes/font_size = 14
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 18.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.851, 0.42, 0.322, 1)
+theme_override_font_sizes/font_size = 13
 text = "BERITA TERKINI"
 horizontal_alignment = 1
 
 [node name="OverlayIcon" type="TextureRect" parent="StageRow/OverlayCard/VBox"]
-custom_minimum_size = Vector2(110, 110)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("8")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 136.0
+grow_horizontal = 2
+texture = ExtResource("9")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="OverlayTitle" type="Label" parent="StageRow/OverlayCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
-theme_override_font_sizes/font_size = 20
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 144.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 19
 text = "Kebakaran Hutan Meluas"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="OverlayDesc" type="Label" parent="StageRow/OverlayCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 174.0
+offset_bottom = 214.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "Habitat satwa langka & cadangan air terancam di musim kemarau."
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="DialogueBox" parent="." instance=ExtResource("2")]
 layout_mode = 1
+
+[node name="HistoryModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.14, 0.1, 0.56)
+
+[node name="Center" type="Control" parent="HistoryModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="Panel" parent="HistoryModal/Center"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -230.0
+offset_right = 340.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("10")
+
+[node name="VBox" type="Control" parent="HistoryModal/Center/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Control" parent="HistoryModal/Center/Card/VBox"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+
+[node name="TitleLabel" type="Label" parent="HistoryModal/Center/Card/VBox/Header"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 460.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 22
+text = "Riwayat Percakapan"
+
+[node name="CloseBtn" type="Button" parent="HistoryModal/Center/Card/VBox/Header"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_bottom = 36.0
+grow_horizontal = 0
+theme_type_variation = &"SecondaryButton"
+text = "Tutup"
+
+[node name="Scroll" type="ScrollContainer" parent="HistoryModal/Center/Card/VBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HistoryList" type="VBoxContainer" parent="HistoryModal/Center/Card/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

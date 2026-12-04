@@ -1,9 +1,9 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/KoleksiRimba.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SpecimenCard.tscn" id="3"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="4"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_pill.tres" id="5"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/orangutan.svg" id="7"]
@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/badak_jawa.svg" id="9"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/rafflesia.svg" id="10"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_arrow_right.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_harimau_sumatra_sheet.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_orangutan_sheet.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_cenderawasih_sheet.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_badak_jawa_sheet.png" id="15"]
 
 [node name="KoleksiRimba" type="Control"]
 layout_mode = 3
@@ -32,53 +36,79 @@ texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+mouse_filter = 2
 
 [node name="TopHud" parent="Layout" instance=ExtResource("2")]
-layout_mode = 2
+layout_mode = 1
 screen_title = "Koleksi Rimba"
 
-[node name="StatusRow" type="HBoxContainer" parent="Layout"]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+[node name="StatusRow" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 74.0
+offset_bottom = 114.0
+grow_horizontal = 2
+mouse_filter = 2
 
-[node name="ProgressPill" type="PanelContainer" parent="Layout/StatusRow"]
-layout_mode = 2
+[node name="ProgressPill" type="Panel" parent="Layout/StatusRow"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_right = 130.0
+offset_bottom = 38.0
+grow_horizontal = 2
 theme_override_styles/panel = ExtResource("5")
 
 [node name="ProgressLabel" type="Label" parent="Layout/StatusRow/ProgressPill"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 15
 text = "Kartu Terbuka: 0 / 5"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="HintLabel" type="Label" parent="Layout/StatusRow"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Ketuk kartu untuk membalik dan melihat fakta!"
+[node name="CardsMargin" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 122.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="CardsMargin" type="MarginContainer" parent="Layout"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 6
-
-[node name="CardsRow" type="HBoxContainer" parent="Layout/CardsMargin"]
-layout_mode = 2
-theme_override_constants/separation = 14
-alignment = 1
+[node name="CardsRow" type="Control" parent="Layout/CardsMargin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 6.0
+offset_right = -28.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="CardHarimau" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_right = 233.0
+offset_bottom = 508.0
 specimen_id = "harimau"
 specimen_name = "Harimau Sumatra"
 scientific_name = "Panthera tigris sumatrae"
@@ -86,6 +116,7 @@ region = "Pulau Sumatra"
 status_text = "Kritis (CR)"
 status_color = Color(0.72549, 0.109804, 0.109804, 1)
 specimen_texture = ExtResource("6")
+specimen_sheet = ExtResource("12")
 habitat = "Hutan Pegunungan Bukit Barisan, Sumatra"
 fact = "Satu-satunya subspesies harimau Indonesia yang masih bertahan. Corak lorengnya paling rapat dan ukuran tubuhnya paling kompak."
 threat = "Penyempitan dataran rendah dan perburuan liar."
@@ -93,7 +124,10 @@ audio_label = "Suara Auman"
 vo_cue = "vo_harimau_sumatra"
 
 [node name="CardOrangutan" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 247.0
+offset_right = 481.0
+offset_bottom = 508.0
 specimen_id = "orangutan"
 specimen_name = "Orangutan Kalimantan"
 scientific_name = "Pongo pygmaeus"
@@ -101,6 +135,7 @@ region = "Pulau Kalimantan"
 status_text = "Kritis (CR)"
 status_color = Color(0.72549, 0.109804, 0.109804, 1)
 specimen_texture = ExtResource("7")
+specimen_sheet = ExtResource("13")
 habitat = "Kanopi Hutan Tropis Taman Nasional Tanjung Puting"
 fact = "Berbagi sekitar 97% kemiripan DNA dengan manusia dan membangun sarang baru di atas pohon setiap malam."
 threat = "Pembukaan lahan perkebunan dan kebakaran hutan gambut."
@@ -108,7 +143,10 @@ audio_label = "Long Call"
 vo_cue = "vo_orangutan_longcall"
 
 [node name="CardCenderawasih" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 495.0
+offset_right = 728.0
+offset_bottom = 508.0
 specimen_id = "cenderawasih"
 specimen_name = "Cenderawasih"
 scientific_name = "Paradisaea apoda"
@@ -116,6 +154,7 @@ region = "Tanah Papua"
 status_text = "Dilindungi"
 status_color = Color(0.705882, 0.32549, 0.0352941, 1)
 specimen_texture = ExtResource("8")
+specimen_sheet = ExtResource("14")
 habitat = "Hutan Hujan Dataran Rendah Papua"
 fact = "Dijuluki 'Burung Surga' karena bulu ekor pejantannya yang indah dan tarian unik saat memikat pasangan."
 threat = "Perdagangan bulu eksotis dan kerusakan hutan dataran rendah."
@@ -123,7 +162,10 @@ audio_label = "Kicau Merdu"
 vo_cue = "vo_cenderawasih"
 
 [node name="CardBadak" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 742.0
+offset_right = 976.0
+offset_bottom = 508.0
 specimen_id = "badak"
 specimen_name = "Badak Jawa"
 scientific_name = "Rhinoceros sondaicus"
@@ -131,6 +173,7 @@ region = "Ujung Kulon, Jawa"
 status_text = "Kritis (CR)"
 status_color = Color(0.72549, 0.109804, 0.109804, 1)
 specimen_texture = ExtResource("9")
+specimen_sheet = ExtResource("15")
 habitat = "Taman Nasional Ujung Kulon, Banten"
 fact = "Salah satu mamalia paling langka di dunia dengan jumlah di bawah 100 ekor, bercula satu dengan lipatan kulit menyerupai baju zirah."
 threat = "Populasi terbatas di satu lokasi, invasi palem langkap, dan bencana alam."
@@ -138,7 +181,10 @@ audio_label = "Lenguhan Badak"
 vo_cue = "vo_badak_jawa"
 
 [node name="CardRafflesia" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 990.0
+offset_right = 1224.0
+offset_bottom = 508.0
 specimen_id = "rafflesia"
 specimen_name = "Rafflesia Arnoldii"
 scientific_name = "Rafflesia arnoldii"
@@ -152,21 +198,36 @@ threat = "Penebangan hutan primer tempat inang liana tumbuh serta pemetikan liar
 audio_label = "Dengung Penyerbuk"
 vo_cue = "sfx_rafflesia_flies"
 
-[node name="FooterMargin" type="MarginContainer" parent="Layout"]
-layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 20
+[node name="FooterMargin" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -68.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
 
-[node name="FooterRow" type="HBoxContainer" parent="Layout/FooterMargin"]
-layout_mode = 2
-
-[node name="Spacer" type="Control" parent="Layout/FooterMargin/FooterRow"]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="FooterRow" type="Control" parent="Layout/FooterMargin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_right = -28.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="ToQuizBtn" type="Button" parent="Layout/FooterMargin/FooterRow"]
-custom_minimum_size = Vector2(240, 44)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_bottom = 48.0
+grow_horizontal = 0
 text = "Uji Pemahaman di Kuis"
 icon = ExtResource("11")

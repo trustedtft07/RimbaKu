@@ -3,9 +3,9 @@ extends Control
 const STYLE_PILL := preload("res://assets/themes/panel_pill.tres")
 const STYLE_AMBER := preload("res://assets/themes/panel_amber.tres")
 
-@onready var progress_pill: PanelContainer = $Layout/StatusRow/ProgressPill
+@onready var progress_pill: Panel = $Layout/StatusRow/ProgressPill
 @onready var progress_label: Label = $Layout/StatusRow/ProgressPill/ProgressLabel
-@onready var cards_row: HBoxContainer = $Layout/CardsMargin/CardsRow
+@onready var cards_row: Control = $Layout/CardsMargin/CardsRow
 @onready var to_quiz_btn: Button = $Layout/FooterMargin/FooterRow/ToQuizBtn
 
 

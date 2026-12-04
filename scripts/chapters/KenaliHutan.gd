@@ -2,18 +2,18 @@ extends Control
 
 @onready var tab_functions_btn: Button = $Layout/TabBar/TabFunctionsBtn
 @onready var tab_layers_btn: Button = $Layout/TabBar/TabLayersBtn
-@onready var functions_view: HBoxContainer = $Layout/ContentMargin/FunctionsView
-@onready var layers_view: HBoxContainer = $Layout/ContentMargin/LayersView
+@onready var functions_view: Control = $Layout/ContentMargin/FunctionsView
+@onready var layers_view: Control = $Layout/ContentMargin/LayersView
 
 @onready var diagram_bg: TextureRect = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/DiagramBg
 @onready var highlight_band: ColorRect = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/HighlightBand
-@onready var layer_hotspots: VBoxContainer = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots
-@onready var layer_buttons_grid: GridContainer = $Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid
+@onready var layer_hotspots: Control = $Layout/ContentMargin/LayersView/DiagramPanel/DiagramClip/LayerHotspots
+@onready var layer_buttons_grid: Control = $Layout/ContentMargin/LayersView/InfoCol/LayerButtonsGrid
 
 @onready var height_badge: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/HeightBadge
 @onready var layer_title: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/LayerTitle
 @onready var layer_desc: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/LayerDesc
-@onready var animal_icon: TextureRect = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalIcon
+@onready var animal_icon: AnimatedSheetRect = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalIcon
 @onready var animal_name: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalName
 @onready var animal_desc: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalDesc
 @onready var animal_vo_btn: Button = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalVoBtn
@@ -29,8 +29,19 @@ var _functions_by_id: Dictionary = {}
 var _layers: Array = []
 var _active_vo: String = ""
 
+const _LAYER_SHEET_IDS := {
+	"emergent": "elang_jawa",
+	"kanopi": "orangutan",
+	"understory": "macan_dahan",
+	"floor": "badak_jawa",
+}
+
 
 func _ready() -> void:
+	ThemeHelper.style_heading(layer_title, 22, ThemeHelper.COL_INK)
+	ThemeHelper.style_heading(animal_name, 17, ThemeHelper.COL_INK)
+	ThemeHelper.style_heading(modal_title, 22, ThemeHelper.COL_INK)
+
 	tab_functions_btn.pressed.connect(func() -> void: _switch_tab(true))
 	tab_layers_btn.pressed.connect(func() -> void: _switch_tab(false))
 	animal_vo_btn.pressed.connect(func() -> void: AudioManager.play_vo(_active_vo))
@@ -99,18 +110,27 @@ func _select_layer(index: int) -> void:
 	if index < 0 or index >= _layers.size():
 		return
 	var layer: Dictionary = _layers[index]
-	GameState.mark_layer_discovered(str(layer.get("id", "")))
+	var lid := str(layer.get("id", ""))
+	GameState.mark_layer_discovered(lid)
 	AudioManager.play_sfx("sfx_layer_zoom")
 	AudioManager.play_ambience(str(layer.get("ambience", "")))
 
 	height_badge.text = str(layer.get("height", ""))
-	height_badge.add_theme_color_override("font_color", Color(str(layer.get("badge_color", "#2D6A4F"))))
+	height_badge.add_theme_color_override("font_color", Color(str(layer.get("badge_color", "#3F6B48"))))
 	layer_title.text = str(layer.get("name", ""))
 	layer_desc.text = str(layer.get("desc", ""))
 
 	animal_name.text = "%s (%s)" % [str(layer.get("animal_name", "")), str(layer.get("scientific", ""))]
 	animal_desc.text = str(layer.get("animal_desc", ""))
-	animal_icon.texture = ThemeHelper.load_visual(str(layer.get("image", "")))
+
+	var sheet_id := String(_LAYER_SHEET_IDS.get(lid, ""))
+	var sheet_tex := ThemeHelper.load_fauna_sheet(sheet_id) if not sheet_id.is_empty() else null
+	if sheet_tex != null:
+		animal_icon.set_sheet(sheet_tex, 4)
+		animal_icon.playing = true
+	else:
+		animal_icon.set_static_texture(ThemeHelper.load_visual(str(layer.get("image", ""))))
+
 	_active_vo = str(layer.get("vo", ""))
 	animal_vo_btn.text = str(layer.get("button_label", "Dengar Suara"))
 
