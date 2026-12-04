@@ -83,13 +83,13 @@
 	  "name": "4. Lantai Hutan (Forest Floor)",
 	  "height": "0-5 Meter",
 	  "desc": "Dasar hutan yang paling teduh, gelap, basah, dan kaya serasah daun gugur serta jamur pengurai yang menyuburkan tanah kembali.",
-	  "animal_name": "Tapir Asia",
-	  "scientific": "Tapirus indicus",
-	  "animal_desc": "Mamalia berbelalai pendek berwarna hitam-putih yang memakan tunas muda di lantai hutan.",
-	  "image": "res://assets/visual/flora_fauna/tapir_asia.svg",
+	  "animal_name": "Badak Jawa",
+	  "scientific": "Rhinoceros sondaicus",
+	  "animal_desc": "Mamalia langka bercula satu dengan lipatan kulit tebal yang menjelajahi semak lebat di lantai hutan.",
+	  "image": "res://assets/visual/flora_fauna/badak_jawa.svg",
 	  "ambience": "amb_layer4_dripping",
-	  "vo": "vo_tapir_call",
-	  "button_label": "Dengar Siulan Tapir",
+	  "vo": "vo_badak_jawa",
+	  "button_label": "Dengar Lenguhan Badak",
 	  "badge_color": "#7C2D12"
 	}
   ]

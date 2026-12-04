@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RimbaKu"
-config/description="Visual Novel Interaktif: Belajar dan Menjaga Hutan Indonesia"
+config/description="Belajar dan Menjaga Hutan Indonesia"
 run/main_scene="res://scenes/main/SplashScreen.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://assets/visual/ui/app_icon.svg"
