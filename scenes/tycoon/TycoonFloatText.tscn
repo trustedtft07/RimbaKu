@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="FontVariation" path="res://assets/fonts/fredoka_bold.tres" id="1"]
+
+[node name="TycoonFloatText" type="Label"]
+offset_right = 180.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.247, 0.42, 0.282, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 24
+text = "+12 Energi"
+horizontal_alignment = 1
