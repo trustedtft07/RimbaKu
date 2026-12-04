@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/SplashScreen.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/app_icon.svg" id="3"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="4"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_leaf.svg" id="5"]
@@ -27,7 +27,7 @@ texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TopRight" type="MarginContainer" parent="."]
+[node name="TopRight" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -35,71 +35,113 @@ anchor_right = 1.0
 offset_left = -184.0
 offset_bottom = 72.0
 grow_horizontal = 0
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 24
+mouse_filter = 2
 
 [node name="MuteBtn" type="Button" parent="TopRight"]
-custom_minimum_size = Vector2(148, 44)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 62.0
+grow_horizontal = 0
 theme_type_variation = &"SecondaryButton"
 text = "Suara: Hidup"
 icon = ExtResource("6")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="HeroBox" type="VBoxContainer" parent="Center"]
-layout_mode = 2
-theme_override_constants/separation = 18
-alignment = 1
+[node name="HeroBox" type="Control" parent="Center"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -203.0
+offset_right = 290.0
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Icon" type="TextureRect" parent="Center/HeroBox"]
 custom_minimum_size = Vector2(132, 132)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 0
+offset_left = 224.0
+offset_right = 356.0
+offset_bottom = 132.0
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleCard" type="PanelContainer" parent="Center/HeroBox"]
-custom_minimum_size = Vector2(580, 0)
-layout_mode = 2
+[node name="TitleCard" type="Panel" parent="Center/HeroBox"]
+layout_mode = 0
+offset_top = 150.0
+offset_right = 580.0
+offset_bottom = 272.0
 theme_override_styles/panel = ExtResource("4")
 
-[node name="VBox" type="VBoxContainer" parent="Center/HeroBox/TitleCard"]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="VBox" type="Control" parent="Center/HeroBox/TitleCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TitleLabel" type="Label" parent="Center/HeroBox/TitleCard/VBox"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 59.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 44
 text = "RimbaKu"
 horizontal_alignment = 1
 
 [node name="SubLabel" type="Label" parent="Center/HeroBox/TitleCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.176471, 0.415686, 0.309804, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 64.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.247059, 0.419608, 0.282353, 1)
 theme_override_font_sizes/font_size = 18
-text = "Visual Novel Interaktif: Belajar dan Menjaga Hutan Indonesia"
+text = "Belajar & Menjaga Hutan Indonesia"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="StartBtn" type="Button" parent="Center/HeroBox"]
-custom_minimum_size = Vector2(280, 56)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 0
+offset_left = 150.0
+offset_top = 290.0
+offset_right = 430.0
+offset_bottom = 346.0
 theme_override_font_sizes/font_size = 18
 text = "Mulai Petualangan"
 icon = ExtResource("5")
 
 [node name="SkipToHubBtn" type="Button" parent="Center/HeroBox"]
-custom_minimum_size = Vector2(240, 42)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 0
+offset_left = 170.0
+offset_top = 364.0
+offset_right = 410.0
+offset_bottom = 406.0
 theme_type_variation = &"SecondaryButton"
 text = "Langsung ke Menu Utama"

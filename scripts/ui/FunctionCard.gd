@@ -1,5 +1,5 @@
 @tool
-extends PanelContainer
+extends Panel
 
 signal fact_requested(func_id: String)
 
@@ -37,6 +37,7 @@ signal fact_requested(func_id: String)
 
 
 func _ready() -> void:
+	ThemeHelper.style_heading(title_label, 20, ThemeHelper.COL_INK)
 	accent_bar.color = accent_color
 	title_label.text = title
 	desc_label.text = short_desc

@@ -1,4 +1,4 @@
-extends MarginContainer
+extends Control
 
 const ICON_VOL_ON := preload("res://assets/visual/ui/icons/ic_volume_on.svg")
 const ICON_VOL_MUTED := preload("res://assets/visual/ui/icons/ic_volume_muted.svg")
@@ -13,6 +13,7 @@ const ICON_VOL_MUTED := preload("res://assets/visual/ui/icons/ic_volume_muted.sv
 
 
 func _ready() -> void:
+	ThemeHelper.style_heading(title_label, 18, ThemeHelper.COL_INK)
 	set_title(screen_title)
 	home_btn.visible = show_navigation
 	back_btn.visible = show_navigation

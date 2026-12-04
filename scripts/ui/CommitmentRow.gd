@@ -1,5 +1,5 @@
 @tool
-extends PanelContainer
+extends Panel
 
 signal commitment_toggled(index: int, checked: bool)
 

@@ -3,11 +3,11 @@ extends Control
 @onready var speech_label: Label = $Layout/Body/Columns/LeftGuide/SpeechBubble/SpeechLabel
 @onready var replay_btn: Button = $Layout/Body/Columns/LeftGuide/UtilityRow/ReplayPrologueBtn
 @onready var credits_btn: Button = $Layout/Body/Columns/LeftGuide/UtilityRow/CreditsBtn
-@onready var card_kenali: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKenali
-@onready var card_koleksi: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKoleksi
-@onready var card_kuis: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKuis
-@onready var card_aksi: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardAksi
-@onready var card_tycoon: PanelContainer = $Layout/Body/Columns/RightMenu/CardTycoon
+@onready var card_kenali: Panel = $Layout/Body/Columns/RightMenu/MenuGrid/CardKenali
+@onready var card_koleksi: Panel = $Layout/Body/Columns/RightMenu/MenuGrid/CardKoleksi
+@onready var card_kuis: Panel = $Layout/Body/Columns/RightMenu/MenuGrid/CardKuis
+@onready var card_aksi: Panel = $Layout/Body/Columns/RightMenu/MenuGrid/CardAksi
+@onready var card_tycoon: Panel = $Layout/Body/Columns/RightMenu/CardTycoon
 @onready var credits_modal: ColorRect = $CreditsModal
 
 
@@ -36,7 +36,7 @@ func _refresh_progress() -> void:
 	var layers_done := GameState.discovered_layers.size()
 	var specs_done := GameState.unlocked_specimens.size()
 
-	card_kenali.progress_text = "Fungsi %d/3 | Lapisan %d/4" % [funcs_done, layers_done]
+	card_kenali.progress_text = "Fungsi %d/3 · Lapisan %d/4" % [funcs_done, layers_done]
 	card_koleksi.progress_text = "%d/5 Kartu Terbuka" % specs_done
 	card_kuis.progress_text = ("Skor Terbaik: %d/8" % GameState.best_quiz_score) if GameState.quiz_played else "Belum Dicoba"
 	card_aksi.progress_text = "%d/5 Komitmen" % GameState.get_checked_count()
@@ -51,4 +51,4 @@ func _refresh_progress() -> void:
 	elif not GameState.actions_completed:
 		speech_label.text = "Skor kuis terbaikmu %d/8. Ayo lanjut ke Aksi Kita untuk menanam pohon!" % GameState.best_quiz_score
 	else:
-		speech_label.text = "Terima kasih, Penjaga Hutan! Kamu bisa jelajahi bab mana saja lagi."
+		speech_label.text = "Terima kasih, Penjaga Hutan! Kamu bisa jelajahi bab mana saja atau rawat Suaka RimbaKu."

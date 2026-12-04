@@ -4,12 +4,14 @@ const ICON_VOL_ON := preload("res://assets/visual/ui/icons/ic_volume_on.svg")
 const ICON_VOL_MUTED := preload("res://assets/visual/ui/icons/ic_volume_muted.svg")
 
 @onready var icon_rect: TextureRect = $Center/HeroBox/Icon
+@onready var title_label: Label = $Center/HeroBox/TitleCard/VBox/TitleLabel
 @onready var start_btn: Button = $Center/HeroBox/StartBtn
 @onready var skip_to_hub_btn: Button = $Center/HeroBox/SkipToHubBtn
 @onready var mute_btn: Button = $TopRight/MuteBtn
 
 
 func _ready() -> void:
+	ThemeHelper.style_heading(title_label, 48, ThemeHelper.COL_INK)
 	start_btn.pressed.connect(_on_start_pressed)
 	skip_to_hub_btn.pressed.connect(_on_skip_to_hub_pressed)
 	mute_btn.pressed.connect(_on_mute_pressed)
@@ -18,10 +20,10 @@ func _ready() -> void:
 
 	AudioManager.play_bgm("bgm_splash_theme")
 
-	icon_rect.scale = Vector2(0.8, 0.8)
+	icon_rect.scale = Vector2(0.84, 0.84)
 	icon_rect.pivot_offset = icon_rect.custom_minimum_size * 0.5
 	var tween := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(icon_rect, "scale", Vector2.ONE, 0.45)
+	tween.tween_property(icon_rect, "scale", Vector2.ONE, 0.42)
 
 
 func _on_start_pressed() -> void:

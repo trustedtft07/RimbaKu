@@ -1,20 +1,297 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/LeafTransition.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_curtain.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_fringe_top.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_fringe_bottom.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_emblem.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_mid.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_light.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/leaf_transition/leaf_gold.svg" id="8"]
 
 [node name="LeafTransition" type="CanvasLayer"]
 layer = 100
 script = ExtResource("1")
 
-[node name="Curtain" type="TextureRect" parent="."]
+[node name="Root" type="Control" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Curtain" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root/Curtain"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.247059, 0.419608, 0.282353, 1)
+
+[node name="ShadeBand" type="ColorRect" parent="Root/Curtain/Backdrop"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.2, 0.345098, 0.231373, 0.45)
+
+[node name="HighlightBand" type="ColorRect" parent="Root/Curtain/Backdrop"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.388235, 0.580392, 0.376471, 0.22)
+
+[node name="FringeTop" type="TextureRect" parent="Root/Curtain"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -108.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
 texture = ExtResource("2")
 expand_mode = 1
-stretch_mode = 6
-modulate = Color(1, 1, 1, 0)
+
+[node name="FringeBottom" type="TextureRect" parent="Root/Curtain"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -52.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Emblem" type="TextureRect" parent="Root/Curtain"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -74.0
+offset_right = 74.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(74, 74)
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SwirlLeaves" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Leaf1" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 92.0
+offset_right = 166.0
+offset_bottom = 172.0
+rotation = -0.45
+pivot_offset = Vector2(40, 40)
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf2" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 186.0
+offset_right = 338.0
+offset_bottom = 260.0
+rotation = 0.52
+pivot_offset = Vector2(37, 37)
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf3" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 74.0
+offset_right = 514.0
+offset_bottom = 146.0
+rotation = -0.28
+pivot_offset = Vector2(36, 36)
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf4" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 86.0
+offset_right = 824.0
+offset_bottom = 162.0
+rotation = 0.36
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf5" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 964.0
+offset_top = 162.0
+offset_right = 1042.0
+offset_bottom = 240.0
+rotation = -0.56
+pivot_offset = Vector2(39, 39)
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf6" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 1118.0
+offset_top = 82.0
+offset_right = 1194.0
+offset_bottom = 158.0
+rotation = 0.42
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf7" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 342.0
+offset_right = 202.0
+offset_bottom = 416.0
+rotation = 0.62
+pivot_offset = Vector2(37, 37)
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf8" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 486.0
+offset_right = 430.0
+offset_bottom = 568.0
+rotation = -0.34
+pivot_offset = Vector2(41, 41)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf9" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 892.0
+offset_top = 348.0
+offset_right = 972.0
+offset_bottom = 428.0
+rotation = 0.48
+pivot_offset = Vector2(40, 40)
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf10" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 428.0
+offset_right = 1180.0
+offset_bottom = 512.0
+rotation = -0.44
+pivot_offset = Vector2(42, 42)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf11" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 556.0
+offset_right = 188.0
+offset_bottom = 632.0
+rotation = 0.25
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf12" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 548.0
+offset_right = 620.0
+offset_bottom = 624.0
+rotation = 0.58
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf13" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 562.0
+offset_right = 842.0
+offset_bottom = 636.0
+rotation = -0.52
+pivot_offset = Vector2(37, 37)
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leaf14" type="TextureRect" parent="Root/SwirlLeaves"]
+layout_mode = 0
+offset_left = 1034.0
+offset_top = 564.0
+offset_right = 1112.0
+offset_bottom = 642.0
+rotation = 0.31
+pivot_offset = Vector2(39, 39)
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5

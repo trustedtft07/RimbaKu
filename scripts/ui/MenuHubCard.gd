@@ -1,5 +1,5 @@
 @tool
-extends PanelContainer
+extends Panel
 
 signal opened(target_scene: String)
 
@@ -43,6 +43,7 @@ signal opened(target_scene: String)
 
 
 func _ready() -> void:
+	ThemeHelper.style_heading(title_label, 20, ThemeHelper.COL_INK)
 	title_label.text = title
 	subtitle_label.text = subtitle
 	progress_label.text = progress_text

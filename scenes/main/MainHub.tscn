@@ -1,17 +1,18 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/MainHub.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/CreditsModal.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MenuHubCard.tscn" id="4"]
-[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="5"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="6"]
-[ext_resource type="Texture2D" path="res://assets/visual/characters/rani_happy.svg" id="7"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_4.svg" id="8"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="9"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/cenderawasih.svg" id="10"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_5.svg" id="11"]
-[ext_resource type="Texture2D" path="res://assets/visual/tycoon/trees/tree_pohon_buah.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/visual/tycoon/trees/flora_meranti.svg" id="12"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="14"]
 
 [node name="MainHub" type="Control"]
 layout_mode = 3
@@ -33,89 +34,127 @@ texture = ExtResource("5")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Layout" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
+mouse_filter = 2
 
 [node name="TopHud" parent="Layout" instance=ExtResource("2")]
-layout_mode = 2
+layout_mode = 1
 screen_title = "RimbaKu - Pos Penjelajah"
 show_navigation = false
 
-[node name="Body" type="MarginContainer" parent="Layout"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 20
+[node name="Body" type="Control" parent="Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Columns" type="HBoxContainer" parent="Layout/Body"]
-layout_mode = 2
-theme_override_constants/separation = 32
+[node name="Columns" type="Control" parent="Layout/Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = -40.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="LeftGuide" type="VBoxContainer" parent="Layout/Body/Columns"]
-custom_minimum_size = Vector2(360, 0)
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 2
+[node name="LeftGuide" type="Control" parent="Layout/Body/Columns"]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 628.0
+mouse_filter = 2
 
-[node name="SpeechBubble" type="PanelContainer" parent="Layout/Body/Columns/LeftGuide"]
-layout_mode = 2
+[node name="SpeechBubble" type="Panel" parent="Layout/Body/Columns/LeftGuide"]
+layout_mode = 0
+offset_top = 132.0
+offset_right = 360.0
+offset_bottom = 224.0
 theme_override_styles/panel = ExtResource("6")
 
 [node name="SpeechLabel" type="Label" parent="Layout/Body/Columns/LeftGuide/SpeechBubble"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 16
 text = "Halo! Belum tahu mulai dari mana? Coba buka Kenali Hutan dulu!"
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="RaniSprite" type="TextureRect" parent="Layout/Body/Columns/LeftGuide"]
 custom_minimum_size = Vector2(280, 340)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("7")
+layout_mode = 0
+offset_left = 40.0
+offset_top = 236.0
+offset_right = 320.0
+offset_bottom = 576.0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("13")
+sheet_texture = ExtResource("14")
 
-[node name="UtilityRow" type="HBoxContainer" parent="Layout/Body/Columns/LeftGuide"]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
+[node name="UtilityRow" type="Control" parent="Layout/Body/Columns/LeftGuide"]
+layout_mode = 0
+offset_top = 582.0
+offset_right = 360.0
+offset_bottom = 626.0
 
 [node name="ReplayPrologueBtn" type="Button" parent="Layout/Body/Columns/LeftGuide/UtilityRow"]
-custom_minimum_size = Vector2(150, 42)
-layout_mode = 2
+layout_mode = 0
+offset_left = 40.0
+offset_right = 190.0
+offset_bottom = 42.0
 theme_type_variation = &"SecondaryButton"
 text = "Ulang Prolog"
 
 [node name="CreditsBtn" type="Button" parent="Layout/Body/Columns/LeftGuide/UtilityRow"]
-custom_minimum_size = Vector2(120, 42)
-layout_mode = 2
+layout_mode = 0
+offset_left = 200.0
+offset_right = 320.0
+offset_bottom = 42.0
 theme_type_variation = &"SecondaryButton"
 text = "Kredit"
 
-[node name="RightMenu" type="VBoxContainer" parent="Layout/Body/Columns"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_constants/separation = 16
+[node name="RightMenu" type="Control" parent="Layout/Body/Columns"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 392.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="MenuGrid" type="GridContainer" parent="Layout/Body/Columns/RightMenu"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/h_separation = 18
-theme_override_constants/v_separation = 16
-columns = 2
+[node name="MenuGrid" type="Control" parent="Layout/Body/Columns/RightMenu"]
+layout_mode = 0
+offset_right = 808.0
+offset_bottom = 416.0
+mouse_filter = 2
 
 [node name="CardKenali" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_right = 395.0
+offset_bottom = 200.0
 title = "Kenali Hutan"
 subtitle = "Fungsi & 4 lapisan hutan tropis"
 progress_text = "Fungsi 0/3 | Lapisan 0/4"
@@ -124,7 +163,10 @@ accent_color = Color(0.176471, 0.415686, 0.309804, 1)
 target_scene = "res://scenes/chapters/KenaliHutan.tscn"
 
 [node name="CardKoleksi" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 413.0
+offset_right = 808.0
+offset_bottom = 200.0
 title = "Koleksi Rimba"
 subtitle = "Jurnal flora & fauna langka"
 progress_text = "0/5 Kartu Terbuka"
@@ -133,7 +175,10 @@ accent_color = Color(0.85098, 0.466667, 0.0235294, 1)
 target_scene = "res://scenes/chapters/KoleksiRimba.tscn"
 
 [node name="CardKuis" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_top = 216.0
+offset_right = 395.0
+offset_bottom = 416.0
 title = "Kuis Rimba"
 subtitle = "Uji pemahamanmu (8 soal)"
 progress_text = "Belum Dicoba"
@@ -142,7 +187,11 @@ accent_color = Color(0.113725, 0.435294, 0.647059, 1)
 target_scene = "res://scenes/chapters/KuisRimba.tscn"
 
 [node name="CardAksi" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
-layout_mode = 2
+layout_mode = 0
+offset_left = 413.0
+offset_top = 216.0
+offset_right = 808.0
+offset_bottom = 416.0
 title = "Aksi Kita"
 subtitle = "Komitmen & tanam pohon bersama"
 progress_text = "0/5 Komitmen"
@@ -151,12 +200,15 @@ accent_color = Color(0.0823529, 0.501961, 0.239216, 1)
 target_scene = "res://scenes/chapters/AksiKita.tscn"
 
 [node name="CardTycoon" parent="Layout/Body/Columns/RightMenu" instance=ExtResource("4")]
-layout_mode = 2
-title = "Suaka RimbaKu (Tycoon 2D/3D)"
-subtitle = "Bangun hutan bertingkat, riset habitat & undang satwa langka"
-progress_text = "Mode 2D & 3D • Baru"
+layout_mode = 0
+offset_top = 432.0
+offset_right = 808.0
+offset_bottom = 628.0
+title = "Suaka RimbaKu"
+subtitle = "Bangun 4 zona suaka hutan hujan & undang 8 satwa endemik"
+progress_text = "4 Zona · 56 Lahan"
 icon_texture = ExtResource("12")
-accent_color = Color(0.388235, 0.580392, 0.376471, 1)
+accent_color = Color(0.247059, 0.419608, 0.282353, 1)
 target_scene = "res://scenes/chapters/SuakaTycoon.tscn"
 
 [node name="CreditsModal" parent="." instance=ExtResource("3")]

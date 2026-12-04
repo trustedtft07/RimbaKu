@@ -86,15 +86,18 @@ func get_badge_info(score: int) -> Dictionary:
 
 
 func get_tycoon_summary() -> String:
-	const save_path := "user://suaka_tycoon_save.json"
+	const save_path := "user://suaka_tycoon_v2_save.json"
 	if not FileAccess.file_exists(save_path):
-		return "Mode 2D & 3D • Baru"
+		return "4 Zona · 56 Lahan"
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if not (parsed is Dictionary):
-		return "Mode 2D & 3D • Baru"
-	var fauna_dict: Dictionary = parsed.get("visited_fauna", {})
-	var energy_val := int(floor(float(parsed.get("energy", 0.0))))
-	return "Energi %d | Satwa %d/6" % [energy_val, fauna_dict.size()]
+		return "4 Zona · 56 Lahan"
+	var summary: Dictionary = parsed.get("summary", {})
+	var slots_open := int(summary.get("unlocked_slots", 6))
+	var slots_total := int(summary.get("total_slots", 56))
+	var fauna_cnt := int(summary.get("fauna_count", 0))
+	var fauna_tot := int(summary.get("fauna_total", 8))
+	return "%d/%d Lahan · %d/%d Satwa" % [slots_open, slots_total, fauna_cnt, fauna_tot]
 
 
 func toggle_mute() -> bool:
