@@ -3,10 +3,11 @@ extends Control
 @onready var speech_label: Label = $Layout/Body/Columns/LeftGuide/SpeechBubble/SpeechLabel
 @onready var replay_btn: Button = $Layout/Body/Columns/LeftGuide/UtilityRow/ReplayPrologueBtn
 @onready var credits_btn: Button = $Layout/Body/Columns/LeftGuide/UtilityRow/CreditsBtn
-@onready var card_kenali: PanelContainer = $Layout/Body/Columns/MenuGrid/CardKenali
-@onready var card_koleksi: PanelContainer = $Layout/Body/Columns/MenuGrid/CardKoleksi
-@onready var card_kuis: PanelContainer = $Layout/Body/Columns/MenuGrid/CardKuis
-@onready var card_aksi: PanelContainer = $Layout/Body/Columns/MenuGrid/CardAksi
+@onready var card_kenali: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKenali
+@onready var card_koleksi: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKoleksi
+@onready var card_kuis: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardKuis
+@onready var card_aksi: PanelContainer = $Layout/Body/Columns/RightMenu/MenuGrid/CardAksi
+@onready var card_tycoon: PanelContainer = $Layout/Body/Columns/RightMenu/CardTycoon
 @onready var credits_modal: ColorRect = $CreditsModal
 
 
@@ -17,7 +18,7 @@ func _ready() -> void:
 	)
 	credits_btn.pressed.connect(func() -> void: credits_modal.open_modal())
 
-	for card in [card_kenali, card_koleksi, card_kuis, card_aksi]:
+	for card in [card_kenali, card_koleksi, card_kuis, card_aksi, card_tycoon]:
 		card.opened.connect(_on_card_opened)
 
 	AudioManager.play_bgm("bgm_menu_theme")
@@ -39,6 +40,7 @@ func _refresh_progress() -> void:
 	card_koleksi.progress_text = "%d/5 Kartu Terbuka" % specs_done
 	card_kuis.progress_text = ("Skor Terbaik: %d/8" % GameState.best_quiz_score) if GameState.quiz_played else "Belum Dicoba"
 	card_aksi.progress_text = "%d/5 Komitmen" % GameState.get_checked_count()
+	card_tycoon.progress_text = GameState.get_tycoon_summary()
 
 	if funcs_done == 0 and layers_done == 0:
 		speech_label.text = "Halo! Belum tahu mulai dari mana? Coba buka Kenali Hutan dulu!"

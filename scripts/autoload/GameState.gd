@@ -85,6 +85,18 @@ func get_badge_info(score: int) -> Dictionary:
 	}
 
 
+func get_tycoon_summary() -> String:
+	const save_path := "user://suaka_tycoon_save.json"
+	if not FileAccess.file_exists(save_path):
+		return "Mode 2D & 3D • Baru"
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	if not (parsed is Dictionary):
+		return "Mode 2D & 3D • Baru"
+	var fauna_dict: Dictionary = parsed.get("visited_fauna", {})
+	var energy_val := int(floor(float(parsed.get("energy", 0.0))))
+	return "Energi %d | Satwa %d/6" % [energy_val, fauna_dict.size()]
+
+
 func toggle_mute() -> bool:
 	is_muted = not is_muted
 	var master_idx := AudioServer.get_bus_index("Master")

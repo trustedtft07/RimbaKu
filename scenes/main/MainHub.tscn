@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/MainHub.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="9"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/cenderawasih.svg" id="10"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_5.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/visual/tycoon/trees/tree_pohon_buah.svg" id="12"]
 
 [node name="MainHub" type="Control"]
 layout_mode = 3
@@ -100,15 +101,20 @@ layout_mode = 2
 theme_type_variation = &"SecondaryButton"
 text = "Kredit"
 
-[node name="MenuGrid" type="GridContainer" parent="Layout/Body/Columns"]
+[node name="RightMenu" type="VBoxContainer" parent="Layout/Body/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/separation = 16
+
+[node name="MenuGrid" type="GridContainer" parent="Layout/Body/Columns/RightMenu"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 16
 columns = 2
 
-[node name="CardKenali" parent="Layout/Body/Columns/MenuGrid" instance=ExtResource("4")]
+[node name="CardKenali" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
 layout_mode = 2
 title = "Kenali Hutan"
 subtitle = "Fungsi & 4 lapisan hutan tropis"
@@ -117,7 +123,7 @@ icon_texture = ExtResource("8")
 accent_color = Color(0.176471, 0.415686, 0.309804, 1)
 target_scene = "res://scenes/chapters/KenaliHutan.tscn"
 
-[node name="CardKoleksi" parent="Layout/Body/Columns/MenuGrid" instance=ExtResource("4")]
+[node name="CardKoleksi" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
 layout_mode = 2
 title = "Koleksi Rimba"
 subtitle = "Jurnal flora & fauna langka"
@@ -126,7 +132,7 @@ icon_texture = ExtResource("9")
 accent_color = Color(0.85098, 0.466667, 0.0235294, 1)
 target_scene = "res://scenes/chapters/KoleksiRimba.tscn"
 
-[node name="CardKuis" parent="Layout/Body/Columns/MenuGrid" instance=ExtResource("4")]
+[node name="CardKuis" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
 layout_mode = 2
 title = "Kuis Rimba"
 subtitle = "Uji pemahamanmu (8 soal)"
@@ -135,7 +141,7 @@ icon_texture = ExtResource("10")
 accent_color = Color(0.113725, 0.435294, 0.647059, 1)
 target_scene = "res://scenes/chapters/KuisRimba.tscn"
 
-[node name="CardAksi" parent="Layout/Body/Columns/MenuGrid" instance=ExtResource("4")]
+[node name="CardAksi" parent="Layout/Body/Columns/RightMenu/MenuGrid" instance=ExtResource("4")]
 layout_mode = 2
 title = "Aksi Kita"
 subtitle = "Komitmen & tanam pohon bersama"
@@ -143,6 +149,15 @@ progress_text = "0/5 Komitmen"
 icon_texture = ExtResource("11")
 accent_color = Color(0.0823529, 0.501961, 0.239216, 1)
 target_scene = "res://scenes/chapters/AksiKita.tscn"
+
+[node name="CardTycoon" parent="Layout/Body/Columns/RightMenu" instance=ExtResource("4")]
+layout_mode = 2
+title = "Suaka RimbaKu (Tycoon 2D/3D)"
+subtitle = "Bangun hutan bertingkat, riset habitat & undang satwa langka"
+progress_text = "Mode 2D & 3D • Baru"
+icon_texture = ExtResource("12")
+accent_color = Color(0.388235, 0.580392, 0.376471, 1)
+target_scene = "res://scenes/chapters/SuakaTycoon.tscn"
 
 [node name="CreditsModal" parent="." instance=ExtResource("3")]
 visible = false

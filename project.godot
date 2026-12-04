@@ -16,10 +16,6 @@ run/main_scene="res://scenes/main/SplashScreen.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://assets/visual/ui/app_icon.svg"
 
-[audio]
-
-buses/default_bus_layout="res://default_bus_layout.tres"
-
 [autoload]
 
 GameState="*res://scripts/autoload/GameState.gd"
@@ -31,11 +27,6 @@ SceneRouter="*res://scripts/autoload/SceneRouter.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
-
-[gui]
-
-theme/custom="res://assets/themes/rimbaku_theme.tres"
 
 [file_customization]
 
@@ -45,6 +36,10 @@ folder_colors={
 "res://scenes/": "yellow",
 "res://scripts/": "green"
 }
+
+[gui]
+
+theme/custom="res://assets/themes/rimbaku_theme.tres"
 
 [rendering]
 
