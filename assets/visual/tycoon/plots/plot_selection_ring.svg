@@ -1,3 +1,4 @@
-<svg width="220" height="126" viewBox="0 0 220 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="110" cy="63" rx="102" ry="54" fill="#EAB854" fill-opacity="0.16" stroke="#EAB854" stroke-width="4" stroke-dasharray="10 7"/>
+<svg width="160" height="84" viewBox="0 0 160 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="80" cy="42" rx="74" ry="34" fill="#EAB854" fill-opacity="0.18" stroke="#EAB854" stroke-width="5" stroke-dasharray="14 8"/>
+<ellipse cx="80" cy="42" rx="64" ry="27" stroke="#FFFDF8" stroke-width="2.5" stroke-opacity="0.9"/>
 </svg>
