@@ -1,90 +1,90 @@
 [
   {
-    "question": "Gas berbahaya apa yang diserap oleh daun pohon untuk membantu mengurangi pemanasan global?",
-    "options": [
-      "Karbon Dioksida (CO2)",
-      "Gas Helium",
-      "Uap Air Murni",
+	"question": "Gas berbahaya apa yang diserap oleh daun pohon untuk membantu mengurangi pemanasan global?",
+	"options": [
+	  "Karbon Dioksida (CO2)",
+	  "Gas Helium",
+	  "Uap Air Murni",
       "Gas Neon"
-    ],
-    "correct_index": 0,
-    "explanation": "Tepat! Pohon menyerap karbon dioksida (CO2) saat fotosintesis dan melepaskan oksigen (O2)."
+	],
+	"correct_index": 0,
+	"explanation": "Tepat! Pohon menyerap karbon dioksida (CO2) saat fotosintesis dan melepaskan oksigen (O2)."
   },
   {
-    "question": "Bagaimana peran hutan dalam mencegah banjir bandang dan tanah longsor di perbukitan?",
-    "options": [
-      "Membekukan air hujan menjadi es",
-      "Akar pohon mengikat tanah & menyerap air hujan",
-      "Menghalangi awan agar tidak turun hujan",
+	"question": "Bagaimana peran hutan dalam mencegah banjir bandang dan tanah longsor di perbukitan?",
+	"options": [
+	  "Membekukan air hujan menjadi es",
+	  "Akar pohon mengikat tanah & menyerap air hujan",
+	  "Menghalangi awan agar tidak turun hujan",
       "Mengubah tanah menjadi batu keras"
-    ],
-    "correct_index": 1,
-    "explanation": "Benar! Jaringan akar pohon mencengkeram tanah dan serasah hutan menyerap air hujan layaknya spons raksasa."
+	],
+	"correct_index": 1,
+	"explanation": "Benar! Jaringan akar pohon mencengkeram tanah dan serasah hutan menyerap air hujan layaknya spons raksasa."
   },
   {
-    "question": "Lapisan hutan tropis paling atas (> 40 meter) yang menjadi tempat bersarang Elang Jawa disebut...",
-    "options": [
-      "Lantai Hutan",
-      "Understory",
-      "Lapisan Kanopi",
+	"question": "Lapisan hutan tropis paling atas (> 40 meter) yang menjadi tempat bersarang Elang Jawa disebut...",
+	"options": [
+	  "Lantai Hutan",
+	  "Understory",
+	  "Lapisan Kanopi",
       "Lapisan Emergent"
-    ],
-    "correct_index": 3,
-    "explanation": "Hebat! Lapisan Emergent adalah puncak pohon tertinggi (> 40 m) tempat Elang Jawa bersarang."
+	],
+	"correct_index": 3,
+	"explanation": "Hebat! Lapisan Emergent adalah puncak pohon tertinggi (> 40 m) tempat Elang Jawa bersarang."
   },
   {
-    "question": "Di lapisan hutan manakah Orangutan sering berayun dari dahan ke dahan dan membuat sarang?",
-    "options": [
-      "Lapisan Kanopi (20-40 m)",
-      "Lantai Hutan (0-5 m)",
-      "Akar Bawah Tanah",
+	"question": "Di lapisan hutan manakah Orangutan sering berayun dari dahan ke dahan dan membuat sarang?",
+	"options": [
+	  "Lapisan Kanopi (20-40 m)",
+	  "Lantai Hutan (0-5 m)",
+	  "Akar Bawah Tanah",
       "Padang Rumput"
-    ],
-    "correct_index": 0,
-    "explanation": "Betul! Sekitar 70-80% satwa hutan tropis termasuk Orangutan hidup di Lapisan Kanopi."
+	],
+	"correct_index": 0,
+	"explanation": "Betul! Sekitar 70-80% satwa hutan tropis termasuk Orangutan hidup di Lapisan Kanopi."
   },
   {
-    "question": "Manakah di antara satwa berikut yang merupakan kucing liar pemanjat lincah di lapisan Understory?",
-    "options": [
-      "Tapir Asia",
-      "Macan Dahan",
-      "Badak Jawa",
+	"question": "Manakah di antara satwa berikut yang merupakan kucing liar pemanjat lincah di lapisan Understory?",
+	"options": [
+	  "Tapir Asia",
+	  "Macan Dahan",
+	  "Badak Jawa",
       "Burung Cenderawasih"
-    ],
-    "correct_index": 1,
-    "explanation": "Tepat! Macan Dahan memiliki ekor panjang untuk menjaga keseimbangan di lapisan Understory."
+	],
+	"correct_index": 1,
+	"explanation": "Tepat! Macan Dahan memiliki ekor panjang untuk menjaga keseimbangan di lapisan Understory."
   },
   {
-    "question": "Di taman nasional manakah populasi alami Badak Jawa bercula satu ini dilindungi?",
-    "options": [
-      "Tanjung Puting, Kalimantan",
-      "Bukit Barisan, Sumatra",
-      "Ujung Kulon, Banten",
+	"question": "Di taman nasional manakah populasi alami Badak Jawa bercula satu ini dilindungi?",
+	"options": [
+	  "Tanjung Puting, Kalimantan",
+	  "Bukit Barisan, Sumatra",
+	  "Ujung Kulon, Banten",
       "Lorentz, Papua"
-    ],
-    "correct_index": 2,
-    "explanation": "Benar! Badak Jawa hidup terlindungi secara alami di Taman Nasional Ujung Kulon, Banten."
+	],
+	"correct_index": 2,
+	"explanation": "Benar! Badak Jawa hidup terlindungi secara alami di Taman Nasional Ujung Kulon, Banten."
   },
   {
-    "question": "Bunga tunggal terbesar di dunia asal Bengkulu yang hidup tanpa akar maupun daun sendiri adalah...",
-    "options": [
-      "Anggrek Hitam",
-      "Bunga Edelweiss",
-      "Rafflesia Arnoldii",
+	"question": "Bunga tunggal terbesar di dunia asal Bengkulu yang hidup tanpa akar maupun daun sendiri adalah...",
+	"options": [
+	  "Anggrek Hitam",
+	  "Bunga Edelweiss",
+	  "Rafflesia Arnoldii",
       "Kantong Semar"
-    ],
-    "correct_index": 2,
-    "explanation": "Mantap! Rafflesia Arnoldii dapat mekar hingga diameter 1 meter di hutan Sumatra."
+	],
+	"correct_index": 2,
+	"explanation": "Mantap! Rafflesia Arnoldii dapat mekar hingga diameter 1 meter di hutan Sumatra."
   },
   {
-    "question": "Apa yang membuat Harimau Sumatra berbeda dari subspesies harimau lainnya di dunia?",
-    "options": [
-      "Memiliki sayap kecil",
-      "Corak lorengnya paling rapat & ukuran tubuh kompak",
-      "Tidak bisa berenang di sungai",
+	"question": "Apa yang membuat Harimau Sumatra berbeda dari subspesies harimau lainnya di dunia?",
+	"options": [
+	  "Memiliki sayap kecil",
+	  "Corak lorengnya paling rapat & ukuran tubuh kompak",
+	  "Tidak bisa berenang di sungai",
       "Berwarna putih polos tanpa garis"
-    ],
-    "correct_index": 1,
-    "explanation": "Sempurna! Loreng yang rapat dan ukuran tubuh yang kompak membantu Harimau Sumatra berkamuflase di rimba tropis."
+	],
+	"correct_index": 1,
+	"explanation": "Sempurna! Loreng yang rapat dan ukuran tubuh yang kompak membantu Harimau Sumatra berkamuflase di rimba tropis."
   }
 ]

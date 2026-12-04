@@ -1,0 +1,389 @@
+{
+  "plots": [
+    { "index": 0, "pos_2d": [0.180, 0.510], "pos_3d": [-5.6, -2.2], "unlock_level": 1 },
+    { "index": 1, "pos_2d": [0.388, 0.484], "pos_3d": [-1.6, -2.6], "unlock_level": 1 },
+    { "index": 2, "pos_2d": [0.590, 0.490], "pos_3d": [2.4, -2.4], "unlock_level": 1 },
+    { "index": 3, "pos_2d": [0.781, 0.506], "pos_3d": [5.8, -2.0], "unlock_level": 1 },
+    { "index": 4, "pos_2d": [0.218, 0.708], "pos_3d": [-5.2, 2.5], "unlock_level": 1 },
+    { "index": 5, "pos_2d": [0.444, 0.727], "pos_3d": [-0.8, 2.8], "unlock_level": 1 },
+    { "index": 6, "pos_2d": [0.623, 0.728], "pos_3d": [2.4, 2.8], "unlock_level": 2 },
+    { "index": 7, "pos_2d": [0.788, 0.694], "pos_3d": [5.4, 2.3], "unlock_level": 3 },
+    { "index": 8, "pos_2d": [0.887, 0.558], "pos_3d": [7.5, -0.2], "unlock_level": 4 }
+  ],
+  "layers": [
+    {
+      "id": "lantai",
+      "name": "Lantai Hutan",
+      "subtitle": "0-5m • Tanah subur, bibit perintis & inang Rafflesia",
+      "unlocked_default": true,
+      "research_id": "",
+      "tint_2d": "#FFFFFF",
+      "sky_3d": "#E5F2E4"
+    },
+    {
+      "id": "understory",
+      "name": "Understory",
+      "subtitle": "5-20m • Semak teduh & jalur Macan Dahan",
+      "unlocked_default": false,
+      "research_id": "hab_understory",
+      "tint_2d": "#EBF4E8",
+      "sky_3d": "#D8EBDC"
+    },
+    {
+      "id": "kanopi",
+      "name": "Kanopi",
+      "subtitle": "20-40m • Atap hijau tempat Orangutan & Cenderawasih",
+      "unlocked_default": false,
+      "research_id": "hab_kanopi",
+      "tint_2d": "#F5F9EB",
+      "sky_3d": "#E3F2EC"
+    },
+    {
+      "id": "emergent",
+      "name": "Emergent",
+      "subtitle": ">40m • Pucuk Meranti Raksasa & sarang Elang Jawa",
+      "unlocked_default": false,
+      "research_id": "hab_emergent",
+      "tint_2d": "#FFFDF2",
+      "sky_3d": "#EEF5E0"
+    }
+  ],
+  "trees": [
+    {
+      "id": "perintis",
+      "name": "Pohon Perintis",
+      "tag": "Lantai Hutan",
+      "meta": "Lantai Hutan • +4/dtk",
+      "base_cost": 40,
+      "upgrade_mult": 1.65,
+      "max_level": 5,
+      "energy_rate": 4.0,
+      "research_rate_min": 0.0,
+      "research_req": "",
+      "icon_svg": "res://assets/visual/tycoon/trees/tree_perintis_lv1.svg",
+      "stage_svgs": [
+        "res://assets/visual/tycoon/trees/tree_perintis_lv1.svg",
+        "res://assets/visual/tycoon/trees/tree_perintis_lv3.svg",
+        "res://assets/visual/tycoon/trees/tree_perintis_lv3.svg",
+        "res://assets/visual/tycoon/trees/tree_perintis_lv5.svg",
+        "res://assets/visual/tycoon/trees/tree_perintis_lv5.svg"
+      ],
+      "stage_glbs": [
+        "res://assets/models/tycoon/trees/tree_perintis_lv1.glb",
+        "res://assets/models/tycoon/trees/tree_perintis_lv3.glb",
+        "res://assets/models/tycoon/trees/tree_perintis_lv3.glb",
+        "res://assets/models/tycoon/trees/tree_perintis_lv5.glb",
+        "res://assets/models/tycoon/trees/tree_perintis_lv5.glb"
+      ]
+    },
+    {
+      "id": "buah",
+      "name": "Pohon Buah",
+      "tag": "Kanopi",
+      "meta": "Kanopi • +16/dtk",
+      "base_cost": 180,
+      "upgrade_mult": 1.7,
+      "max_level": 5,
+      "energy_rate": 16.0,
+      "research_rate_min": 0.0,
+      "research_req": "bot_buah",
+      "icon_svg": "res://assets/visual/tycoon/trees/tree_pohon_buah.svg",
+      "stage_svgs": [
+        "res://assets/visual/tycoon/trees/tree_pohon_buah.svg"
+      ],
+      "stage_glbs": [
+        "res://assets/models/tycoon/trees/tree_pohon_buah.glb"
+      ]
+    },
+    {
+      "id": "rafflesia",
+      "name": "Inang Rafflesia",
+      "tag": "Lantai Hutan",
+      "meta": "Lantai • +3 Riset/mnt",
+      "base_cost": 240,
+      "upgrade_mult": 1.8,
+      "max_level": 3,
+      "energy_rate": 4.0,
+      "research_rate_min": 3.0,
+      "research_req": "bot_rafflesia",
+      "icon_svg": "res://assets/visual/tycoon/trees/tree_inang_rafflesia.svg",
+      "stage_svgs": [
+        "res://assets/visual/tycoon/trees/tree_inang_rafflesia.svg"
+      ],
+      "stage_glbs": [
+        "res://assets/models/tycoon/trees/tree_inang_rafflesia.glb"
+      ]
+    },
+    {
+      "id": "meranti",
+      "name": "Meranti Raksasa",
+      "tag": "Emergent",
+      "meta": "Emergent • +45/dtk",
+      "base_cost": 520,
+      "upgrade_mult": 1.75,
+      "max_level": 5,
+      "energy_rate": 45.0,
+      "research_rate_min": 1.5,
+      "research_req": "bot_meranti",
+      "icon_svg": "res://assets/visual/tycoon/trees/tree_meranti_raksasa.svg",
+      "stage_svgs": [
+        "res://assets/visual/tycoon/trees/tree_meranti_raksasa.svg"
+      ],
+      "stage_glbs": [
+        "res://assets/models/tycoon/trees/tree_meranti_raksasa.glb"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "sumur_resapan",
+      "name": "Sumur Resapan",
+      "desc": "+30% Energi pohon sekitar",
+      "base_cost": 220,
+      "max_count": 2,
+      "research_req": "",
+      "svg": "res://assets/visual/tycoon/facilities/fac_sumur_resapan.svg",
+      "glb": "res://assets/models/tycoon/facilities/fac_sumur_resapan.glb"
+    },
+    {
+      "id": "rumah_kompos",
+      "name": "Rumah Kompos",
+      "desc": "-15% biaya upgrade pohon",
+      "base_cost": 260,
+      "max_count": 1,
+      "research_req": "",
+      "svg": "res://assets/visual/tycoon/facilities/fac_rumah_kompos.svg",
+      "glb": "res://assets/models/tycoon/facilities/fac_rumah_kompos.glb"
+    },
+    {
+      "id": "pos_pengamatan",
+      "name": "Pos Pengamatan",
+      "desc": "+4 Poin Riset tiap menit",
+      "base_cost": 300,
+      "max_count": 2,
+      "research_req": "",
+      "svg": "res://assets/visual/tycoon/facilities/fac_pos_pengamatan.svg",
+      "glb": "res://assets/models/tycoon/facilities/fac_pos_pengamatan.glb"
+    },
+    {
+      "id": "menara_kanopi",
+      "name": "Menara Kanopi",
+      "desc": "+35% produksi & aura suaka",
+      "base_cost": 680,
+      "max_count": 1,
+      "research_req": "kon_koridor",
+      "svg": "res://assets/visual/tycoon/facilities/fac_menara_kanopi.svg",
+      "glb": "res://assets/models/tycoon/facilities/fac_menara_kanopi.glb"
+    }
+  ],
+  "research": [
+    {
+      "id": "bot_perintis",
+      "category": "botani",
+      "name": "Pohon Perintis",
+      "short": "Pohon dasar Lantai Hutan (+4/dtk)",
+      "detail": "Spesies awal yang cepat tumbuh untuk memulai pemulihan lahan gundul.",
+      "cost": 0,
+      "requires": "",
+      "completed_default": true,
+      "icon": "res://assets/visual/tycoon/trees/tree_perintis_lv5.svg"
+    },
+    {
+      "id": "bot_buah",
+      "category": "botani",
+      "name": "Pohon Buah Kanopi",
+      "short": "Pohon kanopi • +16/dtk",
+      "detail": "Membuka spesies Pohon Buah yang menghasilkan energi tinggi dan menarik Orangutan serta Cenderawasih.",
+      "cost": 25,
+      "requires": "bot_perintis",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_pohon_buah.svg"
+    },
+    {
+      "id": "bot_meranti",
+      "category": "botani",
+      "name": "Meranti Raksasa",
+      "short": "Pohon Emergent (+45/dtk) • Elang",
+      "detail": "Pohon menjulang >40m dengan hasil +45 Energi Hijau/dtk. Menjadi syarat utama datangnya Elang Jawa.",
+      "cost": 60,
+      "requires": "bot_buah",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_meranti_raksasa.svg"
+    },
+    {
+      "id": "bot_rafflesia",
+      "category": "botani",
+      "name": "Inang Rafflesia",
+      "short": "Liana lantai hutan (+3 Riset/mnt)",
+      "detail": "Membuka tumbuhan inang liana tempat bunga Rafflesia Arnoldii mekar dan menghasilkan Poin Riset otomatis.",
+      "cost": 35,
+      "requires": "bot_perintis",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_inang_rafflesia.svg"
+    },
+    {
+      "id": "hab_understory",
+      "category": "habitat",
+      "name": "Zona Understory",
+      "short": "Buka lapisan ke-2 + 9 petak baru",
+      "detail": "Membuka tab lapisan Understory yang teduh dengan 9 petak lahan baru dan syarat datangnya Macan Dahan.",
+      "cost": 30,
+      "requires": "bot_perintis",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_perintis_lv3.svg"
+    },
+    {
+      "id": "hab_kanopi",
+      "category": "habitat",
+      "name": "Zona Habitat Kanopi",
+      "short": "Buka lapisan ke-3 + 9 petak baru",
+      "detail": "Membuka lapisan atap hutan tempat mayoritas satwa tropis hidup dan memperluas lahan tanammu.",
+      "cost": 45,
+      "requires": "hab_understory",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/facilities/fac_menara_kanopi.svg"
+    },
+    {
+      "id": "hab_emergent",
+      "category": "habitat",
+      "name": "Zona Emergent",
+      "short": "Buka pucuk hutan tertinggi",
+      "detail": "Membuka lapisan tertinggi hutan hujan tropis untuk menanam barisan Meranti Raksasa.",
+      "cost": 70,
+      "requires": "bot_meranti",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_meranti_raksasa.svg"
+    },
+    {
+      "id": "kon_bibit",
+      "category": "konservasi",
+      "name": "Bibit Unggul",
+      "short": "Pohon baru langsung Lv. 2",
+      "detail": "Setiap pohon baru yang ditanam langsung mulai di Level 2 dengan produksi lebih tinggi sejak awal.",
+      "cost": 30,
+      "requires": "bot_perintis",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/trees/tree_perintis_lv1.svg"
+    },
+    {
+      "id": "kon_irigasi",
+      "category": "konservasi",
+      "name": "Irigasi Embun Otomatis",
+      "short": "+20% Energi Hijau permanen",
+      "detail": "Sistem embun alami yang menyuburkan seluruh petak sehingga produksi Energi Hijau naik +20%.",
+      "cost": 40,
+      "requires": "kon_bibit",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/facilities/fac_sumur_resapan.svg"
+    },
+    {
+      "id": "kon_koridor",
+      "category": "konservasi",
+      "name": "Koridor Satwa",
+      "short": "Buka Menara Kanopi & +20% buff",
+      "detail": "Menghubungkan petak habitat sehingga membuka Menara Kanopi dan memperkuat semua bantuan satwa.",
+      "cost": 55,
+      "requires": "kon_irigasi",
+      "completed_default": false,
+      "icon": "res://assets/visual/tycoon/facilities/fac_menara_kanopi.svg"
+    }
+  ],
+  "fauna": [
+    {
+      "id": "tapir",
+      "name": "Tapir Asia",
+      "scientific": "Tapirus indicus",
+      "layer": "Lantai Hutan",
+      "specimen_id": "",
+      "vo": "vo_tapir_call",
+      "buff_text": "-15% Biaya Tanam & Upgrade",
+      "desc": "Penyebar biji alami lantai hutan.",
+      "hint": "Syarat: Tanam minimal 2 pohon di suaka",
+      "bg_hex": "#EDF4E5",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_tapir_asia.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_tapir_asia.glb",
+      "home_2d": [0.275, 0.520],
+      "home_3d": [-3.6, -1.4]
+    },
+    {
+      "id": "badak",
+      "name": "Badak Jawa",
+      "scientific": "Rhinoceros sondaicus",
+      "layer": "Lantai Hutan",
+      "specimen_id": "badak",
+      "vo": "vo_badak_jawa",
+      "buff_text": "+20% Bonus Sumur Resapan",
+      "desc": "Merawat aliran air dan jalur alami.",
+      "hint": "Syarat: Bangun 1 Sumur Resapan",
+      "bg_hex": "#E6F1F1",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_badak_jawa.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_badak_jawa.glb",
+      "home_2d": [0.310, 0.722],
+      "home_3d": [-3.1, 2.7]
+    },
+    {
+      "id": "orangutan",
+      "name": "Orangutan",
+      "scientific": "Pongo pygmaeus",
+      "layer": "Kanopi",
+      "specimen_id": "orangutan",
+      "vo": "vo_orangutan_call",
+      "buff_text": "+25% Energi Pohon Buah",
+      "desc": "Menjaga tajuk pohon tetap rimbun.",
+      "hint": "Syarat: Riset & tanam 1 Pohon Buah",
+      "bg_hex": "#FAEEE2",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_orangutan.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_orangutan.glb",
+      "home_2d": [0.478, 0.502],
+      "home_3d": [0.2, -1.9]
+    },
+    {
+      "id": "cenderawasih",
+      "name": "Cenderawasih",
+      "scientific": "Paradisaea apoda",
+      "layer": "Kanopi",
+      "specimen_id": "cenderawasih",
+      "vo": "vo_cenderawasih",
+      "buff_text": "+30% Poin Riset Otomatis",
+      "desc": "Menarik peneliti ke Pos Pengamatan.",
+      "hint": "Syarat: 1 Pohon Buah & 1 Pos Pengamatan",
+      "bg_hex": "#FAF3DF",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_cenderawasih.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_cenderawasih.glb",
+      "home_2d": [0.678, 0.495],
+      "home_3d": [4.0, -1.6]
+    },
+    {
+      "id": "macan_dahan",
+      "name": "Macan Dahan",
+      "scientific": "Neofelis diardi",
+      "layer": "Understory",
+      "specimen_id": "",
+      "vo": "vo_macan_dahan_growl",
+      "buff_text": "1.25x Produksi Global",
+      "desc": "Penjaga keseimbangan lapisan tengah.",
+      "hint": "Syarat: Buka Understory & 2 pohon Lv.3+",
+      "bg_hex": "#F4ECD8",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_macan_dahan.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_macan_dahan.glb",
+      "home_2d": [0.545, 0.620],
+      "home_3d": [1.1, 0.8]
+    },
+    {
+      "id": "elang_jawa",
+      "name": "Elang Jawa",
+      "scientific": "Nisaetus bartelsi",
+      "layer": "Emergent",
+      "specimen_id": "",
+      "vo": "vo_elang_jawa",
+      "buff_text": "1.5x Produksi Global",
+      "desc": "Pemangsa puncak penanda hutan sehat.",
+      "hint": "Syarat: Riset & tanam 1 Meranti Raksasa",
+      "bg_hex": "#F7EEDF",
+      "svg": "res://assets/visual/tycoon/fauna/fauna_elang_jawa.svg",
+      "glb": "res://assets/models/tycoon/fauna/fauna_elang_jawa.glb",
+      "home_2d": [0.695, 0.405],
+      "home_3d": [2.4, -0.4]
+    }
+  ]
+}
