@@ -24,7 +24,6 @@ func go_to(scene_path: String, push_history: bool = true) -> void:
 	if push_history and not _current_scene.is_empty() and _current_scene != scene_path:
 		_history.append(_current_scene)
 
-	AudioManager.play_sfx("sfx_transition_whoosh")
 	await _transition_layer.cover()
 
 	var err := get_tree().change_scene_to_file(scene_path)

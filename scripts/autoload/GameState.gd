@@ -1,7 +1,6 @@
 extends Node
 
 signal progress_changed
-signal mute_changed(muted: bool)
 
 var prologue_done: bool = false
 var discovered_functions: Dictionary = {}
@@ -11,7 +10,6 @@ var best_quiz_score: int = 0
 var quiz_played: bool = false
 var checked_commitments: Array[bool] = [false, false, false, false, false]
 var actions_completed: bool = false
-var is_muted: bool = false
 
 
 func load_json(path: String) -> Variant:
@@ -98,12 +96,3 @@ func get_tycoon_summary() -> String:
 	var fauna_cnt := int(summary.get("fauna_count", 0))
 	var fauna_tot := int(summary.get("fauna_total", 8))
 	return "%d/%d Lahan · %d/%d Satwa" % [slots_open, slots_total, fauna_cnt, fauna_tot]
-
-
-func toggle_mute() -> bool:
-	is_muted = not is_muted
-	var master_idx := AudioServer.get_bus_index("Master")
-	if master_idx >= 0:
-		AudioServer.set_bus_mute(master_idx, is_muted)
-	mute_changed.emit(is_muted)
-	return is_muted
