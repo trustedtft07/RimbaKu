@@ -21,6 +21,7 @@ func _ready() -> void:
 
 func cover() -> void:
 	_killActiveTween()
+	AudioManager.play_sfx("sfx_transition_whoosh", -4.0)
 	var vpSize: Vector2 = get_viewport().get_visible_rect().size
 	var startY: float = -(vpSize.y + EDGE_OVERHANG)
 

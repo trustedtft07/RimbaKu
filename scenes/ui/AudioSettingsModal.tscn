@@ -1,0 +1,234 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/AudioSettingsModal.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/fredoka_bold.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/fredoka_semibold.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_close.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_toggle_off.svg" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+bg_color = Color(0.984314, 0.964706, 0.917647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.290196, 0.211765, 0.156863, 0.24)
+shadow_size = 0
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_norm"]
+bg_color = Color(0.937255, 0.905882, 0.831373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_hover"]
+bg_color = Color(0.901961, 0.843137, 0.737255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_press"]
+bg_color = Color(0.847059, 0.776471, 0.65098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subcard"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.960784, 0.933333, 0.87451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.839216, 0.780392, 0.666667, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_toggle"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.917647, 0.721569, 0.329412, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_channels"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.960784, 0.933333, 0.87451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.839216, 0.780392, 0.666667, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="AudioSettingsModal" type="CanvasLayer"]
+layer = 90
+visible = false
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.109804, 0.168627, 0.121569, 0.52)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(468, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Center/Card/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.290196, 0.211765, 0.156863, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 22
+text = "Pengaturan Audio"
+
+[node name="CloseBtn" type="Button" parent="Root/Center/Card/VBox/Header"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+tooltip_text = "Tutup"
+theme_override_styles/normal = SubResource("StyleBoxFlat_close_norm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_close_press")
+icon = ExtResource("4")
+icon_alignment = 1
+
+[node name="MutePanel" type="PanelContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subcard")
+
+[node name="MuteRow" type="HBoxContainer" parent="Root/Center/Card/VBox/MutePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MuteIcon" type="TextureRect" parent="Root/Center/Card/VBox/MutePanel/MuteRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MuteLabel" type="Label" parent="Root/Center/Card/VBox/MutePanel/MuteRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.290196, 0.211765, 0.156863, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 15
+text = "Bisukan Semua Audio"
+
+[node name="MuteToggleBtn" type="Button" parent="Root/Center/Card/VBox/MutePanel/MuteRow"]
+custom_minimum_size = Vector2(48, 28)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Bisukan atau nyalakan semua suara"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_toggle")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_toggle")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_toggle")
+theme_override_styles/focus = SubResource("StyleBoxFlat_toggle_focus")
+toggle_mode = true
+flat = true
+icon = ExtResource("6")
+icon_alignment = 1
+
+[node name="ChannelsPanel" type="PanelContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_channels")
+
+[node name="ChannelsList" type="VBoxContainer" parent="Root/Center/Card/VBox/ChannelsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Actions" type="HBoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="ResetBtn" type="Button" parent="Root/Center/Card/VBox/Actions"]
+custom_minimum_size = Vector2(132, 40)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Reset Default"
+
+[node name="SimpanBtn" type="Button" parent="Root/Center/Card/VBox/Actions"]
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+theme_type_variation = &"ForestButton"
+text = "Simpan"

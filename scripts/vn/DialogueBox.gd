@@ -406,6 +406,7 @@ func _render_choices(choices: Array, instant: bool) -> void:
 func _on_choice_pressed(idx: int) -> void:
 	if input_locked or idx < 0 or idx >= _choice_targets.size():
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	_show_node(_choice_targets[idx], false)
 
 
@@ -431,10 +432,12 @@ func _on_next_pressed() -> void:
 	if input_locked:
 		return
 	if _is_typing:
+		AudioManager.play_sfx("sfx_btn_click")
 		if _type_tween and _type_tween.is_valid():
 			_type_tween.kill()
 		_finish_typing(false)
 		return
 	if not (_current_node.get("choices", []) as Array).is_empty():
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	_show_node(str(_current_node.get("next", "END")), false)

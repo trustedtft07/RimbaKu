@@ -6,6 +6,7 @@ extends Control
 @onready var home_btn: Button = $Row/HomeBtn
 @onready var back_btn: Button = $Row/BackBtn
 @onready var title_label: Label = $Row/TitlePill/TitleLabel
+@onready var mute_btn: Button = $Row/MuteBtn
 
 
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _ready() -> void:
 
 	home_btn.pressed.connect(_on_home_pressed)
 	back_btn.pressed.connect(_on_back_pressed)
+	AudioManager.bind_mute_button(mute_btn)
 
 
 func set_title(text: String) -> void:
@@ -25,8 +27,10 @@ func set_title(text: String) -> void:
 
 
 func _on_home_pressed() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	SceneRouter.reset_to_hub()
 
 
 func _on_back_pressed() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	SceneRouter.go_back()

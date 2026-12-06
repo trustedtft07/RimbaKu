@@ -1,7 +1,9 @@
 @tool
 extends Panel
 
+signal flip_started(specimen_id: String, to_back: bool)
 signal flipped(specimen_id: String, is_back: bool)
+signal audio_requested(vo_id: String)
 
 @export var specimen_id: String = "harimau"
 
@@ -55,6 +57,16 @@ signal flipped(specimen_id: String, is_back: bool)
 @export_multiline var habitat: String = "Hutan Pegunungan Bukit Barisan, Sumatra"
 @export_multiline var fact: String = "Satu-satunya subspesies harimau Indonesia yang masih bertahan."
 @export_multiline var threat: String = "Penyempitan dataran rendah dan perburuan liar."
+@export var audio_label: String = "Dengar Suara":
+	set(v):
+		audio_label = v
+		if is_node_ready():
+			listen_label.text = v
+@export var vo_id: String = "":
+	set(v):
+		vo_id = v
+		if is_node_ready():
+			listen_btn.visible = not v.is_empty()
 
 @onready var front_box: Control = $RootBox/FrontBox
 @onready var status_label: Label = $RootBox/FrontBox/StatusLabel
@@ -67,6 +79,8 @@ signal flipped(specimen_id: String, is_back: bool)
 @onready var back_box: Control = $RootBox/BackBox
 @onready var back_title: Label = $RootBox/BackBox/BackTitle
 @onready var detail_label: RichTextLabel = $RootBox/BackBox/DetailLabel
+@onready var listen_btn: Button = $RootBox/BackBox/ListenBtn
+@onready var listen_label: Label = $RootBox/BackBox/ListenBtn/Content/TextLabel
 @onready var flip_close_btn: Button = $RootBox/BackBox/FlipCloseBtn
 
 
@@ -77,6 +91,10 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		flip_open_btn.pressed.connect(func() -> void: animate_flip(true))
 		flip_close_btn.pressed.connect(func() -> void: animate_flip(false))
+		listen_btn.pressed.connect(func() -> void:
+			if not vo_id.is_empty():
+				audio_requested.emit(vo_id)
+		)
 
 
 func _sync_display() -> void:
@@ -92,6 +110,8 @@ func _sync_display() -> void:
 	sci_label.text = scientific_name
 	region_label.text = region
 	detail_label.text = "[b]Habitat:[/b]\n%s\n\n[b]Fakta Unik:[/b]\n%s\n\n[b]Ancaman:[/b]\n%s" % [habitat, fact, threat]
+	listen_label.text = audio_label
+	listen_btn.visible = not vo_id.is_empty()
 
 
 func set_flipped_instant(show_back: bool) -> void:
@@ -100,6 +120,7 @@ func set_flipped_instant(show_back: bool) -> void:
 
 
 func animate_flip(to_back: bool) -> void:
+	flip_started.emit(specimen_id, to_back)
 	pivot_offset = size * 0.5
 	var tween := create_tween()
 	tween.tween_property(self, "scale:x", 0.02, 0.14)

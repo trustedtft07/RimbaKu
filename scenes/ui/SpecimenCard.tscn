@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/SpecimenCard.gd" id="1"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="3"]
 [ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="5"]
 [ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_harimau_sumatra_sheet.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="7"]
+[ext_resource type="FontFile" path="res://assets/fonts/jakarta_semibold.tres" id="8"]
 
 [node name="SpecimenCard" type="Panel"]
 custom_minimum_size = Vector2(224, 415)
@@ -135,13 +137,54 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 48.0
-offset_bottom = -46.0
+offset_bottom = -86.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "[b]Habitat:[/b]
 Bukit Barisan"
+
+[node name="ListenBtn" type="Button" parent="RootBox/BackBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"SoftButton"
+
+[node name="Content" type="HBoxContainer" parent="RootBox/BackBox/ListenBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="RootBox/BackBox/ListenBtn/Content"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="Label" parent="RootBox/BackBox/ListenBtn/Content"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.247059, 0.419608, 0.282353, 1)
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 12
+text = "Suara Auman"
 
 [node name="FlipCloseBtn" type="Button" parent="RootBox/BackBox"]
 layout_mode = 1

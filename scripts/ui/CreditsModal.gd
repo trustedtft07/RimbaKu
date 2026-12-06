@@ -7,7 +7,10 @@ extends ColorRect
 
 
 func _ready() -> void:
-	close_btn.pressed.connect(hide_modal)
+	close_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		hide_modal()
+	)
 	_populate()
 
 

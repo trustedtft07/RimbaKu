@@ -20,6 +20,7 @@ config/icon="res://assets/visual/ui/app_icon.svg"
 
 GameState="*res://scripts/autoload/GameState.gd"
 SceneRouter="*res://scripts/autoload/SceneRouter.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
 
 [display]
 
