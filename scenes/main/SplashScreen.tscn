@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/SplashScreen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/visual/backgrounds/bg_forest_day.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/app_icon.svg" id="3"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="4"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_leaf.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="6"]
 
 [node name="SplashScreen" type="Control"]
 layout_mode = 3
@@ -27,15 +28,30 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="TopRight" type="Control" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -184.0
-offset_bottom = 72.0
+offset_left = -84.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 62.0
 grow_horizontal = 0
 mouse_filter = 2
+
+[node name="MuteBtn" type="Button" parent="TopRight"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_bottom = 46.0
+grow_horizontal = 0
+tooltip_text = "Matikan Suara"
+theme_type_variation = &"SecondaryButton"
+icon = ExtResource("6")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Center" type="Control" parent="."]
 layout_mode = 1

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/PrologueVN.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/vn/DialogueBox.tscn" id="2"]
@@ -10,6 +10,7 @@
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="8"]
 [ext_resource type="FontVariation" path="res://assets/fonts/fredoka_semibold.tres" id="9"]
 [ext_resource type="FontVariation" path="res://assets/fonts/jakarta_bold.tres" id="10"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="11"]
 
 [sub_resource type="Gradient" id="Gradient_scrim"]
 colors = PackedColorArray(0.290196, 0.211765, 0.156863, 0, 0.290196, 0.211765, 0.156863, 0.22)
@@ -232,7 +233,7 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -260.0
+offset_left = -312.0
 offset_bottom = 32.0
 grow_horizontal = 0
 alignment = 2
@@ -264,6 +265,15 @@ theme_override_fonts/font = ExtResource("9")
 theme_override_font_sizes/font_size = 11
 text = "Lewati"
 icon = ExtResource("7")
+
+[node name="MuteBtn" type="Button" parent="TopBar/Controls"]
+custom_minimum_size = Vector2(38, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Matikan Suara"
+icon = ExtResource("11")
+icon_alignment = 1
+expand_icon = true
 
 [node name="HistoryModal" type="ColorRect" parent="."]
 visible = false

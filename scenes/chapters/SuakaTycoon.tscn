@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://7ok4gp1fpygk" path="res://assets/visual/tycoon/icons/ic_satwa.svg" id="17"]
 [ext_resource type="Script" uid="uid://cn1m3usubguuy" path="res://scripts/ui/AnimatedSheetRect.gd" id="18"]
 [ext_resource type="Texture2D" uid="uid://dna3g275i4ini" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="20"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
 content_margin_top = 4.0
@@ -293,7 +294,8 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -150.0
+offset_left = -204.0
+offset_right = -54.0
 offset_bottom = 44.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("4")
@@ -330,6 +332,20 @@ theme_override_colors/font_color = Color(0.29, 0.212, 0.157, 1)
 theme_override_fonts/font = ExtResource("8")
 theme_override_font_sizes/font_size = 14
 text = "Lv.1 · 6/56"
+
+[node name="MuteBtn" type="Button" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_bottom = 44.0
+grow_horizontal = 0
+tooltip_text = "Matikan Suara"
+theme_type_variation = &"SecondaryButton"
+icon = ExtResource("20")
+icon_alignment = 1
+expand_icon = true
 
 [node name="BottomDockWrap" type="Control" parent="." unique_id=1762058312]
 layout_mode = 1

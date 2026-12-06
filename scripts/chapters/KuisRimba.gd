@@ -15,8 +15,6 @@ const STYLE_DANGER := preload("res://assets/themes/panel_danger.tres")
 @onready var progress_dots: Control = $Layout/Body/QuizBox/StatusHeader/ProgressDots
 @onready var timer_label: Label = $Layout/Body/QuizBox/StatusHeader/TimerPill/TimerRow/TimerLabel
 @onready var counter_label: Label = $Layout/Body/QuizBox/QuestionCard/VBox/TopMeta/CounterLabel
-@onready var rani_mini: AnimatedSheetRect = $Layout/Body/QuizBox/QuestionCard/VBox/TopMeta/RaniMini
-@onready var reaction_label: Label = $Layout/Body/QuizBox/QuestionCard/VBox/TopMeta/ReactionLabel
 @onready var question_label: Label = $Layout/Body/QuizBox/QuestionCard/VBox/QuestionLabel
 @onready var options_grid: Control = $Layout/Body/QuizBox/QuestionCard/VBox/OptionsGrid
 @onready var feedback_box: Panel = $Layout/Body/QuizBox/QuestionCard/VBox/FeedbackBox
@@ -35,18 +33,22 @@ var _current_idx: int = 0
 var _score: int = 0
 var _time_left: int = TIME_PER_QUESTION
 var _answered: bool = false
+var _quiz_layout_tween: Tween
 
 
 func _ready() -> void:
 	ThemeHelper.style_heading(intro_title, 28, ThemeHelper.COL_INK)
-	ThemeHelper.style_heading(question_label, 21, ThemeHelper.COL_INK)
+	ThemeHelper.style_heading(question_label, 22, ThemeHelper.COL_INK)
 	ThemeHelper.style_heading(badge_title, 26, ThemeHelper.COL_INK)
 	ThemeHelper.style_heading(timer_label, 18, ThemeHelper.COL_INK)
+
+	AudioManager.play_bgm("bgm_main")
 
 	start_quiz_btn.pressed.connect(_start_quiz)
 	next_question_btn.pressed.connect(_next_question)
 	retry_btn.pressed.connect(_start_quiz)
 	to_action_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
 		SceneRouter.go_to("res://scenes/chapters/AksiKita.tscn")
 	)
 	question_timer.timeout.connect(_on_tick)
@@ -61,18 +63,10 @@ func _ready() -> void:
 		_questions = loaded
 
 
-func _set_rani_mini_expression(expr_key: String) -> void:
-	var sheet: Texture2D = ThemeHelper.load_character_sheet(expr_key)
-	if sheet != null:
-		rani_mini.set_sheet(sheet, 4)
-		rani_mini.playing = true
-	else:
-		rani_mini.set_static_texture(ThemeHelper.load_character_visual(expr_key))
-
-
 func _start_quiz() -> void:
 	if _questions.is_empty():
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	_current_idx = 0
 	_score = 0
 	intro_card.visible = false
@@ -100,8 +94,7 @@ func _show_question(index: int) -> void:
 	var q: Dictionary = _questions[index]
 	counter_label.text = "Soal %d dari %d" % [index + 1, _questions.size()]
 	question_label.text = str(q.get("question", ""))
-	reaction_label.text = "Bersiap..."
-	_set_rani_mini_expression("rani_neutral")
+	_layout_question_state(false, false)
 
 	var options: Array = q.get("options", [])
 	var opt_nodes := options_grid.get_children()
@@ -134,6 +127,7 @@ func _submit_answer(chosen_idx: int) -> void:
 		return
 	_answered = true
 	question_timer.stop()
+	AudioManager.play_sfx("sfx_btn_click")
 
 	var q: Dictionary = _questions[_current_idx]
 	var correct_idx := int(q.get("correct_index", 0))
@@ -149,12 +143,8 @@ func _submit_answer(chosen_idx: int) -> void:
 
 	if chosen_idx == correct_idx:
 		_score += 1
-		reaction_label.text = "Tepat!"
-		_set_rani_mini_expression("rani_happy")
 		_set_dot_color(_current_idx, ThemeHelper.COL_CANOPY)
 	else:
-		reaction_label.text = "Hampir tepat!"
-		_set_rani_mini_expression("rani_confused")
 		_set_dot_color(_current_idx, ThemeHelper.COL_CORAL)
 
 	_show_feedback(str(q.get("explanation", "")))
@@ -172,10 +162,28 @@ func _handle_timeout() -> void:
 		btn.disabled = true
 		if i == correct_idx:
 			btn.add_theme_stylebox_override("disabled", STYLE_SUCCESS)
-	reaction_label.text = "Waktu habis!"
-	_set_rani_mini_expression("rani_shocked")
 	_set_dot_color(_current_idx, ThemeHelper.COL_AMBER)
 	_show_feedback("Waktu habis! " + str(q.get("explanation", "")))
+
+
+func _layout_question_state(show_feedback: bool, animate: bool) -> void:
+	if _quiz_layout_tween and _quiz_layout_tween.is_valid():
+		_quiz_layout_tween.kill()
+	var q_top := 36.0 if show_feedback else 44.0
+	var q_bottom := 146.0 if show_feedback else 198.0
+	var o_top := 166.0 if show_feedback else 224.0
+	var o_bottom := 326.0 if show_feedback else 384.0
+	if not animate:
+		question_label.offset_top = q_top
+		question_label.offset_bottom = q_bottom
+		options_grid.offset_top = o_top
+		options_grid.offset_bottom = o_bottom
+		return
+	_quiz_layout_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_quiz_layout_tween.tween_property(question_label, "offset_top", q_top, 0.18)
+	_quiz_layout_tween.tween_property(question_label, "offset_bottom", q_bottom, 0.18)
+	_quiz_layout_tween.tween_property(options_grid, "offset_top", o_top, 0.18)
+	_quiz_layout_tween.tween_property(options_grid, "offset_bottom", o_bottom, 0.18)
 
 
 func _set_dot_color(idx: int, col: Color) -> void:
@@ -189,12 +197,14 @@ func _set_dot_color(idx: int, col: Color) -> void:
 
 
 func _show_feedback(text: String) -> void:
+	_layout_question_state(true, true)
 	explanation_label.text = text
 	next_question_btn.text = "Lihat Hasil & Lencana" if _current_idx == _questions.size() - 1 else "Soal Berikutnya"
 	feedback_box.visible = true
 
 
 func _next_question() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	if _current_idx + 1 < _questions.size():
 		_show_question(_current_idx + 1)
 	else:

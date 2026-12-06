@@ -44,6 +44,7 @@ const OVERLAY_W: float = 427.0
 @onready var log_btn: Button = $TopBar/Controls/LogBtn
 @onready var auto_btn: Button = $TopBar/Controls/AutoBtn
 @onready var skip_btn: Button = $TopBar/Controls/SkipBtn
+@onready var mute_btn: Button = $TopBar/Controls/MuteBtn
 
 @onready var dialogue_box: Control = $DialogueBox
 @onready var history_modal: ColorRect = $HistoryModal
@@ -79,12 +80,18 @@ func _ready() -> void:
 	_style_top_pill(log_btn, false)
 	_style_top_pill(auto_btn, false)
 	_style_top_pill(skip_btn, false)
+	_style_top_pill(mute_btn, false)
+	AudioManager.bind_mute_button(mute_btn)
+	AudioManager.play_bgm("bgm_main")
 	_setup_ambient_leaves()
 	_setup_walk_layer()
 
 	log_btn.pressed.connect(_open_history_modal)
 	auto_btn.pressed.connect(_toggle_auto)
-	skip_btn.pressed.connect(_finish_prologue)
+	skip_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_finish_prologue()
+	)
 	history_close_btn.pressed.connect(_close_history_modal)
 	history_modal.gui_input.connect(_on_history_backdrop_input)
 
@@ -945,6 +952,7 @@ func _build_fauna_card() -> PanelContainer:
 
 
 func _open_history_modal() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	for c in history_list.get_children():
 		c.queue_free()
 	for entry in dialogue_box.history:
@@ -960,6 +968,7 @@ func _open_history_modal() -> void:
 
 
 func _close_history_modal() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	history_modal.visible = false
 	dialogue_box.input_locked = false
 
@@ -973,6 +982,7 @@ func _on_history_backdrop_input(ev: InputEvent) -> void:
 
 
 func _toggle_auto() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	var next_state: bool = not bool(dialogue_box.auto_mode)
 	dialogue_box.set_auto_mode(next_state)
 	auto_btn.text = "Auto: Aktif" if next_state else "Auto"

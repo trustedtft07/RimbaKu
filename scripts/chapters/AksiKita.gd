@@ -56,11 +56,19 @@ func _ready() -> void:
 	ThemeHelper.style_heading(banner_title, 24, ThemeHelper.COL_INK)
 	_setup_ending_stage()
 
+	AudioManager.play_bgm("bgm_main")
+
 	complete_btn.pressed.connect(_start_ending_cutscene)
 	next_beat_btn.pressed.connect(_on_next_beat_pressed)
-	credits_btn.pressed.connect(func() -> void: credits_modal.open_modal())
+	credits_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		credits_modal.open_modal()
+	)
 	replay_scene_btn.pressed.connect(_start_ending_cutscene)
-	home_btn.pressed.connect(func() -> void: SceneRouter.reset_to_hub())
+	home_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		SceneRouter.reset_to_hub()
+	)
 
 	var rows := checklist_container.get_children()
 	for i in range(rows.size()):
@@ -209,6 +217,7 @@ func _setup_ending_stage() -> void:
 
 func _on_commitment_toggled(index: int, checked: bool) -> void:
 	GameState.set_commitment(index, checked)
+	AudioManager.play_sfx("sfx_btn_click")
 	_sync_tree_stage(checked)
 
 
@@ -234,6 +243,7 @@ func _sync_tree_stage(animate: bool) -> void:
 
 
 func _start_ending_cutscene() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	GameState.actions_completed = true
 	checklist_view.visible = false
 	ending_view.visible = true
@@ -331,6 +341,7 @@ func _show_ending_beat(idx: int, instant: bool) -> void:
 
 
 func _on_next_beat_pressed() -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 	if _is_typing:
 		if _type_tween and _type_tween.is_valid():
 			_type_tween.kill()

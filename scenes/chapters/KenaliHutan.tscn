@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapters/KenaliHutan.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopHud.tscn" id="2"]
@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_elang_jawa_sheet.png" id="14"]
 [ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="15"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="16"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="17"]
+[ext_resource type="FontFile" path="res://assets/fonts/jakarta_semibold.tres" id="18"]
 
 [node name="KenaliHutan" type="Control"]
 layout_mode = 3
@@ -328,13 +330,49 @@ text = "Elang Jawa (Nisaetus bartelsi)"
 
 [node name="AnimalDesc" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
 layout_mode = 0
-offset_top = 26.0
+offset_top = 24.0
 offset_right = 412.0
-offset_bottom = 112.0
+offset_bottom = 78.0
 theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
 theme_override_font_sizes/font_size = 13
 text = "Pemangsa puncak berjambul khas yang bersarang di puncak pohon tertinggi."
 autowrap_mode = 2
+
+[node name="ListenBtn" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
+layout_mode = 0
+offset_top = 82.0
+offset_right = 278.0
+offset_bottom = 116.0
+theme_type_variation = &"SoftButton"
+
+[node name="Content" type="HBoxContainer" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/ListenBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/ListenBtn/Content"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("17")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="Label" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/ListenBtn/Content"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.247059, 0.419608, 0.282353, 1)
+theme_override_fonts/font = ExtResource("18")
+theme_override_font_sizes/font_size = 13
+text = "Dengar Suara Elang"
 
 [node name="LayerButtonsGrid" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol"]
 layout_mode = 0

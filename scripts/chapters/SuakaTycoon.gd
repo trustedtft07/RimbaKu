@@ -4,6 +4,17 @@ const DRAWER_CARD_SCENE := preload("res://scenes/tycoon/TycoonDrawerCard.tscn")
 const RESEARCH_CARD_SCENE := preload("res://scenes/tycoon/TycoonResearchCard.tscn")
 const FAUNA_CARD_SCENE := preload("res://scenes/tycoon/TycoonFaunaCard.tscn")
 
+const FAUNA_VO_MAP := {
+	"badak_jawa": "vo_badak_jawa",
+	"harimau_sumatra": "vo_harimau_sumatra",
+	"macan_dahan": "vo_macan_dahan_growl",
+	"tarsius": "vo_tarsius",
+	"orangutan": "vo_orangutan_call",
+	"cenderawasih": "vo_cenderawasih",
+	"elang_jawa": "vo_elang_jawa",
+	"rangkong_gading": "vo_rangkong_gading",
+}
+
 @onready var manager: TycoonManager = $TycoonManager
 @onready var world_view: TycoonView2D = $WorldView
 
@@ -15,6 +26,7 @@ const FAUNA_CARD_SCENE := preload("res://scenes/tycoon/TycoonFaunaCard.tscn")
 @onready var lbl_research_rate: Label = $TopBar/ResearchPill/Row/ResearchRateLabel
 @onready var zone_buttons_row: Control = $TopBar/ZoneSwitcher/Row
 @onready var lbl_progress: Label = $TopBar/ProgressPill/Row/ProgressLabel
+@onready var btn_mute: Button = $TopBar/MuteBtn
 
 # Bottom Dock
 @onready var btn_dock_tanam: Button = $BottomDockWrap/DockCenter/DockPanel/Row/TanamBtn
@@ -79,11 +91,15 @@ func _ready() -> void:
 	_wire_controls()
 	world_view.bind_manager(manager)
 
+	AudioManager.bind_mute_button(btn_mute)
+	AudioManager.play_bgm("bgm_main")
+
 	manager.state_changed.connect(_refresh_hud)
 	manager.slot_updated.connect(_on_slot_updated)
 	manager.zone_unlocked.connect(_on_zone_unlocked)
 	manager.research_completed.connect(_on_research_completed)
 	manager.fauna_arrived.connect(_on_fauna_arrived)
+	manager.harvest_collected.connect(_on_harvest_collected)
 	manager.sanctuary_completed.connect(_show_victory_modal)
 	manager.toast_requested.connect(_show_toast)
 
@@ -97,10 +113,15 @@ func _exit_tree() -> void:
 
 func _wire_controls() -> void:
 	world_view.slot_clicked.connect(_on_slot_clicked)
-	world_view.zone_gate_clicked.connect(_open_zone_modal)
+	world_view.zone_gate_clicked.connect(func(zid: String) -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_open_zone_modal(zid)
+	)
+	world_view.fauna_tapped.connect(_on_fauna_tapped)
 	world_view.scroll_changed.connect(_on_world_scrolled)
 
 	btn_home.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
 		manager.save_game()
 		SceneRouter.reset_to_hub()
 	)
@@ -111,26 +132,43 @@ func _wire_controls() -> void:
 		var zidx := int(zones[i]["index"])
 		var zid := String(zones[i]["id"])
 		(zbtns[i] as Button).pressed.connect(func() -> void:
+			AudioManager.play_sfx("sfx_btn_click")
 			world_view.pan_to_zone(zidx)
 			if not manager.is_zone_unlocked(zid):
 				_open_zone_modal(zid)
 		)
 
-	btn_dock_tanam.pressed.connect(func() -> void: _toggle_drawer("tanam"))
-	btn_dock_fasilitas.pressed.connect(func() -> void: _toggle_drawer("fasilitas"))
-	btn_dock_riset.pressed.connect(_open_research_modal)
-	btn_dock_satwa.pressed.connect(_open_fauna_modal)
+	btn_dock_tanam.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_toggle_drawer("tanam")
+	)
+	btn_dock_fasilitas.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_toggle_drawer("fasilitas")
+	)
+	btn_dock_riset.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_open_research_modal()
+	)
+	btn_dock_satwa.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_open_fauna_modal()
+	)
 	scroll_rail.value_changed.connect(func(v: float) -> void:
 		if not _updating_slider:
 			world_view.set_scroll_ratio(v)
 	)
 
-	btn_close_drawer.pressed.connect(_close_drawer)
+	btn_close_drawer.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_close_drawer()
+	)
 	var tab_ids := ["lantai", "understory", "kanopi", "emergent"]
 	var tabs := drawer_tabs_box.get_children()
 	for i in range(mini(tabs.size(), tab_ids.size())):
 		var zid: String = tab_ids[i]
 		(tabs[i] as Button).pressed.connect(func() -> void:
+			AudioManager.play_sfx("sfx_btn_click")
 			active_flora_layer = zid
 			_populate_drawer()
 		)
@@ -139,7 +177,10 @@ func _wire_controls() -> void:
 		if ev is InputEventMouseButton and ev.pressed:
 			_close_inspector()
 	)
-	insp_close_btn.pressed.connect(_close_inspector)
+	insp_close_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_close_inspector()
+	)
 	insp_extra_btn.pressed.connect(_on_inspector_extra)
 	insp_unlock_btn.pressed.connect(_on_inspector_unlock)
 	insp_upgrade_btn.pressed.connect(_on_inspector_upgrade)
@@ -149,13 +190,23 @@ func _wire_controls() -> void:
 		if ev is InputEventMouseButton and ev.pressed:
 			_close_modal()
 	)
-	btn_close_modal.pressed.connect(_close_modal)
+	btn_close_modal.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_close_modal()
+	)
 	zone_open_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
 		if not _pending_zone_id.is_empty():
 			manager.unlock_zone(_pending_zone_id)
 	)
-	zone_go_riset_btn.pressed.connect(_open_research_modal)
-	victory_ok_btn.pressed.connect(_close_modal)
+	zone_go_riset_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_open_research_modal()
+	)
+	victory_ok_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("sfx_btn_click")
+		_close_modal()
+	)
 
 
 func _refresh_hud() -> void:
@@ -231,6 +282,7 @@ func _on_slot_clicked(slot_id: String) -> void:
 		return
 
 	if String(s["item_id"]).is_empty():
+		AudioManager.play_sfx("sfx_btn_click")
 		_hide_inspector()
 		var stype: String = String(s["type"])
 		if stype == "tanam":
@@ -240,6 +292,8 @@ func _on_slot_clicked(slot_id: String) -> void:
 			_open_drawer(stype)
 		return
 
+	if String(s["type"]) != "satwa":
+		AudioManager.play_sfx("sfx_btn_click")
 	_close_drawer()
 	_show_inspector(slot_id)
 
@@ -266,8 +320,24 @@ func _on_research_completed(_research_id: String) -> void:
 		_populate_research_modal()
 
 
-func _on_fauna_arrived(_fauna_id: String) -> void:
+func _on_fauna_arrived(fauna_id: String) -> void:
+	_play_fauna_vo(fauna_id)
 	_refresh_hud()
+
+
+func _on_fauna_tapped(fauna_id: String) -> void:
+	AudioManager.play_sfx("sfx_btn_click")
+	_play_fauna_vo(fauna_id)
+
+
+func _play_fauna_vo(fauna_id: String) -> void:
+	var vo_id: String = String(FAUNA_VO_MAP.get(fauna_id, ""))
+	if not vo_id.is_empty():
+		AudioManager.play_vo(vo_id)
+
+
+func _on_harvest_collected(_slot_id: String, _amount: int) -> void:
+	AudioManager.play_sfx("sfx_btn_click")
 
 
 func _toggle_drawer(mode: String) -> void:
@@ -335,6 +405,7 @@ func _populate_drawer() -> void:
 			var card: Node = DRAWER_CARD_SCENE.instantiate()
 			drawer_cards_box.add_child(card)
 			card.setup_flora(f, manager.is_flora_available(fid), manager.get_plant_cost(fid, zid), func() -> void:
+				AudioManager.play_sfx("sfx_btn_click")
 				_plant_from_drawer(fid, zid)
 			)
 	elif active_drawer == "fasilitas":
@@ -347,6 +418,7 @@ func _populate_drawer() -> void:
 			var card: Node = DRAWER_CARD_SCENE.instantiate()
 			drawer_cards_box.add_child(card)
 			card.setup_facility(fac, manager.is_facility_available(fac_id), manager.get_facility_cost(fac_id), func() -> void:
+				AudioManager.play_sfx("sfx_btn_click")
 				_build_from_drawer(fac_id, slot_type)
 			)
 	elif active_drawer == "riset":
@@ -360,11 +432,15 @@ func _populate_drawer() -> void:
 			var card: Node = DRAWER_CARD_SCENE.instantiate()
 			drawer_cards_box.add_child(card)
 			card.setup_facility(fac, manager.is_facility_available(fac_id), manager.get_facility_cost(fac_id), func() -> void:
+				AudioManager.play_sfx("sfx_btn_click")
 				_build_from_drawer(fac_id, "riset")
 			)
 		var rcard: Node = DRAWER_CARD_SCENE.instantiate()
 		drawer_cards_box.add_child(rcard)
-		rcard.setup_riset_shortcut(manager.research_points, manager.get_affordable_research_count(), _open_research_modal)
+		rcard.setup_riset_shortcut(manager.research_points, manager.get_affordable_research_count(), func() -> void:
+			AudioManager.play_sfx("sfx_btn_click")
+			_open_research_modal()
+		)
 	elif active_drawer == "satwa":
 		var zid: String = _resolve_drawer_zone_id()
 		var zshort: String = String(manager.zones_by_id.get(zid, {}).get("short_name", "Zona 1"))
@@ -380,11 +456,15 @@ func _populate_drawer() -> void:
 			var scard: Node = DRAWER_CARD_SCENE.instantiate()
 			drawer_cards_box.add_child(scard)
 			scard.setup_satwa_slot(fa, String(check.get("reason", "")), ready, func() -> void:
+				AudioManager.play_sfx("sfx_btn_click")
 				_invite_fauna_from_drawer(target_sid)
 			)
 		var bcard: Node = DRAWER_CARD_SCENE.instantiate()
 		drawer_cards_box.add_child(bcard)
-		bcard.setup_satwa_book(manager.get_placed_fauna_count(), manager.config.get("fauna", []).size(), _open_fauna_modal)
+		bcard.setup_satwa_book(manager.get_placed_fauna_count(), manager.config.get("fauna", []).size(), func() -> void:
+			AudioManager.play_sfx("sfx_btn_click")
+			_open_fauna_modal()
+		)
 
 
 func _invite_fauna_from_drawer(slot_id: String) -> void:
@@ -564,6 +644,7 @@ func _show_inspector(slot_id: String) -> void:
 func _on_inspector_extra() -> void:
 	if selected_slot_id.is_empty() or not manager.slots.has(selected_slot_id):
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	var stype: String = String(manager.slots[selected_slot_id]["type"])
 	if stype == "riset":
 		_open_research_modal()
@@ -574,6 +655,7 @@ func _on_inspector_extra() -> void:
 func _on_inspector_unlock() -> void:
 	if selected_slot_id.is_empty() or not manager.slots.has(selected_slot_id):
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	var s: Dictionary = manager.slots[selected_slot_id]
 	if manager.unlock_slot(selected_slot_id):
 		_hide_inspector()
@@ -588,6 +670,7 @@ func _on_inspector_unlock() -> void:
 func _on_inspector_upgrade() -> void:
 	if selected_slot_id.is_empty() or not manager.slots.has(selected_slot_id):
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	var s: Dictionary = manager.slots[selected_slot_id]
 	if manager.upgrade_slot(selected_slot_id):
 		world_view.spawn_floating_text("Lv.%d!" % int(s["level"]), Vector2(float(s["x"]), float(s["y"]) - 100.0), TycoonStyle.COL_AMBER)
@@ -596,6 +679,7 @@ func _on_inspector_upgrade() -> void:
 func _on_inspector_remove() -> void:
 	if selected_slot_id.is_empty() or not manager.slots.has(selected_slot_id):
 		return
+	AudioManager.play_sfx("sfx_btn_click")
 	var s: Dictionary = manager.slots[selected_slot_id]
 	var refund: int = manager.get_sell_refund(selected_slot_id)
 	if manager.remove_slot_item(selected_slot_id) and refund > 0:
@@ -630,6 +714,7 @@ func _populate_research_modal() -> void:
 		var card := RESEARCH_CARD_SCENE.instantiate()
 		research_grid.add_child(card)
 		card.setup(r, manager.completed_research.has(rid), manager.can_do_research(rid), func() -> void:
+			AudioManager.play_sfx("sfx_btn_click")
 			manager.complete_research(rid)
 		)
 
