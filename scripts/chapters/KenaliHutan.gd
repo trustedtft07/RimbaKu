@@ -16,7 +16,6 @@ extends Control
 @onready var animal_icon: AnimatedSheetRect = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalIcon
 @onready var animal_name: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalName
 @onready var animal_desc: Label = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalDesc
-@onready var animal_vo_btn: Button = $Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText/AnimalVoBtn
 @onready var to_collection_btn: Button = $Layout/ContentMargin/LayersView/InfoCol/ToCollectionBtn
 
 @onready var fact_modal: ColorRect = $FactModal
@@ -27,7 +26,6 @@ extends Control
 
 var _functions_by_id: Dictionary = {}
 var _layers: Array = []
-var _active_vo: String = ""
 
 const _LAYER_SHEET_IDS := {
 	"emergent": "elang_jawa",
@@ -44,13 +42,10 @@ func _ready() -> void:
 
 	tab_functions_btn.pressed.connect(func() -> void: _switch_tab(true))
 	tab_layers_btn.pressed.connect(func() -> void: _switch_tab(false))
-	animal_vo_btn.pressed.connect(func() -> void: AudioManager.play_vo(_active_vo))
 	close_modal_btn.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
 		fact_modal.visible = false
 	)
 	to_collection_btn.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
 		SceneRouter.go_to("res://scenes/chapters/KoleksiRimba.tscn")
 	)
 
@@ -68,8 +63,6 @@ func _ready() -> void:
 		var idx := i
 		(layer_btns[i] as Button).pressed.connect(func() -> void: _select_layer(idx))
 
-	AudioManager.play_bgm("bgm_kenali_calm")
-
 	var loaded: Variant = GameState.load_json("res://data/forest_data.json")
 	if loaded is Dictionary:
 		for f_item in loaded.get("functions", []):
@@ -81,16 +74,13 @@ func _ready() -> void:
 
 
 func _switch_tab(show_functions: bool) -> void:
-	AudioManager.play_sfx("sfx_tab_switch")
 	functions_view.visible = show_functions
 	layers_view.visible = not show_functions
 
 	tab_functions_btn.theme_type_variation = &"ForestButton" if show_functions else &"SecondaryButton"
 	tab_layers_btn.theme_type_variation = &"SecondaryButton" if show_functions else &"ForestButton"
 
-	if show_functions:
-		AudioManager.play_ambience("")
-	elif not _layers.is_empty():
+	if not show_functions and not _layers.is_empty():
 		_select_layer(0)
 
 
@@ -99,7 +89,6 @@ func _open_fact_by_id(func_id: String) -> void:
 		return
 	var item: Dictionary = _functions_by_id[func_id]
 	GameState.mark_function_discovered(func_id)
-	AudioManager.play_sfx(str(item.get("sfx", "sfx_btn_click")))
 	modal_title.text = str(item.get("modal_title", ""))
 	modal_body.text = str(item.get("modal_body", ""))
 	quote_label.text = "Rani: \"%s\"" % str(item.get("rani_quote", ""))
@@ -112,8 +101,6 @@ func _select_layer(index: int) -> void:
 	var layer: Dictionary = _layers[index]
 	var lid := str(layer.get("id", ""))
 	GameState.mark_layer_discovered(lid)
-	AudioManager.play_sfx("sfx_layer_zoom")
-	AudioManager.play_ambience(str(layer.get("ambience", "")))
 
 	height_badge.text = str(layer.get("height", ""))
 	height_badge.add_theme_color_override("font_color", Color(str(layer.get("badge_color", "#3F6B48"))))
@@ -130,9 +117,6 @@ func _select_layer(index: int) -> void:
 		animal_icon.playing = true
 	else:
 		animal_icon.set_static_texture(ThemeHelper.load_visual(str(layer.get("image", ""))))
-
-	_active_vo = str(layer.get("vo", ""))
-	animal_vo_btn.text = str(layer.get("button_label", "Dengar Suara"))
 
 	var layer_btns := layer_buttons_grid.get_children()
 	for i in range(layer_btns.size()):

@@ -120,8 +120,6 @@ specimen_sheet = ExtResource("12")
 habitat = "Hutan Pegunungan Bukit Barisan, Sumatra"
 fact = "Satu-satunya subspesies harimau Indonesia yang masih bertahan. Corak lorengnya paling rapat dan ukuran tubuhnya paling kompak."
 threat = "Penyempitan dataran rendah dan perburuan liar."
-audio_label = "Suara Auman"
-vo_cue = "vo_harimau_sumatra"
 
 [node name="CardOrangutan" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
 layout_mode = 0
@@ -139,8 +137,6 @@ specimen_sheet = ExtResource("13")
 habitat = "Kanopi Hutan Tropis Taman Nasional Tanjung Puting"
 fact = "Berbagi sekitar 97% kemiripan DNA dengan manusia dan membangun sarang baru di atas pohon setiap malam."
 threat = "Pembukaan lahan perkebunan dan kebakaran hutan gambut."
-audio_label = "Long Call"
-vo_cue = "vo_orangutan_longcall"
 
 [node name="CardCenderawasih" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
 layout_mode = 0
@@ -158,8 +154,6 @@ specimen_sheet = ExtResource("14")
 habitat = "Hutan Hujan Dataran Rendah Papua"
 fact = "Dijuluki 'Burung Surga' karena bulu ekor pejantannya yang indah dan tarian unik saat memikat pasangan."
 threat = "Perdagangan bulu eksotis dan kerusakan hutan dataran rendah."
-audio_label = "Kicau Merdu"
-vo_cue = "vo_cenderawasih"
 
 [node name="CardBadak" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
 layout_mode = 0
@@ -177,8 +171,6 @@ specimen_sheet = ExtResource("15")
 habitat = "Taman Nasional Ujung Kulon, Banten"
 fact = "Salah satu mamalia paling langka di dunia dengan jumlah di bawah 100 ekor, bercula satu dengan lipatan kulit menyerupai baju zirah."
 threat = "Populasi terbatas di satu lokasi, invasi palem langkap, dan bencana alam."
-audio_label = "Lenguhan Badak"
-vo_cue = "vo_badak_jawa"
 
 [node name="CardRafflesia" parent="Layout/CardsMargin/CardsRow" instance=ExtResource("3")]
 layout_mode = 0
@@ -195,8 +187,6 @@ specimen_texture = ExtResource("10")
 habitat = "Hutan Hujan Tropis Bengkulu, Sumatra"
 fact = "Bunga tunggal terbesar di dunia tanpa akar maupun daun sendiri. Mengeluarkan aroma khas untuk memikat lalat sebagai penyerbuk alaminya."
 threat = "Penebangan hutan primer tempat inang liana tumbuh serta pemetikan liar."
-audio_label = "Dengung Penyerbuk"
-vo_cue = "sfx_rafflesia_flies"
 
 [node name="FooterMargin" type="Control" parent="Layout"]
 layout_mode = 1

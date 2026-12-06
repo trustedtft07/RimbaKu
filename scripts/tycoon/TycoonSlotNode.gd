@@ -49,25 +49,27 @@ func apply_state(s: Dictionary, manager: TycoonManager, zone_unlocked: bool) -> 
 			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_fasilitas_kunci.svg")
 			if zone_unlocked:
 				_set_badge("+%s E" % TycoonStyle.format_num(float(s["unlock_cost"])), TycoonStyle.COL_AMBER_SOFT)
-		else:
+		elif item_id.is_empty():
 			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_fasilitas_kosong.svg")
-			if not item_id.is_empty():
-				var fac: Dictionary = manager.facilities_by_id.get(item_id, {})
-				item_sprite.texture = ThemeHelper.load_visual(String(fac.get("icon", "")))
-				item_sprite.size = Vector2(146.0, 146.0)
-				item_sprite.position = Vector2(11.0, -68.0)
-				item_sprite.pivot_offset = Vector2(73.0, 146.0)
-				item_sprite.rotation = 0.0
-				item_sprite.visible = true
-				aura.visible = (item_id == "sumur_resapan")
-				_set_badge("Lv.%d" % lv, TycoonStyle.COL_TEAL_SOFT)
+		else:
+			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_fasilitas_terisi.svg")
+			var fac: Dictionary = manager.facilities_by_id.get(item_id, {})
+			item_sprite.texture = ThemeHelper.load_visual(String(fac.get("icon", "")))
+			item_sprite.size = Vector2(146.0, 146.0)
+			item_sprite.position = Vector2(11.0, -68.0)
+			item_sprite.pivot_offset = Vector2(73.0, 146.0)
+			item_sprite.rotation = 0.0
+			item_sprite.visible = true
+			aura.visible = (item_id == "sumur_resapan")
+			_set_badge("Lv.%d" % lv, TycoonStyle.COL_TEAL_SOFT)
 
 	elif stype == "riset":
-		pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_riset_kosong.svg")
 		if item_id.is_empty():
+			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_riset_kosong.svg")
 			if unlocked:
 				_set_badge("Pos Riset", TycoonStyle.COL_PAPER)
 		else:
+			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_riset_terisi.svg")
 			var fac: Dictionary = manager.facilities_by_id.get(item_id, {})
 			item_sprite.texture = ThemeHelper.load_visual(String(fac.get("icon", "")))
 			item_sprite.size = Vector2(150.0, 150.0)
@@ -77,8 +79,14 @@ func apply_state(s: Dictionary, manager: TycoonManager, zone_unlocked: bool) -> 
 			_set_badge("Riset Lv.%d" % lv, TycoonStyle.COL_TEAL_SOFT)
 
 	elif stype == "satwa":
-		pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_satwa.svg")
-		if not item_id.is_empty():
+		if item_id.is_empty():
+			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_satwa_kosong.svg")
+			if unlocked:
+				var invite_check: Dictionary = manager.can_invite_fauna_to_slot(String(s["id"]))
+				if bool(invite_check.get("ok", false)):
+					_set_badge("Siap Hadir!", TycoonStyle.COL_LEAF_SOFT)
+		else:
+			pad.texture = ThemeHelper.load_visual("res://assets/visual/tycoon/plots/pad_satwa.svg")
 			var sheet_tex := ThemeHelper.load_fauna_sheet(item_id)
 			if sheet_tex != null:
 				fauna_sheet.set_sheet(sheet_tex, 4)

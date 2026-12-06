@@ -47,7 +47,6 @@ func _ready() -> void:
 	next_question_btn.pressed.connect(_next_question)
 	retry_btn.pressed.connect(_start_quiz)
 	to_action_btn.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
 		SceneRouter.go_to("res://scenes/chapters/AksiKita.tscn")
 	)
 	question_timer.timeout.connect(_on_tick)
@@ -57,28 +56,23 @@ func _ready() -> void:
 		var chosen := i
 		(opt_nodes[i] as Button).pressed.connect(func() -> void: _submit_answer(chosen))
 
-	AudioManager.play_bgm("bgm_quiz")
-	AudioManager.play_ambience("")
-
 	var loaded: Variant = GameState.load_json("res://data/quiz_questions.json")
 	if loaded is Array:
 		_questions = loaded
 
 
 func _set_rani_mini_expression(expr_key: String) -> void:
-	var sheet := ThemeHelper.load_character_sheet(expr_key)
+	var sheet: Texture2D = ThemeHelper.load_character_sheet(expr_key)
 	if sheet != null:
 		rani_mini.set_sheet(sheet, 4)
 		rani_mini.playing = true
 	else:
-		rani_mini.set_static_texture(ThemeHelper.load_visual("res://assets/visual/characters/%s.svg" % expr_key))
+		rani_mini.set_static_texture(ThemeHelper.load_character_visual(expr_key))
 
 
 func _start_quiz() -> void:
 	if _questions.is_empty():
 		return
-	AudioManager.play_sfx("sfx_quiz_start")
-	AudioManager.play_bgm("bgm_quiz")
 	_current_idx = 0
 	_score = 0
 	intro_card.visible = false
@@ -130,8 +124,6 @@ func _on_tick() -> void:
 		return
 	_time_left -= 1
 	timer_label.text = "%d dtk" % maxi(_time_left, 0)
-	if _time_left > 0 and _time_left <= 5:
-		AudioManager.play_sfx("sfx_timer_tick")
 	if _time_left <= 0:
 		question_timer.stop()
 		_handle_timeout()
@@ -157,12 +149,10 @@ func _submit_answer(chosen_idx: int) -> void:
 
 	if chosen_idx == correct_idx:
 		_score += 1
-		AudioManager.play_sfx("sfx_answer_correct_ting")
 		reaction_label.text = "Tepat!"
 		_set_rani_mini_expression("rani_happy")
 		_set_dot_color(_current_idx, ThemeHelper.COL_CANOPY)
 	else:
-		AudioManager.play_sfx("sfx_answer_wrong_soft")
 		reaction_label.text = "Hampir tepat!"
 		_set_rani_mini_expression("rani_confused")
 		_set_dot_color(_current_idx, ThemeHelper.COL_CORAL)
@@ -174,7 +164,6 @@ func _handle_timeout() -> void:
 	if _answered:
 		return
 	_answered = true
-	AudioManager.play_sfx("sfx_timeout")
 	var q: Dictionary = _questions[_current_idx]
 	var correct_idx := int(q.get("correct_index", 0))
 	var opt_nodes := options_grid.get_children()
@@ -206,7 +195,6 @@ func _show_feedback(text: String) -> void:
 
 
 func _next_question() -> void:
-	AudioManager.play_sfx("sfx_btn_click")
 	if _current_idx + 1 < _questions.size():
 		_show_question(_current_idx + 1)
 	else:
@@ -217,8 +205,6 @@ func _show_result() -> void:
 	quiz_box.visible = false
 	result_card.visible = true
 	GameState.record_quiz_result(_score)
-	AudioManager.play_bgm("bgm_quiz_result")
-	AudioManager.play_sfx("sfx_badge_unlock")
 
 	var badge := GameState.get_badge_info(_score)
 	badge_title.text = str(badge["title"])

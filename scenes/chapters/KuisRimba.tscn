@@ -9,8 +9,8 @@
 [ext_resource type="StyleBox" path="res://assets/themes/panel_amber.tres" id="9"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_success.tres" id="10"]
 [ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="11"]
-[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_sheet.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_neutral_sheet.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_neutral_full_sheet.png" id="13"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="14"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot"]
@@ -79,9 +79,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -340.0
-offset_top = -197.0
+offset_top = -215.0
 offset_right = 340.0
-offset_bottom = 197.0
+offset_bottom = 215.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("14")
@@ -103,9 +103,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -60.0
-offset_right = 60.0
-offset_bottom = 120.0
+offset_left = -58.0
+offset_right = 58.0
+offset_bottom = 152.0
 grow_horizontal = 2
 expand_mode = 1
 stretch_mode = 5
@@ -116,8 +116,8 @@ sheet_texture = ExtResource("12")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 132.0
-offset_bottom = 168.0
+offset_top = 160.0
+offset_bottom = 196.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 28
 text = "Tantangan Kuis Rimba!"
@@ -127,8 +127,8 @@ horizontal_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 178.0
-offset_bottom = 298.0
+offset_top = 206.0
+offset_bottom = 326.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.121569, 0.160784, 0.215686, 1)
 theme_override_font_sizes/font_size = 16
@@ -332,9 +332,9 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -168.0
-offset_right = -122.0
-offset_bottom = 46.0
+offset_left = -172.0
+offset_right = -120.0
+offset_bottom = 48.0
 grow_horizontal = 0
 expand_mode = 1
 stretch_mode = 5

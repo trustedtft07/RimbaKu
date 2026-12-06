@@ -8,11 +8,10 @@
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_4.svg" id="6"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/tree_stage_5.svg" id="7"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_pale.tres" id="10"]
-[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_white.svg" id="11"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_arrow_right.svg" id="12"]
 [ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="13"]
 [ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_elang_jawa_sheet.png" id="14"]
-[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_sheet.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/visual/spritesheets/rani_happy_full_sheet.png" id="15"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="16"]
 
 [node name="KenaliHutan" type="Control"]
@@ -331,20 +330,11 @@ text = "Elang Jawa (Nisaetus bartelsi)"
 layout_mode = 0
 offset_top = 26.0
 offset_right = 412.0
-offset_bottom = 66.0
+offset_bottom = 112.0
 theme_override_colors/font_color = Color(0.294118, 0.333333, 0.388235, 1)
 theme_override_font_sizes/font_size = 13
 text = "Pemangsa puncak berjambul khas yang bersarang di puncak pohon tertinggi."
 autowrap_mode = 2
-
-[node name="AnimalVoBtn" type="Button" parent="Layout/ContentMargin/LayersView/InfoCol/LayerCard/VBox/AnimalBox/Row/AnimalText"]
-layout_mode = 0
-offset_top = 72.0
-offset_right = 230.0
-offset_bottom = 112.0
-theme_type_variation = &"ForestButton"
-text = "Dengar Suara Elang"
-icon = ExtResource("11")
 
 [node name="LayerButtonsGrid" type="Control" parent="Layout/ContentMargin/LayersView/InfoCol"]
 layout_mode = 0
@@ -478,16 +468,16 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
-offset_top = 14.0
+offset_top = 8.0
 offset_right = -18.0
-offset_bottom = -14.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MiniRani" type="TextureRect" parent="FactModal/Center/ModalCard/VBox/RaniQuoteBox/RaniRow"]
 layout_mode = 0
-offset_right = 64.0
-offset_bottom = 68.0
+offset_right = 66.0
+offset_bottom = 80.0
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("13")

@@ -107,13 +107,12 @@ func _create_slot_node(slot_id: String) -> void:
 
 func _on_slot_hit(slot_id: String, stype: String) -> void:
 	if stype == "satwa":
-		var fid := String(manager.slots[slot_id]["item_id"])
+		var fid: String = String(manager.slots[slot_id]["item_id"])
 		if not fid.is_empty():
-			var sheet := _fauna_sheets.get(slot_id) as AnimatedSheetRect
+			var sheet: AnimatedSheetRect = _fauna_sheets.get(slot_id) as AnimatedSheetRect
 			if sheet != null:
 				sheet.play_hop(16.0, 0.32)
 			fauna_tapped.emit(fid)
-			return
 	slot_clicked.emit(slot_id)
 
 

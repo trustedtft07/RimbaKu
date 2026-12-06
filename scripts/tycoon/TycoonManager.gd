@@ -446,24 +446,42 @@ func upgrade_slot(slot_id: String) -> bool:
 	return true
 
 
+func get_sell_refund(slot_id: String) -> int:
+	if not slots.has(slot_id):
+		return 0
+	var s: Dictionary = slots[slot_id]
+	var item_id: String = String(s["item_id"])
+	if item_id.is_empty():
+		return 0
+	var lv: int = maxi(1, int(s["level"]))
+	var stype: String = String(s["type"])
+	if stype == "tanam" and flora_by_id.has(item_id):
+		var f: Dictionary = flora_by_id[item_id]
+		var upg: float = float(f.get("upgrade_base", 30))
+		return int(round(float(f["cost"]) * 0.5)) + (lv - 1) * int(round(upg * 0.4))
+	if facilities_by_id.has(item_id):
+		var fac: Dictionary = facilities_by_id[item_id]
+		var upg: float = float(fac.get("upgrade_base", 140))
+		return int(round(float(fac["cost"]) * 0.5)) + (lv - 1) * int(round(upg * 0.4))
+	if stype == "satwa":
+		return 80 * (int(s["zone_index"]) + 1)
+	return 0
+
+
 func remove_slot_item(slot_id: String) -> bool:
 	if not slots.has(slot_id):
 		return false
 	var s: Dictionary = slots[slot_id]
-	var item_id := String(s["item_id"])
+	var item_id: String = String(s["item_id"])
 	if item_id.is_empty():
 		return false
-	var refund := 0
-	if String(s["type"]) == "tanam" and flora_by_id.has(item_id):
-		refund = int(round(float(flora_by_id[item_id]["cost"]) * 0.5))
-	elif facilities_by_id.has(item_id):
-		refund = int(round(float(facilities_by_id[item_id]["cost"]) * 0.5))
+	var refund: int = get_sell_refund(slot_id)
 	energy += float(refund)
 	s["item_id"] = ""
 	s["level"] = 0
 	active_bubbles.erase(slot_id)
 	slot_updated.emit(slot_id)
-	toast_requested.emit("Lahan dikosongkan (+%d E)." % refund)
+	toast_requested.emit("Terjual! +%d Energi." % refund)
 	save_game()
 	state_changed.emit()
 	return true
@@ -500,11 +518,16 @@ func complete_research(research_id: String) -> bool:
 	return true
 
 
-func has_affordable_research() -> bool:
+func get_affordable_research_count() -> int:
+	var n: int = 0
 	for r in config.get("research", []):
 		if bool(can_do_research(String(r["id"]))["ok"]):
-			return true
-	return false
+			n += 1
+	return n
+
+
+func has_affordable_research() -> bool:
+	return get_affordable_research_count() > 0
 
 
 func collect_bubble(slot_id: String) -> int:
@@ -593,24 +616,27 @@ func _get_zone_energy_mult(zone_id: String) -> float:
 	var mult := 1.0
 	for sid in slot_order:
 		var s: Dictionary = slots[sid]
-		if String(s["zone_id"]) != zone_id or String(s["item_id"]) != "sumur_resapan":
+		if String(s["zone_id"]) != zone_id:
 			continue
-		var fac: Dictionary = facilities_by_id["sumur_resapan"]
-		var lv := maxi(1, int(s["level"]))
-		mult += float(fac.get("zone_energy_bonus", 0.25)) + float(lv - 1) * float(fac.get("zone_energy_per_lv", 0.10))
-	for fid in unlocked_fauna.keys():
-		var fa: Dictionary = fauna_by_id.get(fid, {})
-		if String(fa.get("zone_id", "")) == zone_id:
-			mult += float(fa.get("zone_energy_bonus", 0.0))
+		var item_id: String = String(s["item_id"])
+		if String(s["type"]) == "fasilitas" and item_id == "sumur_resapan":
+			var fac: Dictionary = facilities_by_id["sumur_resapan"]
+			var lv := maxi(1, int(s["level"]))
+			mult += float(fac.get("zone_energy_bonus", 0.25)) + float(lv - 1) * float(fac.get("zone_energy_per_lv", 0.10))
+		elif String(s["type"]) == "satwa" and not item_id.is_empty():
+			mult += float(fauna_by_id.get(item_id, {}).get("zone_energy_bonus", 0.0))
 	return mult
 
 
 func _get_zone_research_mult(zone_id: String) -> float:
 	var mult := 1.0
-	for fid in unlocked_fauna.keys():
-		var fa: Dictionary = fauna_by_id.get(fid, {})
-		if String(fa.get("zone_id", "")) == zone_id:
-			mult += float(fa.get("zone_research_bonus", 0.0))
+	for sid in slot_order:
+		var s: Dictionary = slots[sid]
+		if String(s["zone_id"]) != zone_id or String(s["type"]) != "satwa":
+			continue
+		var item_id: String = String(s["item_id"])
+		if not item_id.is_empty():
+			mult += float(fauna_by_id.get(item_id, {}).get("zone_research_bonus", 0.0))
 	return mult
 
 
@@ -620,11 +646,12 @@ func _get_global_energy_mult() -> float:
 		mult += float(research_by_id.get(rid, {}).get("global_energy_bonus", 0.0))
 	for sid in slot_order:
 		var s: Dictionary = slots[sid]
-		if String(s["item_id"]) == "menara_kanopi":
+		var item_id: String = String(s["item_id"])
+		if item_id == "menara_kanopi":
 			var lv := maxi(1, int(s["level"]))
 			mult += float(facilities_by_id["menara_kanopi"].get("global_energy_bonus", 0.20)) * float(lv)
-	for fid in unlocked_fauna.keys():
-		mult += float(fauna_by_id.get(fid, {}).get("global_energy_bonus", 0.0))
+		elif String(s["type"]) == "satwa" and not item_id.is_empty():
+			mult += float(fauna_by_id.get(item_id, {}).get("global_energy_bonus", 0.0))
 	return mult
 
 
@@ -717,28 +744,110 @@ func get_fauna_for_slot(slot_id: String) -> String:
 	return ""
 
 
+func get_placed_fauna_count() -> int:
+	var n: int = 0
+	for sid in slot_order:
+		var s: Dictionary = slots[sid]
+		if String(s["type"]) == "satwa" and not String(s["item_id"]).is_empty():
+			n += 1
+	return n
+
+
+func _meets_fauna_conditions(fa: Dictionary) -> bool:
+	var zid: String = String(fa["zone_id"])
+	if not is_zone_unlocked(zid):
+		return false
+	var req_zf: int = int(fa.get("req_zone_flora", 0))
+	var req_zfac: int = int(fa.get("req_zone_facilities", 0))
+	var req_flora_id: String = String(fa.get("req_flora_id", ""))
+	var req_flora_cnt: int = int(fa.get("req_flora_count", 0))
+	var req_fac_id: String = String(fa.get("req_facility_id", ""))
+	if req_zf > 0 and count_zone_flora(zid) < req_zf:
+		return false
+	if req_zfac > 0 and count_zone_facilities(zid) < req_zfac:
+		return false
+	if not req_flora_id.is_empty() and count_item(req_flora_id) < req_flora_cnt:
+		return false
+	if not req_fac_id.is_empty() and count_item(req_fac_id) < 1:
+		return false
+	return true
+
+
+func get_fauna_progress_text(fauna_id: String) -> String:
+	if not fauna_by_id.has(fauna_id):
+		return ""
+	var fa: Dictionary = fauna_by_id[fauna_id]
+	var zid: String = String(fa["zone_id"])
+	if not is_zone_unlocked(zid):
+		return "Buka %s" % String(zones_by_id.get(zid, {}).get("short_name", zid))
+	if _meets_fauna_conditions(fa):
+		return "Syarat Terpenuhi"
+	var parts: Array[String] = []
+	var req_zf: int = int(fa.get("req_zone_flora", 0))
+	if req_zf > 0:
+		parts.append("Flora %d/%d" % [mini(count_zone_flora(zid), req_zf), req_zf])
+	var req_flora_id: String = String(fa.get("req_flora_id", ""))
+	var req_flora_cnt: int = int(fa.get("req_flora_count", 0))
+	if not req_flora_id.is_empty() and req_flora_cnt > 0:
+		var fl_name: String = String(flora_by_id.get(req_flora_id, {}).get("name", req_flora_id))
+		parts.append("%s %d/%d" % [fl_name, mini(count_item(req_flora_id), req_flora_cnt), req_flora_cnt])
+	var req_zfac: int = int(fa.get("req_zone_facilities", 0))
+	if req_zfac > 0:
+		parts.append("Fasilitas %d/%d" % [mini(count_zone_facilities(zid), req_zfac), req_zfac])
+	var req_fac_id: String = String(fa.get("req_facility_id", ""))
+	if not req_fac_id.is_empty():
+		var fac_name: String = String(facilities_by_id.get(req_fac_id, {}).get("name", req_fac_id))
+		parts.append("%s %d/1" % [fac_name, mini(count_item(req_fac_id), 1)])
+	return " · ".join(parts) if not parts.is_empty() else String(fa.get("condition_text", ""))
+
+
+func can_invite_fauna_to_slot(slot_id: String) -> Dictionary:
+	if not slots.has(slot_id):
+		return { "ok": false, "fauna_id": "", "reason": "Lahan tidak ditemukan" }
+	var s: Dictionary = slots[slot_id]
+	if String(s["type"]) != "satwa":
+		return { "ok": false, "fauna_id": "", "reason": "Bukan habitat satwa" }
+	if not bool(s["unlocked"]):
+		return { "ok": false, "fauna_id": "", "reason": "Buka zona terlebih dulu" }
+	if not String(s["item_id"]).is_empty():
+		return { "ok": false, "fauna_id": String(s["item_id"]), "reason": "Habitat sudah terisi" }
+	var fid: String = get_fauna_for_slot(slot_id)
+	if fid.is_empty() or not fauna_by_id.has(fid):
+		return { "ok": false, "fauna_id": "", "reason": "Satwa belum tersedia" }
+	var fa: Dictionary = fauna_by_id[fid]
+	var ok: bool = _meets_fauna_conditions(fa)
+	return { "ok": ok, "fauna_id": fid, "reason": get_fauna_progress_text(fid) }
+
+
+func invite_fauna_to_slot(slot_id: String) -> bool:
+	var check: Dictionary = can_invite_fauna_to_slot(slot_id)
+	if not bool(check.get("ok", false)):
+		toast_requested.emit(String(check.get("reason", "Syarat satwa belum terpenuhi.")))
+		return false
+	var fid: String = String(check["fauna_id"])
+	var fa: Dictionary = fauna_by_id[fid]
+	slots[slot_id]["item_id"] = fid
+	slots[slot_id]["level"] = 1
+	unlocked_fauna[fid] = true
+	slot_updated.emit(slot_id)
+	toast_requested.emit("%s hadir di habitatnya!" % String(fa["name"]))
+	fauna_arrived.emit(fid)
+	if not victory_triggered and unlocked_fauna.size() >= config.get("fauna", []).size() and unlocked_zones.size() >= 4:
+		victory_triggered = true
+		sanctuary_completed.emit()
+	save_game()
+	state_changed.emit()
+	return true
+
+
 func _check_fauna_conditions(emit_events: bool) -> void:
 	for fa in config.get("fauna", []):
 		var fid := String(fa["id"])
 		if unlocked_fauna.has(fid):
 			continue
+		if not _meets_fauna_conditions(fa):
+			continue
 		var zid := String(fa["zone_id"])
-		if not is_zone_unlocked(zid):
-			continue
-		var req_zf := int(fa.get("req_zone_flora", 0))
-		var req_zfac := int(fa.get("req_zone_facilities", 0))
-		var req_flora_id := String(fa.get("req_flora_id", ""))
-		var req_flora_cnt := int(fa.get("req_flora_count", 0))
-		var req_fac_id := String(fa.get("req_facility_id", ""))
-
-		if req_zf > 0 and count_zone_flora(zid) < req_zf:
-			continue
-		if req_zfac > 0 and count_zone_facilities(zid) < req_zfac:
-			continue
-		if not req_flora_id.is_empty() and count_item(req_flora_id) < req_flora_cnt:
-			continue
-		if not req_fac_id.is_empty() and count_item(req_fac_id) < 1:
-			continue
 
 		unlocked_fauna[fid] = true
 		var sid := "%s_satwa_%d" % [zid, int(fa["habitat_slot"])]
