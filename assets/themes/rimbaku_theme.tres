@@ -3,6 +3,8 @@
 [ext_resource type="FontVariation" path="res://assets/fonts/jakarta_medium.tres" id="1_body"]
 [ext_resource type="FontVariation" path="res://assets/fonts/jakarta_bold.tres" id="2_bold"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="3_cream"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_checkbox_unchecked.svg" id="4_chk_off"]
+[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_checkbox_checked.svg" id="5_chk_on"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
 content_margin_left = 18.0
@@ -233,6 +235,24 @@ corner_radius_top_right = 999
 corner_radius_bottom_right = 999
 corner_radius_bottom_left = 999
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_chk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chk_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.918, 0.722, 0.329, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 6.0
+expand_margin_top = 4.0
+expand_margin_right = 6.0
+expand_margin_bottom = 4.0
+
 [resource]
 default_font = ExtResource("1_body")
 default_font_size = 16
@@ -250,10 +270,19 @@ Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
 Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 CheckBox/colors/font_color = Color(0.29, 0.212, 0.157, 1)
 CheckBox/colors/font_focus_color = Color(0.29, 0.212, 0.157, 1)
-CheckBox/colors/font_hover_color = Color(0.247, 0.42, 0.282, 1)
-CheckBox/colors/font_hover_pressed_color = Color(0.247, 0.42, 0.282, 1)
-CheckBox/colors/font_pressed_color = Color(0.247, 0.42, 0.282, 1)
+CheckBox/colors/font_hover_color = Color(0.106, 0.263, 0.196, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.106, 0.263, 0.196, 1)
+CheckBox/colors/font_pressed_color = Color(0.106, 0.263, 0.196, 1)
+CheckBox/constants/h_separation = 12
 CheckBox/font_sizes/font_size = 15
+CheckBox/icons/checked = ExtResource("5_chk_on")
+CheckBox/icons/unchecked = ExtResource("4_chk_off")
+CheckBox/styles/disabled = SubResource("StyleBoxEmpty_chk")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_chk_focus")
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_chk")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_chk")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_chk")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_chk")
 ForestButton/base_type = &"Button"
 ForestButton/colors/font_color = Color(1, 0.992, 0.973, 1)
 ForestButton/colors/font_focus_color = Color(1, 0.992, 0.973, 1)
