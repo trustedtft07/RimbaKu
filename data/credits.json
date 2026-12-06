@@ -3,5 +3,21 @@
   "subtitle": "",
   "course": "",
   "team": [],
-  "asset_licenses": []
+  "asset_licenses": [
+    {
+      "category": "Musik Latar (BGM)",
+      "source": "Pixabay (folk_acoustic — Morning Garden - Acoustic Chill) — detail di AUDIO_SOURCES.md",
+      "license": "Pixabay Content License"
+    },
+    {
+      "category": "Efek Suara (SFX)",
+      "source": "Pixabay (freesound_community / Ranner, DRAGON-STUDIO) — detail di AUDIO_SOURCES.md",
+      "license": "Pixabay Content License"
+    },
+    {
+      "category": "Suara Satwa & Flora",
+      "source": "Pixabay (DRAGON-STUDIO, SondangSirait419, dffdv, wings_of_freedom, u_1eebrv7h0x, freesound_community, u_zpj3vbdres) — detail di AUDIO_SOURCES.md",
+      "license": "Pixabay Content License"
+    }
+  ]
 }

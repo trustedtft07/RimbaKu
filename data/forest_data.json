@@ -42,7 +42,6 @@
 	  "scientific": "Nisaetus bartelsi",
 	  "animal_desc": "Pemangsa puncak berjambul khas yang bersarang di puncak pohon tertinggi.",
 	  "image": "res://assets/visual/flora_fauna/elang_jawa.svg",
-	  "ambience": "amb_layer1_wind",
 	  "vo": "vo_elang_jawa",
 	  "button_label": "Dengar Suara Elang",
 	  "badge_color": "#D97706"
@@ -57,7 +56,6 @@
 	  "scientific": "Pongo pygmaeus",
 	  "animal_desc": "Kera besar berlengan panjang yang berayun dari dahan ke dahan dan membuat sarang di kanopi.",
 	  "image": "res://assets/visual/flora_fauna/orangutan.svg",
-	  "ambience": "amb_layer2_birds",
 	  "vo": "vo_orangutan_call",
 	  "button_label": "Dengar Panggilan Orangutan",
 	  "badge_color": "#15803D"
@@ -72,7 +70,6 @@
 	  "scientific": "Neofelis diardi",
 	  "animal_desc": "Kucing liar berbulu awan dengan ekor panjang untuk menjaga keseimbangan saat memanjat dahan.",
 	  "image": "res://assets/visual/flora_fauna/macan_dahan.svg",
-	  "ambience": "amb_layer3_insects",
 	  "vo": "vo_macan_dahan_growl",
 	  "button_label": "Dengar Geraman Macan Dahan",
 	  "badge_color": "#0F766E"
@@ -87,7 +84,6 @@
 	  "scientific": "Rhinoceros sondaicus",
 	  "animal_desc": "Mamalia langka bercula satu dengan lipatan kulit tebal yang menjelajahi semak lebat di lantai hutan.",
 	  "image": "res://assets/visual/flora_fauna/badak_jawa.svg",
-	  "ambience": "amb_layer4_dripping",
 	  "vo": "vo_badak_jawa",
 	  "button_label": "Dengar Lenguhan Badak",
 	  "badge_color": "#7C2D12"

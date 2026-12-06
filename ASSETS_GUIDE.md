@@ -21,12 +21,13 @@ Setiap path mendukung ekstensi `.png`, `.webp`, `.jpg`, atau `.svg` dengan uruta
 
 ## 2. Audio (`res://assets/audio/`)
 
-AudioManager otomatis mencari `.ogg` -> `.mp3` -> `.wav` sesuai nama file pada dokumen spesifikasi audio:
+`AudioManager` (`res://scripts/autoload/AudioManager.gd`) otomatis mencari `.ogg` -> `.mp3` -> `.wav` di folder di bawah ini dan memetakannya ke bus `BGM`, `SFX`, dan `VO`:
 
-- `assets/audio/bgm/`: `bgm_splash_theme.ogg`, `bgm_intro_story.ogg`, `bgm_menu_theme.ogg`, `bgm_kenali_calm.ogg`, `bgm_koleksi.ogg`, `bgm_quiz.ogg`, `bgm_quiz_result.ogg`, `bgm_aksi.ogg`, `bgm_ending_theme.ogg`
-- `assets/audio/ambience/`: `amb_layer1_wind.ogg`, `amb_layer2_birds.ogg`, `amb_layer3_insects.ogg`, `amb_layer4_dripping.ogg`, `amb_ending_birds.ogg`
-- `assets/audio/sfx/`: `sfx_btn_click.ogg`, `sfx_back.ogg`, `sfx_toggle_mute.ogg`, `sfx_transition_whoosh.ogg`, `sfx_comic_page_turn.ogg`, `sfx_phone_notif.ogg`, `sfx_comic_shock.ogg`, `sfx_app_open_sparkle.ogg`, `sfx_zoom_whoosh.ogg`, `sfx_start_press.ogg`, `sfx_card_click.ogg`, `sfx_card_flip.ogg`, `sfx_tab_switch.ogg`, `sfx_answer_select.ogg`, `sfx_answer_correct_ting.ogg`, `sfx_answer_wrong_soft.ogg`, `sfx_timer_tick.ogg`, `sfx_timeout.ogg`, `sfx_badge_unlock.ogg`, `sfx_check_draw.ogg`, `sfx_water_drip.ogg`, `sfx_sprout_grow.ogg`, `sfx_tree_grow_magic.ogg`, `sfx_karbon_suck.ogg`, `sfx_water_fill.ogg`, `sfx_landslide.ogg`, `sfx_shovel_dig.ogg`, `sfx_ending_message.ogg`
-- `assets/audio/vo/`: `vo_elang_jawa.ogg`, `vo_orangutan_call.ogg`, `vo_macan_dahan_growl.ogg`, `vo_tapir_call.ogg`, `vo_harimau_sumatra.ogg`, `vo_orangutan_longcall.ogg`, `vo_cenderawasih.ogg`, `vo_badak_jawa.ogg`, `sfx_rafflesia_flies.ogg`
+- `assets/audio/bgm/`: `bgm_main.mp3`
+- `assets/audio/sfx/`: `sfx_btn_click.mp3`, `sfx_transition_whoosh.mp3`
+- `assets/audio/vo/`: `vo_elang_jawa.mp3`, `vo_orangutan_call.mp3`, `vo_macan_dahan_growl.mp3`, `vo_badak_jawa.mp3`, `vo_harimau_sumatra.mp3`, `vo_cenderawasih.mp3`, `sfx_rafflesia_flies.mp3`, `vo_tarsius.mp3`, `vo_rangkong_gading.mp3`
+
+Daftar lengkap sumber dan atribusi setiap berkas audio Pixabay tersedia di [AUDIO_SOURCES.md](AUDIO_SOURCES.md).
 
 ## 3. Catatan Lisensi & Kredit
 
