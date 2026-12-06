@@ -1,34 +1,31 @@
-# Panduan Pengisian Aset Gratis (Drop-In Assets)
+# Panduan Aset RimbaKu
 
-Project ini sudah berjalan langsung menggunakan aset vektor `.svg` bawaan dan audio sintetis cadangan agar tim bisa langsung menguji alur game di Godot 4.6.
+Seluruh aset visual pada proyek ini dibuat secara original oleh tim menggunakan **Figma**, sedangkan aset audio menggunakan sumber gratis/open-source eksternal (Pixabay).
 
-Saat tim sudah mengunduh aset gratis eksternal (misalnya dari **itch.io**, **Kenney**, **Wikimedia Commons**, **OpenGameArt**, **Freesound**, atau **Xeno-canto**), cukup taruh berkasnya di folder di bawah ini. Sistem (`AssetResolver` dan `AudioManager`) otomatis memprioritaskan file `.png`/`.webp`/`.ogg`/`.mp3` di atas placeholder bawaan.
+## 1. Visual (`res://assets/visual/`) — Original (Figma)
 
-## 1. Visual (`res://assets/visual/`)
+Semua aset grafis, ilustrasi, dan ikon antarmuka didesain sendiri di Figma dan diekspor dalam format `.svg` maupun `.png`:
 
-Setiap path mendukung ekstensi `.png`, `.webp`, `.jpg`, atau `.svg` dengan urutan prioritas `.png` -> `.webp` -> `.jpg` -> `.svg`.
+- **Karakter (`assets/visual/characters/`):** Sprite karakter (`rani_*`, `sari_happy`, `dimas_happy`, `bagas_happy`) beserta versi full-body.
+- **Latar Belakang (`assets/visual/backgrounds/`):** `bg_room`, `bg_forest_day`, `bg_forest_layers`, `bg_planting`, dan `bg_pos_rimba`.
+- **Flora & Fauna (`assets/visual/flora_fauna/`):** Ilustrasi satwa dan tumbuhan langka Indonesia (`harimau_sumatra`, `orangutan`, `cenderawasih`, `badak_jawa`, `rafflesia`, `elang_jawa`, `macan_dahan`, `rangkong_gading`, `tarsius`).
+- **Spritesheet (`assets/visual/spritesheets/`):** Lembar animasi karakter dan fauna.
+- **Suaka Tycoon (`assets/visual/tycoon/`):** Panorama suaka (`bg_world_panorama.png`), plot/pad, flora, fauna, fasilitas, dan ikon mode tycoon.
+- **UI & Transisi (`assets/visual/ui/`):** Ikon aplikasi, ikon kontrol antarmuka (`icons/`), properti dialog, tahap pertumbuhan pohon, dan elemen transisi daun (`leaf_transition/`).
 
-- **Karakter (`assets/visual/characters/`):**
-  - `rani_neutral.png`, `rani_confused.png`, `rani_shocked.png`, `rani_happy.png`
-  - `sari_happy.png`, `dimas_happy.png`, `bagas_happy.png`
-  - *Sumber disarankan:* Itch.io (*NoranekoGames*, *Lia's Free Visual Novel Sprites*, *Sutemo*, atau *puppetbomb*).
-- **Latar Belakang (`assets/visual/backgrounds/`):**
-  - `bg_room.png`, `bg_forest_day.png`, `bg_forest_layers.png`, `bg_planting.png` (resolusi ideal `1280x720` atau `1920x1080`).
-  - *Sumber disarankan:* *Uncle Mugen's Free Modern Backgrounds*, *DoubleFree Forest Adventure Backgrounds*, atau *Konett Visual Novel Backgrounds*.
-- **Flora & Fauna (`assets/visual/flora_fauna/`):**
-  - `harimau_sumatra.png`, `orangutan.png`, `cenderawasih.png`, `badak_jawa.png`, `rafflesia.png`, `elang_jawa.png`, `macan_dahan.png`, `tapir_asia.png`
-  - *Sumber disarankan:* Wikimedia Commons (CC0 / CC-BY) atau vektor CC0 yang diekspor ke PNG.
+Jika ada pembaruan desain dari Figma, ekspor ulang berkas ke folder terkait dengan nama berkas yang sama agar referensi scene di Godot tetap terjaga.
 
-## 2. Audio (`res://assets/audio/`)
+## 2. Audio (`res://assets/audio/`) — Sumber Eksternal (Open-Source / Gratis)
 
-`AudioManager` (`res://scripts/autoload/AudioManager.gd`) otomatis mencari `.ogg` -> `.mp3` -> `.wav` di folder di bawah ini dan memetakannya ke bus `BGM`, `SFX`, dan `VO`:
+Satu-satunya kategori aset yang diambil dari sumber luar adalah audio (musik latar, efek suara, dan suara satwa) dari **Pixabay**. `AudioManager` (`res://scripts/autoload/AudioManager.gd`) otomatis mencari berkas berformat `.ogg`, `.mp3`, atau `.wav` di folder berikut dan memetakannya ke bus `BGM`, `SFX`, dan `VO`:
 
 - `assets/audio/bgm/`: `bgm_main.mp3`
 - `assets/audio/sfx/`: `sfx_btn_click.mp3`, `sfx_transition_whoosh.mp3`
 - `assets/audio/vo/`: `vo_elang_jawa.mp3`, `vo_orangutan_call.mp3`, `vo_macan_dahan_growl.mp3`, `vo_badak_jawa.mp3`, `vo_harimau_sumatra.mp3`, `vo_cenderawasih.mp3`, `sfx_rafflesia_flies.mp3`, `vo_tarsius.mp3`, `vo_rangkong_gading.mp3`
 
-Daftar lengkap sumber dan atribusi setiap berkas audio Pixabay tersedia di [AUDIO_SOURCES.md](AUDIO_SOURCES.md).
+Daftar lengkap judul asli, kreator, lisensi, dan tautan sumber Pixabay tersedia di [AUDIO_SOURCES.md](AUDIO_SOURCES.md).
 
 ## 3. Catatan Lisensi & Kredit
 
-Setiap kali menambahkan aset eksternal non-CC0 (CC-BY, Xeno-canto, atau kreator itch.io), tambahkan entri atribusinya ke `res://data/credits.json` agar tampil di layar **Kredit**.
+- **Aset Visual:** Karya original tim RimbaKu (Figma).
+- **Aset Audio:** Setiap penambahan atau penggantian berkas audio eksternal harus dicatat di [AUDIO_SOURCES.md](AUDIO_SOURCES.md) serta ditambahkan atribusinya ke `res://data/credits.json` agar tampil pada layar **Kredit** di dalam game.
