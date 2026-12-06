@@ -22,6 +22,8 @@ var _frame_idx: int = 0
 var _elapsed: float = 0.0
 var _frame_size: Vector2 = Vector2.ZERO
 var _hop_tween: Tween
+var _has_hop_base: bool = false
+var _hop_base_y: float = 0.0
 
 
 func _ready() -> void:
@@ -51,14 +53,19 @@ func play_hop(height: float = 8.0, duration: float = 0.28) -> void:
 		return
 	if _hop_tween and _hop_tween.is_valid():
 		_hop_tween.kill()
+		if _has_hop_base:
+			position.y = _hop_base_y
+	else:
+		_hop_base_y = position.y
+		_has_hop_base = true
 	pivot_offset = Vector2(size.x * 0.5, size.y)
-	var base_y := position.y
 	_hop_tween = create_tween()
 	_hop_tween.tween_property(self, "scale", Vector2(1.06, 0.94), duration * 0.25)
 	_hop_tween.tween_property(self, "scale", Vector2(0.96, 1.06), duration * 0.35).set_trans(Tween.TRANS_SINE)
-	_hop_tween.parallel().tween_property(self, "position:y", base_y - height, duration * 0.35)
+	_hop_tween.parallel().tween_property(self, "position:y", _hop_base_y - height, duration * 0.35)
 	_hop_tween.tween_property(self, "scale", Vector2.ONE, duration * 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_hop_tween.parallel().tween_property(self, "position:y", base_y, duration * 0.4)
+	_hop_tween.parallel().tween_property(self, "position:y", _hop_base_y, duration * 0.4)
+	_hop_tween.tween_callback(func() -> void: _has_hop_base = false)
 
 
 func _process(delta: float) -> void:

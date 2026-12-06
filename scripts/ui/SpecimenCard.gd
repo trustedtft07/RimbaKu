@@ -2,7 +2,6 @@
 extends Panel
 
 signal flipped(specimen_id: String, is_back: bool)
-signal vo_requested(vo_cue: String)
 
 @export var specimen_id: String = "harimau"
 
@@ -57,14 +56,6 @@ signal vo_requested(vo_cue: String)
 @export_multiline var fact: String = "Satu-satunya subspesies harimau Indonesia yang masih bertahan."
 @export_multiline var threat: String = "Penyempitan dataran rendah dan perburuan liar."
 
-@export var audio_label: String = "Suara Auman":
-	set(v):
-		audio_label = v
-		if is_node_ready():
-			vo_btn.text = v
-
-@export var vo_cue: String = "vo_harimau_sumatra"
-
 @onready var front_box: Control = $RootBox/FrontBox
 @onready var status_label: Label = $RootBox/FrontBox/StatusLabel
 @onready var specimen_pic: AnimatedSheetRect = $RootBox/FrontBox/SpecimenPic
@@ -76,7 +67,6 @@ signal vo_requested(vo_cue: String)
 @onready var back_box: Control = $RootBox/BackBox
 @onready var back_title: Label = $RootBox/BackBox/BackTitle
 @onready var detail_label: RichTextLabel = $RootBox/BackBox/DetailLabel
-@onready var vo_btn: Button = $RootBox/BackBox/VoBtn
 @onready var flip_close_btn: Button = $RootBox/BackBox/FlipCloseBtn
 
 
@@ -87,7 +77,6 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		flip_open_btn.pressed.connect(func() -> void: animate_flip(true))
 		flip_close_btn.pressed.connect(func() -> void: animate_flip(false))
-		vo_btn.pressed.connect(func() -> void: vo_requested.emit(vo_cue))
 
 
 func _sync_display() -> void:
@@ -102,7 +91,6 @@ func _sync_display() -> void:
 	back_title.text = specimen_name
 	sci_label.text = scientific_name
 	region_label.text = region
-	vo_btn.text = audio_label
 	detail_label.text = "[b]Habitat:[/b]\n%s\n\n[b]Fakta Unik:[/b]\n%s\n\n[b]Ancaman:[/b]\n%s" % [habitat, fact, threat]
 
 

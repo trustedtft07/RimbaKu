@@ -13,7 +13,6 @@ extends Control
 
 func _ready() -> void:
 	replay_btn.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
 		SceneRouter.go_to("res://scenes/chapters/PrologueVN.tscn")
 	)
 	credits_btn.pressed.connect(func() -> void: credits_modal.open_modal())
@@ -21,13 +20,10 @@ func _ready() -> void:
 	for card in [card_kenali, card_koleksi, card_kuis, card_aksi, card_tycoon]:
 		card.opened.connect(_on_card_opened)
 
-	AudioManager.play_bgm("bgm_menu_theme")
-	AudioManager.play_ambience("")
 	_refresh_progress()
 
 
 func _on_card_opened(target_scene: String) -> void:
-	AudioManager.play_sfx("sfx_card_click")
 	SceneRouter.go_to(target_scene)
 
 

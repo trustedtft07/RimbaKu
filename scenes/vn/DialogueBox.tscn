@@ -1,37 +1,59 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/vn/DialogueBox.gd" id="1"]
-[ext_resource type="StyleBox" path="res://assets/themes/panel_amber.tres" id="2"]
-[ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="3"]
+[ext_resource type="FontVariation" path="res://assets/fonts/fredoka_semibold.tres" id="2"]
+[ext_resource type="FontVariation" path="res://assets/fonts/jakarta_medium.tres" id="3"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_arrow_right.svg" id="4"]
-[ext_resource type="FontVariation" path="res://assets/fonts/fredoka_bold.tres" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 26.0
+content_margin_bottom = 18.0
+bg_color = Color(0.984314, 0.964706, 0.917647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.290196, 0.211765, 0.156863, 0.16)
+shadow_size = 0
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speaker"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+bg_color = Color(0.247059, 0.419608, 0.282353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.211765, 0.156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.290196, 0.211765, 0.156863, 0.15)
+shadow_size = 0
+shadow_offset = Vector2(0, 2)
 
 [node name="DialogueBox" type="Control"]
-custom_minimum_size = Vector2(0, 315)
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -315.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-script = ExtResource("1")
-
-[node name="VBox" type="Control" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 48.0
-offset_right = -48.0
-offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1")
 
-[node name="ChoicesBox" type="Control" parent="VBox"]
+[node name="ChoicesBox" type="VBoxContainer" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -39,110 +61,88 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -480.0
-offset_top = -272.0
-offset_bottom = -134.0
+offset_left = -520.0
+offset_top = -340.0
+offset_right = -93.0
+offset_bottom = -182.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 8
 
-[node name="Choice1" type="Button" parent="VBox/ChoicesBox"]
-visible = false
-layout_mode = 0
-offset_top = 46.0
-offset_right = 480.0
-offset_bottom = 86.0
-theme_type_variation = &"SecondaryButton"
-text = "Pilihan 1"
+[node name="DialogPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 93.0
+offset_top = -156.0
+offset_right = -93.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
 
-[node name="Choice2" type="Button" parent="VBox/ChoicesBox"]
-visible = false
-layout_mode = 0
-offset_top = 92.0
-offset_right = 480.0
-offset_bottom = 132.0
-theme_type_variation = &"SecondaryButton"
-text = "Pilihan 2"
+[node name="Row" type="HBoxContainer" parent="DialogPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
 
-[node name="Choice3" type="Button" parent="VBox/ChoicesBox"]
-visible = false
-layout_mode = 0
-offset_right = 480.0
-offset_bottom = 40.0
-theme_type_variation = &"SecondaryButton"
-text = "Pilihan 3"
+[node name="BodyCenter" type="VBoxContainer" parent="DialogPanel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+alignment = 1
 
-[node name="SpeakerTag" type="Panel" parent="VBox"]
+[node name="BodyLabel" type="RichTextLabel" parent="DialogPanel/Row/BodyCenter"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.290196, 0.211765, 0.156863, 1)
+theme_override_constants/line_separation = 6
+theme_override_fonts/normal_font = ExtResource("3")
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+text = "Aku Rani. Akhir pekan favoritku? Healing ke alam, menikmati udara segar, dan jauh dari bisingnya kota."
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="NextBtn" type="Button" parent="DialogPanel/Row"]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 13
+text = "Lanjut"
+icon = ExtResource("4")
+icon_alignment = 2
+expand_icon = false
+
+[node name="SpeakerTag" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(72, 39)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -170.0
-offset_right = 172.0
-offset_bottom = -124.0
+offset_left = 121.0
+offset_top = -176.0
+offset_right = 195.0
+offset_bottom = -137.0
 grow_vertical = 0
-theme_override_styles/panel = ExtResource("2")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_speaker")
 
-[node name="SpeakerLabel" type="Label" parent="VBox/SpeakerTag"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.29, 0.212, 0.157, 1)
-theme_override_fonts/font = ExtResource("5")
-theme_override_font_sizes/font_size = 20
+[node name="SpeakerLabel" type="Label" parent="SpeakerTag"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.992157, 0.972549, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 17
 text = "Rani"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="DialogPanel" type="Panel" parent="VBox"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -114.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = ExtResource("3")
-
-[node name="Row" type="Control" parent="VBox/DialogPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 16.0
-offset_right = -20.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BodyLabel" type="RichTextLabel" parent="VBox/DialogPanel/Row"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -148.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 18
-bbcode_enabled = true
-text = "Aku Rani. Akhir pekan favoritku? Healing ke alam dan belajar menjaga hutan Indonesia."
-scroll_active = false
-
-[node name="NextBtn" type="Button" parent="VBox/DialogPanel/Row"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -130.0
-offset_top = -46.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Lanjut"
-icon = ExtResource("4")

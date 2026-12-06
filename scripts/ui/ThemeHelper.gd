@@ -50,10 +50,44 @@ static func load_visual(path: String) -> Texture2D:
 
 
 static func load_character_sheet(expression_key: String) -> Texture2D:
-	var path := "res://assets/visual/spritesheets/%s_sheet.png" % expression_key
+	var normalized: String = expression_key.trim_suffix("_full")
+	var full_path: String = "res://assets/visual/spritesheets/%s_full_sheet.png" % normalized
+	if ResourceLoader.exists(full_path):
+		return load(full_path) as Texture2D
+	var path: String = "res://assets/visual/spritesheets/%s_sheet.png" % expression_key
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
 	return null
+
+
+static func load_character_half_sheet(expression_key: String) -> Texture2D:
+	var normalized: String = expression_key.trim_suffix("_full")
+	var path: String = "res://assets/visual/spritesheets/%s_sheet.png" % normalized
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return load_character_sheet(normalized)
+
+
+static func speaker_color(speaker_id: String) -> Color:
+	match speaker_id.to_lower():
+		"rani":
+			return Color("#3F6B48")
+		"sari":
+			return Color("#C9684E")
+		"dimas":
+			return Color("#3B747C")
+		"bagas":
+			return Color("#7A5638")
+		_:
+			return COL_INK
+
+
+static func load_character_visual(expression_key: String) -> Texture2D:
+	var normalized: String = expression_key.trim_suffix("_full")
+	var full_path: String = "res://assets/visual/characters/%s_full.svg" % normalized
+	if ResourceLoader.exists(full_path):
+		return load_visual(full_path)
+	return load_visual("res://assets/visual/characters/%s.svg" % normalized)
 
 
 static func load_fauna_sheet(fauna_id: String) -> Texture2D:

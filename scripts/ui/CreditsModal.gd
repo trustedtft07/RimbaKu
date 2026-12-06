@@ -16,31 +16,44 @@ func _populate() -> void:
 	if not (data is Dictionary):
 		return
 	var d: Dictionary = data
-	title_label.text = str(d.get("title", "RimbaKu"))
-	subtitle_label.text = "%s\n%s" % [str(d.get("subtitle", "")), str(d.get("course", ""))]
+	title_label.text = str(d.get("title", ""))
+	var sub_parts: Array[String] = []
+	var subtitle: String = str(d.get("subtitle", "")).strip_edges()
+	var course: String = str(d.get("course", "")).strip_edges()
+	if not subtitle.is_empty():
+		sub_parts.append(subtitle)
+	if not course.is_empty():
+		sub_parts.append(course)
+	subtitle_label.text = "\n".join(sub_parts)
+	title_label.visible = not title_label.text.is_empty()
+	subtitle_label.visible = not subtitle_label.text.is_empty()
 
 	var lines: Array[String] = []
-	lines.append("[b]Tim Pengembang[/b]")
-	for member in d.get("team", []):
-		lines.append("- %s" % str(member))
+	var team: Array = d.get("team", [])
+	if not team.is_empty():
+		lines.append("[b]Tim Pengembang[/b]")
+		for member in team:
+			lines.append("- %s" % str(member))
 
-	lines.append("\n[b]Lisensi Aset Gratis[/b]")
-	for entry in d.get("asset_licenses", []):
-		if entry is Dictionary:
-			lines.append("- [b]%s:[/b] %s (%s)" % [
-				str(entry.get("category", "")),
-				str(entry.get("source", "")),
-				str(entry.get("license", ""))
-			])
+	var licenses: Array = d.get("asset_licenses", [])
+	if not licenses.is_empty():
+		if not lines.is_empty():
+			lines.append("")
+		lines.append("[b]Lisensi Aset Gratis[/b]")
+		for entry in licenses:
+			if entry is Dictionary:
+				lines.append("- [b]%s:[/b] %s (%s)" % [
+					str(entry.get("category", "")),
+					str(entry.get("source", "")),
+					str(entry.get("license", ""))
+				])
 
 	content_label.text = "\n".join(lines)
 
 
 func open_modal() -> void:
-	AudioManager.play_sfx("sfx_btn_click")
 	visible = true
 
 
 func hide_modal() -> void:
-	AudioManager.play_sfx("sfx_btn_click")
 	visible = false

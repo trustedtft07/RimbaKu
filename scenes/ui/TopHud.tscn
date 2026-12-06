@@ -4,7 +4,6 @@
 [ext_resource type="StyleBox" path="res://assets/themes/panel_pill.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_home.svg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_back.svg" id="4"]
-[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_on.svg" id="5"]
 
 [node name="TopHud" type="Control"]
 custom_minimum_size = Vector2(0, 68)
@@ -68,15 +67,3 @@ theme_override_font_sizes/font_size = 18
 text = "RimbaKu"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="MuteBtn" type="Button" parent="Row"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -156.0
-offset_bottom = 46.0
-grow_horizontal = 0
-theme_type_variation = &"SecondaryButton"
-text = "Suara: Hidup"
-icon = ExtResource("5")

@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://scripts/ui/SpecimenCard.gd" id="1"]
 [ext_resource type="StyleBox" path="res://assets/themes/panel_cream.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/visual/flora_fauna/harimau_sumatra.svg" id="3"]
-[ext_resource type="Texture2D" path="res://assets/visual/ui/icons/ic_volume_white.svg" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/AnimatedSheetRect.gd" id="5"]
 [ext_resource type="Texture2D" path="res://assets/visual/spritesheets/fauna_harimau_sumatra_sheet.png" id="6"]
 
@@ -136,27 +135,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 48.0
-offset_bottom = -96.0
+offset_bottom = -46.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
 text = "[b]Habitat:[/b]
 Bukit Barisan"
-
-[node name="VoBtn" type="Button" parent="RootBox/BackBox"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -84.0
-offset_bottom = -44.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_type_variation = &"ForestButton"
-text = "Suara Auman"
-icon = ExtResource("4")
 
 [node name="FlipCloseBtn" type="Button" parent="RootBox/BackBox"]
 layout_mode = 1
