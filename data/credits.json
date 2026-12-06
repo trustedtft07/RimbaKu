@@ -1,33 +1,7 @@
 {
-  "title": "RimbaKu: Belajar dan Menjaga Hutan Indonesia",
-  "subtitle": "Game Visual Novel Edukasi Pelestarian Hutan (SDG 15)",
-  "course": "UTS Animasi dan Multimedia - Teknik Informatika, Universitas Sriwijaya (2026)",
-  "team": [
-    "Project Manager: Tim RimbaKu",
-    "Programmer (Godot 4): Tim RimbaKu",
-    "Multimedia Designer / Writer: Tim RimbaKu",
-    "Audio / Visual Specialist: Tim RimbaKu"
-  ],
-  "asset_licenses": [
-    {
-      "category": "UI & Ikon",
-      "source": "Kenney UI Pack & Game Icons (kenney.nl) / Built-in SVG",
-      "license": "CC0 1.0 Public Domain"
-    },
-    {
-      "category": "Sprite & Latar Visual Novel",
-      "source": "Itch.io Free VN Packs (NoranekoGames / Lia / Sutemo / Uncle Mugen / DoubleFree) atau SVG Lokal",
-      "license": "Cek atribusi per kreator saat aset eksternal dipasang"
-    },
-    {
-      "category": "Foto/Ilustrasi Spesimen",
-      "source": "Wikimedia Commons / Built-in SVG",
-      "license": "CC0 / CC-BY (isi nama kreator saat aset eksternal dipasang)"
-    },
-    {
-      "category": "Audio BGM, SFX & Suara Satwa",
-      "source": "Kenney Audio (CC0), OpenGameArt (CC0/CC-BY), Freesound, Xeno-canto, Wikimedia Commons",
-      "license": "CC0 / CC-BY (catat nama file & kreator di sini)"
-    }
-  ]
+  "title": "",
+  "subtitle": "",
+  "course": "",
+  "team": [],
+  "asset_licenses": []
 }

@@ -16,19 +16,43 @@
   ],
   "ending_scenes": [
 	{
-	  "speaker": "Narator",
-	  "text": "Babak 1: Rani, Dimas, Sari, dan Bagas menanam bibit pohon bersama di lahan terbuka...",
+	  "speaker": "Bagas",
+	  "speaker_id": "bagas",
+	  "text": "Lubang tanamnya sudah siap. Pastikan akar bibit pohon masuk tegak lurus ke tengah tanah ya.",
 	  "sfx": "sfx_shovel_dig",
+	  "stage": "seedling"
+	},
+	{
+	  "speaker": "Dimas",
+	  "speaker_id": "dimas",
+	  "text": "Siap, Kak Bagas! Aku bantu padatkan tanahnya pelan-pelan biar akarnya bisa langsung menyerap air.",
+	  "sfx": "sfx_soil_pat",
 	  "stage": "planting"
 	},
 	{
-	  "speaker": "Narator",
-	  "text": "Babak 2: Waktu berlalu... bibit kecil yang dirawat bersama tumbuh menjadi hutan hijau yang lestari!",
+	  "speaker": "Sari",
+	  "speaker_id": "sari",
+	  "text": "Sekarang kita siram secukupnya. Komitmen kecil yang kita catat tadi bisa kita jalankan setiap hari di rumah.",
+	  "sfx": "sfx_water_pour",
+	  "stage": "watering"
+	},
+	{
+	  "speaker": "Rani",
+	  "speaker_id": "rani",
+	  "text": "Waktu berlalu... lihat, bibit yang kita tanam bareng-bareng mulai tumbuh tinggi dan rimbun!",
+	  "sfx": "sfx_sprout_grow",
+	  "stage": "growing"
+	},
+	{
+	  "speaker": "Bagas",
+	  "speaker_id": "bagas",
+	  "text": "Setiap pohon dewasa ikut menyerap karbon, menyimpan cadangan air, dan memberi rumah bagi satwa hutan.",
 	  "sfx": "sfx_tree_grow_magic",
 	  "stage": "grown"
 	},
 	{
 	  "speaker": "Rani",
+	  "speaker_id": "rani",
 	  "text": "Mulai dari langkah kecil kita hari ini, hutan Indonesia bisa terus terjaga untuk masa depan bumi!",
 	  "sfx": "sfx_ending_message",
 	  "stage": "celebrate"
