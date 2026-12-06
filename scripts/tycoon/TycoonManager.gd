@@ -89,7 +89,7 @@ func _init_default_state() -> void:
 	slots.clear()
 	slot_order.clear()
 
-	var zone_w := float(world_cfg.get("zone_width", 1200))
+	var zone_w := float(world_cfg.get("zone_width", 1920))
 	var layout: Dictionary = config.get("zone_slot_layout", {})
 
 	for z in config.get("zones", []):

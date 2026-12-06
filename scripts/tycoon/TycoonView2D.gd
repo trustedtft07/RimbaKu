@@ -6,9 +6,9 @@ signal zone_gate_clicked(zone_id: String)
 signal fauna_tapped(fauna_id: String)
 signal scroll_changed(ratio: float, active_zone_idx: int)
 
-const WORLD_W := 4800.0
+const WORLD_W := 7680.0
 const WORLD_H := 1080.0
-const ZONE_W := 1200.0
+const ZONE_W := 1920.0
 const DRAG_THRESHOLD := 8.0
 
 const SLOT_SCENE := preload("res://scenes/tycoon/TycoonSlotNode.tscn")

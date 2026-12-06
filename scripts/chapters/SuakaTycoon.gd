@@ -29,8 +29,6 @@ const FAUNA_VO_MAP := {
 @onready var btn_mute: Button = $TopBar/MuteBtn
 
 # Bottom Dock
-@onready var btn_dock_tanam: Button = $BottomDockWrap/DockCenter/DockPanel/Row/TanamBtn
-@onready var btn_dock_fasilitas: Button = $BottomDockWrap/DockCenter/DockPanel/Row/FasilitasBtn
 @onready var btn_dock_riset: Button = $BottomDockWrap/DockCenter/DockPanel/Row/RisetBtn
 @onready var btn_dock_satwa: Button = $BottomDockWrap/DockCenter/DockPanel/Row/SatwaBtn
 @onready var scroll_rail: HSlider = $BottomDockWrap/RailCenter/ScrollRail
@@ -138,14 +136,6 @@ func _wire_controls() -> void:
 				_open_zone_modal(zid)
 		)
 
-	btn_dock_tanam.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
-		_toggle_drawer("tanam")
-	)
-	btn_dock_fasilitas.pressed.connect(func() -> void:
-		AudioManager.play_sfx("sfx_btn_click")
-		_toggle_drawer("fasilitas")
-	)
 	btn_dock_riset.pressed.connect(func() -> void:
 		AudioManager.play_sfx("sfx_btn_click")
 		_open_research_modal()
@@ -232,8 +222,6 @@ func _refresh_dock_buttons() -> void:
 		mode = active_modal
 
 	var specs: Array[Array] = [
-		[btn_dock_tanam, mode == "tanam", TycoonStyle.COL_SAND],
-		[btn_dock_fasilitas, mode == "fasilitas", TycoonStyle.COL_SAND],
 		[btn_dock_riset, mode == "riset" or mode == "research", TycoonStyle.COL_AMBER_SOFT if can_research else TycoonStyle.COL_SAND],
 		[btn_dock_satwa, mode == "satwa" or mode == "fauna", TycoonStyle.COL_SAND],
 	]
@@ -338,18 +326,6 @@ func _play_fauna_vo(fauna_id: String) -> void:
 
 func _on_harvest_collected(_slot_id: String, _amount: int) -> void:
 	AudioManager.play_sfx("sfx_btn_click")
-
-
-func _toggle_drawer(mode: String) -> void:
-	if active_drawer == mode:
-		_close_drawer()
-		return
-	if mode == "tanam":
-		var zidx := world_view.get_active_zone_index()
-		var zones: Array = manager.config.get("zones", [])
-		if zidx < zones.size():
-			active_flora_layer = String(zones[zidx]["id"])
-	_open_drawer(mode)
 
 
 func _open_drawer(mode: String) -> void:

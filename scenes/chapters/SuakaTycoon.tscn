@@ -13,8 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://pwhpy1hdiipf" path="res://assets/visual/tycoon/icons/ic_riset.svg" id="11"]
 [ext_resource type="Texture2D" uid="uid://mdppi6pwx8x" path="res://assets/visual/tycoon/icons/ic_zona.svg" id="12"]
 [ext_resource type="Texture2D" uid="uid://2fhq16561c6k" path="res://assets/visual/tycoon/icons/ic_close.svg" id="13"]
-[ext_resource type="Texture2D" uid="uid://dsal03iog1kfs" path="res://assets/visual/tycoon/icons/ic_tanam.svg" id="14"]
-[ext_resource type="Texture2D" uid="uid://dwp7kuqpmvcyi" path="res://assets/visual/tycoon/icons/ic_fasilitas.svg" id="15"]
 [ext_resource type="Texture2D" uid="uid://bbjcraa1r8hlr" path="res://assets/visual/tycoon/icons/ic_lab.svg" id="16"]
 [ext_resource type="Texture2D" uid="uid://7ok4gp1fpygk" path="res://assets/visual/tycoon/icons/ic_satwa.svg" id="17"]
 [ext_resource type="Script" uid="uid://cn1m3usubguuy" path="res://scripts/ui/AnimatedSheetRect.gd" id="18"]
@@ -372,8 +370,8 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -270.0
-offset_right = 270.0
+offset_left = -144.0
+offset_right = 144.0
 offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_styles/panel = ExtResource("4")
@@ -390,30 +388,9 @@ offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TanamBtn" type="Button" parent="BottomDockWrap/DockCenter/DockPanel/Row" unique_id=597575766]
-layout_mode = 0
-offset_right = 118.0
-offset_bottom = 40.0
-theme_override_constants/icon_max_width = 20
-theme_override_font_sizes/font_size = 14
-text = "Tanam"
-icon = ExtResource("14")
-
-[node name="FasilitasBtn" type="Button" parent="BottomDockWrap/DockCenter/DockPanel/Row" unique_id=2124528869]
-layout_mode = 0
-offset_left = 126.0
-offset_right = 244.0
-offset_bottom = 40.0
-theme_type_variation = &"SecondaryButton"
-theme_override_constants/icon_max_width = 20
-theme_override_font_sizes/font_size = 14
-text = "Fasilitas"
-icon = ExtResource("15")
-
 [node name="RisetBtn" type="Button" parent="BottomDockWrap/DockCenter/DockPanel/Row" unique_id=238015077]
 layout_mode = 0
-offset_left = 252.0
-offset_right = 370.0
+offset_right = 118.0
 offset_bottom = 40.0
 theme_type_variation = &"SecondaryButton"
 theme_override_constants/icon_max_width = 20
@@ -423,8 +400,8 @@ icon = ExtResource("16")
 
 [node name="SatwaBtn" type="Button" parent="BottomDockWrap/DockCenter/DockPanel/Row" unique_id=8124719]
 layout_mode = 0
-offset_left = 378.0
-offset_right = 508.0
+offset_left = 126.0
+offset_right = 256.0
 offset_bottom = 40.0
 theme_type_variation = &"SecondaryButton"
 theme_override_constants/icon_max_width = 20
